@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soil Analysis | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#176b45;--green2:#238653;--light:#eaf6ee;--bg:#f5f8f5;--card:#fff;--text:#183629;--muted:#718579;--border:#e4eee7;--shadow:0 8px 30px rgba(24,65,43,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:#e49b38}
+.back{padding:10px 17px;border-radius:10px;background:var(--light);color:var(--green);text-decoration:none;font-weight:700}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+.heading{margin-bottom:25px}
+.heading h1{font-family:Outfit,sans-serif;font-size:34px;margin-bottom:8px}
+.heading p{color:var(--muted);line-height:1.7}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel{background:white;padding:25px;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+.panel h2{font-family:Outfit,sans-serif;font-size:21px;margin-bottom:18px}
+label{font-weight:700;font-size:13px;display:block;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white;color:var(--text);outline:none;margin-bottom:16px}
+input:focus,select:focus{border-color:var(--green)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;border:0;border-radius:10px;padding:14px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:var(--green2)}
+.result{display:none}
+.result.show{display:block}
+.badge{display:inline-block;background:var(--light);color:var(--green);padding:7px 12px;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:14px}
+.score{font-family:Outfit,sans-serif;font-size:46px;color:var(--green);font-weight:800;margin:8px 0}
+.bar{height:10px;background:#edf2ee;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.bar div{height:100%;background:linear-gradient(90deg,#8bcf91,#176b45);border-radius:20px}
+.result p{color:var(--muted);line-height:1.7;font-size:14px}
+.result h3{margin:20px 0 10px;font-family:Outfit}
+.crop{background:#f6faf7;border:1px solid var(--border);padding:13px;border-radius:10px;margin-bottom:9px}
+.crop strong{display:block;margin-bottom:5px}
+.crop small{color:var(--muted)}
+.nutrients{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.nutrient{background:#f6faf7;padding:14px 8px;text-align:center;border-radius:12px}
+.nutrient strong{display:block;font-size:21px;color:var(--green)}
+.nutrient small{font-size:11px;color:var(--muted)}
+.note{margin-top:22px;background:#fff8e9;border:1px solid #f5e7c4;color:#795b21;padding:17px;border-radius:12px;font-size:13px;line-height:1.7}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.heading h1{font-size:28px}}
+@media(max-width:430px){.field-grid{grid-template-columns:1fr 1fr}header{padding:0 5%}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">CROP<span>WISE</span></a>
+<a href="index.html" class="back">← Home</a>
+</header>
+
+<main>
+<div class="heading">
+<h1>🌱 Smart Soil Analysis</h1>
+<p>Understand your soil characteristics, assess nutrient levels and explore crops that may be suitable for your agricultural land.</p>
+</div>
+
+<div class="layout">
+
+<section class="panel">
+<h2>Enter Soil Information</h2>
+
+<form id="soilForm">
+
+<label for="location">Farm Location</label>
+<input id="location" type="text" value="Mysuru, Karnataka" required>
+
+<label for="soilType">Soil Type</label>
+<select id="soilType" required>
+<option value="red">Red Soil</option>
+<option value="black">Black Soil</option>
+<option value="alluvial">Alluvial Soil</option>
+<option value="laterite">Laterite Soil</option>
+<option value="sandy">Sandy Soil</option>
+<option value="clay">Clay Soil</option>
+<option value="loamy">Loamy Soil</option>
+</select>
+
+<div class="field-grid">
+<div>
+<label for="ph">Soil pH (0–14)</label>
+<input id="ph" type="number" min="0" max="14" step="0.1" value="6.5" required>
+</div>
+<div>
+<label for="organic">Organic Carbon (%)</label>
+<input id="organic" type="number" min="0" max="10" step="0.1" value="0.6" required>
+</div>
+<div>
+<label for="nitrogen">Nitrogen (kg/ha)</label>
+<input id="nitrogen" type="number" min="0" max="1000" value="250" required>
+</div>
+<div>
+<label for="phosphorus">Phosphorus (kg/ha)</label>
+<input id="phosphorus" type="number" min="0" max="1000" value="25" required>
+</div>
+<div>
+<label for="potassium">Potassium (kg/ha)</label>
+<input id="potassium" type="number" min="0" max="2000" value="180" required>
+</div>
+<div>
+<label for="water">Drainage / Water Retention</label>
+<select id="water">
+<option value="medium">Medium</option>
+<option value="high">High water retention</option>
+<option value="low">Low water retention</option>
+</select>
+</div>
+</div>
+
+<button type="submit">Analyze My Soil →</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Soil Analysis Report</h2>
+
+<div id="empty">
+<div style="font-size:55px;margin:20px 0">🧪</div>
+<h3>Ready to Analyze</h3>
+<p style="color:var(--muted);line-height:1.7;margin-top:10px">Enter your soil details and click Analyze My Soil to generate your soil health report.</p>
+</div>
+
+<div class="result" id="result">
+<span class="badge">SOIL HEALTH ASSESSMENT</span>
+<h3 id="soilHeading">Your Soil Report</h3>
+<div class="score" id="score">--%</div>
+<div class="bar"><div id="scoreBar" style="width:0%"></div></div>
+<p id="summary"></p>
+
+<h3>Nutrient Status</h3>
+<div class="nutrients">
+<div class="nutrient"><strong id="nStatus">--</strong><small>Nitrogen</small></div>
+<div class="nutrient"><strong id="pStatus">--</strong><small>Phosphorus</small></div>
+<div class="nutrient"><strong id="kStatus">--</strong><small>Potassium</small></div>
+</div>
+
+<h3>Soil pH Status</h3>
+<p id="phStatus"></p>
+
+<h3>Potentially Suitable Crops</h3>
+<div id="cropList"></div>
+
+<h3>General Recommendations</h3>
+<div id="advice"></div>
+
+<button style="margin-top:18px" onclick="window.print()">Print Soil Report</button>
+</div>
+</section>
+
+</div>
+
+<div class="note">
+<strong>Important:</strong> This tool provides an educational preliminary assessment using general soil reference ranges. Nutrient ratings are approximate and depend on the soil testing method. Enter laboratory-tested values for better interpretation. It is not a substitute for an official Soil Health Card or laboratory analysis. Consult a soil testing laboratory or local Krishi Vigyan Kendra before applying fertilizers.
+</div>
+</main>
+
+<footer>CROPWISE — Smart Agriculture & Crop Intelligence Platform</footer>
+
+<script>
+const soilProfiles = {
+red:{
+name:"Red Soil",
+crops:["Ragi","Groundnut","Pulses","Maize"],
+advice:"Red soils may benefit from organic matter improvement. Soil moisture conservation and balanced nutrient management are important."
+},
+black:{
+name:"Black Soil",
+crops:["Cotton","Tur Dal","Sorghum","Wheat"],
+advice:"Black soils often retain moisture well. Avoid working very wet clayey soil and maintain suitable drainage."
+},
+alluvial:{
+name:"Alluvial Soil",
+crops:["Rice","Wheat","Maize","Sugarcane"],
+advice:"Alluvial soils can support diverse crops. Select fertilizers based on soil test results and crop nutrient requirements."
+},
+laterite:{
+name:"Laterite Soil",
+crops:["Cashew","Coffee","Tea","Ragi"],
+advice:"Laterite soils may be acidic and low in some nutrients. Organic matter management and soil-test-based amendments can help."
+},
+sandy:{
+name:"Sandy Soil",
+crops:["Groundnut","Millets","Watermelon","Green Gram"],
+advice:"Sandy soils drain quickly. Smaller, more frequent irrigation and organic matter improvement may help."
+},
+clay:{
+name:"Clay Soil",
+crops:["Rice","Wheat","Sugarcane","Cotton"],
+advice:"Clay soils hold water and nutrients. Good drainage and careful irrigation management are important."
+},
+loamy:{
+name:"Loamy Soil",
+crops:["Maize","Vegetables","Pulses","Rice"],
+advice:"Loamy soils generally provide a useful balance of drainage and moisture retention. Maintain organic matter."
+}
+};
+
+function nutrientStatus(value,type){
+const ranges={
+nitrogen:[280,560],
+phosphorus:[22,56],
+potassium:[140,336]
+};
+const range=ranges[type];
+if(value<range[0])return "Low";
+if(value<=range[1])return "Medium";
+return "High";
+}
+
+function phDescription(ph){
+if(ph<4.5)return "Very strongly acidic";
+if(ph<5.5)return "Strongly acidic";
+if(ph<6.5)return "Moderately acidic";
+if(ph<=7.5)return "Near neutral";
+if(ph<=8.5)return "Moderately alkaline";
+return "Strongly alkaline";
+}
+
+function nutrientScore(value,type){
+const ranges={
+nitrogen:[280,560],
+phosphorus:[22,56],
+potassium:[140,336]
+};
+const [low,high]=ranges[type];
+if(value>=low&&value<=high)return 100;
+if(value<low)return Math.max(0,(value/low)*100);
+return Math.max(0,100-((value-high)/high)*50);
+}
+
+$("soilForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const ph=Number($("ph").value);
+const organic=Number($("organic").value);
+const nitrogen=Number($("nitrogen").value);
+const phosphorus=Number($("phosphorus").value);
+const potassium=Number($("potassium").value);
+const type=$("soilType").value;
+const water=$("water").value;
+const location=$("location").value.trim();
+
+if(!location){
+alert("Please enter the farm location.");
+return;
+}
+
+if(![ph,organic,nitrogen,phosphorus,potassium].every(Number.isFinite)){
+alert("Please enter valid numerical values.");
+return;
+}
+
+if(ph<0||ph>14||organic<0||organic>10||nitrogen<0||phosphorus<0||potassium<0){
+alert("Please check the entered soil values.");
+return;
+}
+
+const profile=soilProfiles[type];
+
+const phScore=Math.max(0,100-Math.abs(ph-6.5)*18);
+const carbonScore=Math.min(100,(organic/1)*100);
+const nScore=nutrientScore(nitrogen,"nitrogen");
+const pScore=nutrientScore(phosphorus,"phosphorus");
+const kScore=nutrientScore(potassium,"potassium");
+
+const total=Math.round(
+phScore*.25+
+carbonScore*.15+
+nScore*.25+
+pScore*.15+
+kScore*.20
+);
+
+$("empty").style.display="none";
+$("result").classList.add("show");
+
+$("soilHeading").textContent=profile.name+" — "+location;
+$("score").textContent=total+"/100";
+$("scoreBar").style.width=total+"%";
+
+let quality=total>=80?"Good preliminary indicator":total>=60?"Moderate preliminary indicator":"Needs further investigation";
+
+$("summary").textContent="Your soil assessment score is "+total+"/100. "+quality+". This is an educational score calculated from the values entered, not an official soil fertility rating.";
+
+$("nStatus").textContent=nutrientStatus(nitrogen,"nitrogen");
+$("pStatus").textContent=nutrientStatus(phosphorus,"phosphorus");
+$("kStatus").textContent=nutrientStatus(potassium,"potassium");
+
+$("phStatus").textContent="Measured pH: "+ph+". Classification: "+phDescription(ph)+".";
+
+$("cropList").innerHTML="";
+profile.crops.forEach((crop,index)=>{
+const div=document.createElement("div");
+div.className="crop";
+div.innerHTML="<strong>🌾 "+crop+"</strong><small>Potential crop for "+profile.name.toLowerCase()+". Confirm local suitability, season and water availability before cultivation.</small>";
+$("cropList").appendChild(div);
+});
+
+let advice=[profile.advice];
+
+if(ph<5.5)advice.push("The soil is acidic. Ask a soil testing laboratory whether liming is appropriate for your crop.");
+if(ph>7.5)advice.push("The soil is alkaline. Check nutrient availability and obtain professional advice before applying amendments.");
+if(nitrogen<280)advice.push("Nitrogen is below the illustrative reference range. Consider crop-specific nutrient planning based on laboratory recommendations.");
+if(phosphorus<22)advice.push("Phosphorus is below the illustrative reference range. Check soil test recommendations before applying phosphorus fertilizer.");
+if(potassium<140)advice.push("Potassium is below the illustrative reference range. Consider a balanced nutrient plan based on your soil test.");
+if(organic<0.5)advice.push("Organic carbon is low in this assessment. Compost, green manure and suitable residue management may help.");
+if(water==="low")advice.push("Water retention is low. Mulching and efficient irrigation may reduce moisture loss.");
+if(water==="high")advice.push("High water retention is selected. Monitor drainage and avoid prolonged waterlogging for sensitive crops.");
+
+$("advice").innerHTML="";
+advice.forEach(item=>{
+const p=document.createElement("p");
+p.textContent="• "+item;
+p.style.marginBottom="10px";
+$("advice").appendChild(p);
+});
+});
+</script>
+
+</body>
+</html>
