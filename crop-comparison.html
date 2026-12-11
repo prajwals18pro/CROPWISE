@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Comparison | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+--green:#176b45;--green2:#238653;--light:#eaf6ee;
+--bg:#f5f8f5;--text:#183629;--muted:#718579;
+--border:#e4eee7;--shadow:0 8px 30px rgba(24,65,43,.07)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:#e49b38}
+.back{padding:10px 17px;border-radius:10px;background:var(--light);color:var(--green);text-decoration:none;font-weight:700}
+main{max-width:1150px;margin:35px auto;padding:0 20px}
+.heading{margin-bottom:25px}
+.heading h1{font-family:Outfit,sans-serif;font-size:34px;margin-bottom:8px}
+.heading p{color:var(--muted);line-height:1.7}
+.panel{background:white;padding:23px;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);margin-bottom:22px}
+.panel h2{font-family:Outfit,sans-serif;font-size:21px;margin-bottom:16px}
+.selection{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+label{font-weight:700;font-size:13px;display:block;margin-bottom:7px}
+select{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white;color:var(--text)}
+button{border:0;border-radius:10px;padding:13px 20px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:var(--green2)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+button.secondary{background:var(--light);color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.crop-card{background:white;border:1px solid var(--border);border-radius:16px;padding:19px;box-shadow:var(--shadow)}
+.crop-card .emoji{font-size:35px;margin-bottom:10px}
+.crop-card h3{font-family:Outfit,sans-serif;font-size:21px;margin-bottom:6px}
+.crop-card p{color:var(--muted);font-size:13px;line-height:1.6}
+.tag{display:inline-block;padding:6px 10px;border-radius:20px;background:var(--light);color:var(--green);font-size:11px;font-weight:700;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:14px 13px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
+th{background:#f1f7f2;color:var(--green);font-weight:800}
+td:first-child{font-weight:700}
+.table-wrap{overflow-x:auto}
+.chart-wrap{height:330px;position:relative}
+.winner{background:linear-gradient(120deg,#155d3d,#278c5a);color:white;padding:23px;border-radius:16px;margin-top:20px}
+.winner h3{font-family:Outfit,sans-serif;font-size:23px;margin-bottom:8px}
+.winner p{line-height:1.7;font-size:14px;opacity:.95}
+.note{background:#fff8e9;border:1px solid #f5e7c4;color:#795b21;padding:17px;border-radius:12px;font-size:13px;line-height:1.7;margin-top:20px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:750px){
+.selection,.cards{grid-template-columns:1fr}
+.heading h1{font-size:28px}
+.chart-wrap{height:280px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">CROP<span>WISE</span></a>
+<a href="index.html" class="back">← Home</a>
+</header>
+
+<main>
+
+<div class="heading">
+<h1>🌾 Smart Crop Comparison</h1>
+<p>Compare crops based on water requirements, growing duration, soil suitability, seasons, temperature and indicative yield ranges.</p>
+</div>
+
+<section class="panel">
+<h2>Select Crops to Compare</h2>
+
+<div class="selection">
+<div>
+<label for="crop1">Crop 1</label>
+<select id="crop1"></select>
+</div>
+<div>
+<label for="crop2">Crop 2</label>
+<select id="crop2"></select>
+</div>
+<div>
+<label for="crop3">Crop 3</label>
+<select id="crop3"></select>
+</div>
+</div>
+
+<div class="actions">
+<button onclick="compareCrops()">Compare Crops →</button>
+<button class="secondary" onclick="resetComparison()">Reset</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Selected Crop Overview</h2>
+<div class="cards" id="cropCards"></div>
+</section>
+
+<section class="panel">
+<h2>Detailed Comparison</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th id="head1">Crop 1</th>
+<th id="head2">Crop 2</th>
+<th id="head3">Crop 3</th>
+</tr>
+</thead>
+<tbody id="comparisonTable"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<h2>Visual Crop Comparison</h2>
+<p style="color:var(--muted);font-size:13px;margin-bottom:18px">Compare indicative water requirements, crop duration and yield ranges.</p>
+<div class="chart-wrap">
+<canvas id="comparisonChart"></canvas>
+</div>
+</section>
+
+<div class="winner" id="winner">
+<h3>🏆 Crop Selection Insight</h3>
+<p>Select crops and click Compare Crops to receive a comparison summary.</p>
+</div>
+
+<div class="note">
+<strong>Important agricultural information:</strong>
+Crop characteristics and yield ranges shown here are indicative educational reference values. Actual results depend on crop variety, location, soil test results, rainfall, irrigation, farming practices and local conditions. The comparison does not guarantee yield or profit. Consult your local agricultural officer or Krishi Vigyan Kendra before making cultivation decisions.
+</div>
+
+</main>
+
+<footer>CROPWISE — Smart Agriculture & Crop Intelligence Platform</footer>
+
+<script>
+const crops = {
+rice:{
+name:"Rice",emoji:"🌾",duration:120,water:1200,
+soil:"Clay, Alluvial",season:"Kharif",
+temperature:"20–35°C",yield:"3–6 tonnes/ha",
+yieldValue:4.5,fertilizer:"N, P, K based on soil test",
+description:"A water-intensive cereal crop commonly cultivated in irrigated and high-rainfall regions."
+},
+ragi:{
+name:"Ragi",emoji:"🌿",duration:110,water:450,
+soil:"Red, Loamy",season:"Kharif",
+temperature:"20–30°C",yield:"1–3 tonnes/ha",
+yieldValue:2,fertilizer:"Balanced NPK based on soil test",
+description:"A hardy millet crop with relatively lower water requirements."
+},
+maize:{
+name:"Maize",emoji:"🌽",duration:100,water:500,
+soil:"Loamy, Alluvial",season:"Kharif, Rabi",
+temperature:"18–32°C",yield:"3–7 tonnes/ha",
+yieldValue:5, fertilizer:"N, P, K based on soil test",
+description:"A versatile cereal crop used for food, feed and industrial purposes."
+},
+groundnut:{
+name:"Groundnut",emoji:"🥜",duration:120,water:500,
+soil:"Sandy Loam, Red",season:"Kharif, Rabi",
+temperature:"20–30°C",yield:"1–3 tonnes/ha",
+yieldValue:2,fertilizer:"P, K, calcium and other nutrients based on soil test",
+description:"An oilseed and legume crop that generally prefers well-drained soil."
+},
+cotton:{
+name:"Cotton",emoji:"☁️",duration:170,water:700,
+soil:"Black, Alluvial",season:"Kharif",
+temperature:"21–35°C",yield:"1–3 tonnes/ha",
+yieldValue:2,fertilizer:"N, P, K based on soil test",
+description:"A commercial fibre crop with a relatively long growing period."
+},
+tur:{
+name:"Tur Dal",emoji:"🫘",duration:160,water:600,
+soil:"Red, Black, Loamy",season:"Kharif",
+temperature:"20–35°C",yield:"0.8–2 tonnes/ha",
+yieldValue:1.4,fertilizer:"P and other nutrients based on soil test",
+description:"A pulse crop that can tolerate moderate dry conditions once established."
+},
+tomato:{
+name:"Tomato",emoji:"🍅",duration:100,water:600,
+soil:"Loamy, Sandy Loam",season:"Multiple seasons",
+temperature:"18–30°C",yield:"20–50 tonnes/ha",
+yieldValue:35,fertilizer:"Balanced NPK and micronutrients based on soil test",
+description:"A vegetable crop requiring regular moisture and crop protection."
+},
+sugarcane:{
+name:"Sugarcane",emoji:"🎋",duration:330,water:1800,
+soil:"Black, Alluvial, Loamy",season:"Multiple seasons",
+temperature:"20–35°C",yield:"60–100 tonnes/ha",
+yieldValue:80,fertilizer:"N, P, K and micronutrients based on soil test",
+description:"A long-duration commercial crop with high water requirements."
+},
+greengram:{
+name:"Green Gram",emoji:"🌱",duration:70,water:350,
+soil:"Sandy Loam, Red",season:"Kharif, Summer",
+temperature:"25–35°C",yield:"0.5–1.5 tonnes/ha",
+yieldValue:1,fertilizer:"P and other nutrients based on soil test",
+description:"A short-duration pulse crop that can fit into multiple cropping systems."
+}
+};
+
+const ids=["crop1","crop2","crop3"];
+let chart=null;
+
+function initialize(){
+ids.forEach((id,index)=>{
+const select=document.getElementById(id);
+Object.keys(crops).forEach(key=>{
+const option=document.createElement("option");
+option.value=key;
+option.textContent=crops[key].name;
+select.appendChild(option);
+});
+});
+$("crop1").value="rice";
+$("crop2").value="ragi";
+$("crop3").value="maize";
+compareCrops();
+}
+
+function $(id){return document.getElementById(id)}
+
+function compareCrops(){
+const selected=ids.map(id=>$(id).value);
+const unique=[...new Set(selected)];
+
+if(unique.length!==3){
+alert("Please select three different crops for comparison.");
+return;
+}
+
+const data=selected.map(key=>crops[key]);
+
+data.forEach((crop,index)=>{
+$("head"+(index+1)).textContent=crop.name;
+});
+
+displayCards(data);
+displayTable(data);
+displayChart(data);
+displayWinner(data);
+}
+
+function displayCards(data){
+$("cropCards").innerHTML="";
+
+data.forEach(crop=>{
+const card=document.createElement("div");
+card.className="crop-card";
+card.innerHTML=`
+<div class="emoji">${crop.emoji}</div>
+<h3>${crop.name}</h3>
+<p>${crop.description}</p>
+<span class="tag">${crop.season}</span>
+`;
+$("cropCards").appendChild(card);
+});
+}
+
+function displayTable(data){
+const rows=[
+["Growing Duration",crop=>crop.duration+" days"],
+["Water Requirement",crop=>crop.water.toLocaleString("en-IN")+" mm (indicative seasonal water need)"],
+["Suitable Soil",crop=>crop.soil],
+["Growing Season",crop=>crop.season],
+["Temperature",crop=>crop.temperature],
+["Indicative Yield",crop=>crop.yield],
+["Fertilizer Information",crop=>crop.fertilizer]
+];
+
+$("comparisonTable").innerHTML="";
+
+rows.forEach(row=>{
+const tr=document.createElement("tr");
+const heading=document.createElement("td");
+heading.textContent=row[0];
+tr.appendChild(heading);
+
+data.forEach(crop=>{
+const td=document.createElement("td");
+td.textContent=row[1](crop);
+tr.appendChild(td);
+});
+
+$("comparisonTable").appendChild(tr);
+});
+}
+
+function displayChart(data){
+const ctx=$("comparisonChart").getContext("2d");
+
+if(chart)chart.destroy();
+
+chart=new Chart(ctx,{
+type:"bar",
+data:{
+labels:data.map(c=>c.name),
+datasets:[
+{
+label:"Water requirement (mm)",
+data:data.map(c=>c.water),
+backgroundColor:"#238653",
+borderRadius:6
+},
+{
+label:"Growing duration (days)",
+data:data.map(c=>c.duration),
+backgroundColor:"#e7a43d",
+borderRadius:6
+}
+]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{legend:{position:"bottom"}},
+scales:{
+y:{beginAtZero:true,title:{display:true,text:"Indicative value"}}
+}
+}
+});
+}
+
+function displayWinner(data){
+const lowestWater=[...data].sort((a,b)=>a.water-b.water)[0];
+const shortest=[...data].sort((a,b)=>a.duration-b.duration)[0];
+const highestYield=[...data].sort((a,b)=>b.yieldValue-a.yieldValue)[0];
+
+$("winner").innerHTML=`
+<h3>🏆 Crop Selection Insights</h3>
+<p><strong>Lowest indicative water requirement:</strong> ${lowestWater.name} (${lowestWater.water} mm).</p>
+<p style="margin-top:8px"><strong>Shortest growing duration:</strong> ${shortest.name} (${shortest.duration} days).</p>
+<p style="margin-top:8px"><strong>Highest indicative yield range:</strong> ${highestYield.name} (${highestYield.yield}).</p>
+<p style="margin-top:12px">These are comparisons of reference values only. The best crop for a farm depends on local climate, soil, water availability, season and market conditions.</p>
+`;
+}
+
+function resetComparison(){
+$("crop1").value="rice";
+$("crop2").value="ragi";
+$("crop3").value="maize";
+compareCrops();
+}
+
+initialize();
+</script>
+
+</body>
+</html>
