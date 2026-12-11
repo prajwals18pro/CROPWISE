@@ -3,470 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Smart Crop Recommendation | CROPWISE</title>
+<title>CROPWISE | Smart Crop Recommendation</title>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<script src="https://unpkg.com/lucide@latest"></script>
-
 <style>
 :root {
-    --green:#176b45;
-    --dark:#103c2c;
-    --emerald:#20a66a;
-    --bg:#f5f9f6;
-    --card:#ffffff;
-    --text:#193c2c;
-    --muted:#75867b;
-    --border:#e4ece6;
+    --green:#176b43;
+    --dark:#104b30;
+    --light:#eaf6ee;
+    --bg:#f5f8f5;
+    --card:#fff;
+    --text:#20352a;
+    --muted:#708077;
+    --border:#e1eae3;
+    --shadow:0 10px 35px rgba(20,70,42,.08);
 }
-
-* {
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body {
+*{box-sizing:border-box;margin:0;padding:0}
+body{
     font-family:'DM Sans',sans-serif;
     background:var(--bg);
     color:var(--text);
 }
-
-button,input,select {
-    font:inherit;
-}
-
-a {
-    text-decoration:none;
-    color:inherit;
-}
-
-/* HEADER */
-
-header {
-    background:white;
-    height:76px;
+header{
+    background:#fff;
+    padding:15px 5%;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:0 7%;
-    border-bottom:1px solid var(--border);
+    gap:15px;
+    box-shadow:0 2px 15px #00000008;
+    position:sticky;
+    top:0;
+    z-index:10;
 }
-
-.brand {
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-.logo {
-    width:43px;
-    height:43px;
-    background:#e5f5e9;
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    font-size:25px;
-}
-
-.brand h2 {
+.logo{
     font-family:'Outfit',sans-serif;
-    color:var(--green);
     font-size:23px;
-}
-
-.brand small {
-    font-size:9px;
-    letter-spacing:2px;
-    color:var(--muted);
-    font-weight:700;
-    display:block;
-}
-
-.back {
-    background:#e8f5ec;
-    color:var(--green);
-    padding:11px 17px;
-    border-radius:9px;
-    font-weight:700;
-    font-size:12px;
-}
-
-/* HERO */
-
-.hero {
-    background:
-    linear-gradient(90deg,rgba(8,48,30,.95),rgba(13,81,49,.79)),
-    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1500') center/cover;
-    color:white;
-    padding:65px 8%;
-}
-
-.hero span {
-    color:#91e3aa;
-    font-size:11px;
-    letter-spacing:2px;
     font-weight:800;
+    color:var(--green);
+    text-decoration:none;
 }
-
-.hero h1 {
-    font-family:'Outfit',sans-serif;
-    font-size:clamp(35px,5vw,55px);
-    margin-top:13px;
+.header-right{display:flex;align-items:center;gap:15px}
+header a.back{
+    text-decoration:none;
+    color:var(--green);
+    font-weight:700;
 }
-
-.hero p {
-    max-width:650px;
-    color:#d6e9dc;
-    font-size:14px;
-    line-height:1.9;
-    margin-top:12px;
+#cropwiseLanguage{
+    padding:9px 12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:#fff;
+    font-weight:700;
+    color:var(--green);
 }
-
-/* MAIN */
-
-.container {
-    max-width:1200px;
-    margin:45px auto;
-    padding:0 22px;
-}
-
-.section-title {
+.container{max-width:1100px;margin:auto;padding:35px 20px}
+.hero{
+    background:linear-gradient(120deg,#104b30,#238657);
+    color:white;
+    padding:42px;
+    border-radius:22px;
     margin-bottom:25px;
 }
-
-.section-title h2 {
+.hero h1{
     font-family:'Outfit',sans-serif;
-    font-size:26px;
+    font-size:34px;
+    margin-bottom:10px;
 }
-
-.section-title p {
-    font-size:13px;
-    color:var(--muted);
-    margin-top:5px;
-}
-
-/* FORM */
-
-.form-card {
-    background:white;
-    padding:32px;
-    border-radius:18px;
-    border:1px solid var(--border);
-    box-shadow:0 8px 30px rgba(20,60,40,.04);
-}
-
-.form-grid {
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:23px;
-}
-
-.field label {
-    display:block;
-    font-size:12px;
-    font-weight:700;
-    margin-bottom:9px;
-}
-
-.field input,
-.field select {
-    width:100%;
-    padding:14px;
-    border:1px solid var(--border);
-    border-radius:10px;
-    outline:none;
-    background:#fbfdfb;
-    color:var(--text);
+.hero p{line-height:1.7;max-width:700px;color:#e2f4e8}
+.badge{
+    display:inline-block;
+    background:#ffffff20;
+    padding:7px 12px;
+    border-radius:30px;
+    margin-bottom:15px;
     font-size:13px;
 }
-
-.field input:focus,
-.field select:focus {
-    border-color:var(--emerald);
-    box-shadow:0 0 0 3px rgba(32,166,106,.1);
-}
-
-.field small {
-    display:block;
-    margin-top:6px;
-    font-size:10px;
-    color:var(--muted);
-}
-
-.form-heading {
-    font-family:'Outfit',sans-serif;
-    font-size:16px;
-    color:var(--green);
-    margin:30px 0 17px;
-    padding-bottom:10px;
-    border-bottom:1px solid var(--border);
-}
-
-.form-heading:first-child {
-    margin-top:0;
-}
-
-.submit-btn {
-    width:100%;
-    margin-top:30px;
-    padding:16px;
-    background:var(--green);
-    color:white;
-    border:0;
-    border-radius:10px;
-    font-size:14px;
-    font-weight:800;
-    cursor:pointer;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-    transition:.3s;
-}
-
-.submit-btn:hover {
-    background:var(--emerald);
-    transform:translateY(-2px);
-}
-
-/* RESULTS */
-
-#results {
-    display:none;
-    margin-top:45px;
-}
-
-.result-heading {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
-    margin-bottom:22px;
-}
-
-.result-heading h2 {
-    font-family:'Outfit',sans-serif;
-    font-size:26px;
-}
-
-.result-heading p {
-    font-size:12px;
-    color:var(--muted);
-}
-
-.save-btn {
-    background:#e5f5eb;
-    color:var(--green);
-    border:0;
-    padding:12px 17px;
-    border-radius:9px;
-    font-weight:800;
-    cursor:pointer;
-}
-
-.crop-grid {
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:20px;
-}
-
-.crop-card {
-    background:white;
-    border:1px solid var(--border);
-    border-radius:17px;
-    overflow:hidden;
-    transition:.3s;
-}
-
-.crop-card:hover {
-    transform:translateY(-5px);
-    box-shadow:0 12px 30px rgba(20,60,40,.09);
-}
-
-.crop-top {
-    padding:23px;
-    background:linear-gradient(135deg,#e8f7ec,#f5fbf6);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.crop-emoji {
-    font-size:38px;
-}
-
-.score {
-    background:white;
-    border-radius:12px;
-    padding:9px 12px;
-    text-align:center;
-}
-
-.score strong {
-    display:block;
-    color:var(--green);
-    font-size:21px;
-}
-
-.score small {
-    color:var(--muted);
-    font-size:9px;
-}
-
-.crop-info {
-    padding:22px;
-}
-
-.crop-info h3 {
-    font-family:'Outfit',sans-serif;
-    font-size:21px;
-}
-
-.crop-info > p {
-    font-size:11px;
-    color:var(--muted);
-    margin-top:6px;
-}
-
-.crop-stats {
+.layout{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:12px;
-    margin-top:20px;
+    gap:22px;
 }
-
-.crop-stat {
-    background:#f5f9f6;
+.card{
+    background:var(--card);
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:17px;
+    box-shadow:var(--shadow);
+}
+.card h2{
+    font-family:'Outfit',sans-serif;
+    color:var(--dark);
+    margin-bottom:20px;
+    font-size:21px;
+}
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:#405449}
+input,select{
+    width:100%;
     padding:12px;
+    border:1px solid var(--border);
     border-radius:9px;
+    background:#fff;
+    font:inherit;
+    color:var(--text);
+    outline:none;
 }
-
-.crop-stat span {
-    display:block;
-    font-size:10px;
-    color:var(--muted);
-}
-
-.crop-stat strong {
-    display:block;
-    font-size:12px;
-    margin-top:5px;
-}
-
-.suitability {
-    margin-top:18px;
-}
-
-.suitability-label {
-    display:flex;
-    justify-content:space-between;
-    font-size:10px;
-    font-weight:700;
-    margin-bottom:7px;
-}
-
-.progress {
-    height:7px;
-    background:#e7eee9;
+input:focus,select:focus{border-color:var(--green)}
+button{
+    border:none;
     border-radius:10px;
+    padding:13px 18px;
+    background:var(--green);
+    color:white;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+}
+button:hover{background:var(--dark)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary-btn{width:100%;margin-top:20px}
+.results{margin-top:25px;display:none}
+.results h2{margin-bottom:15px}
+.result-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+.crop-result{
+    background:#fff;
+    border:1px solid var(--border);
+    padding:19px;
+    border-radius:13px;
+}
+.crop-result.best{border:2px solid #39a66a}
+.crop-top{display:flex;justify-content:space-between;gap:10px}
+.crop-result h3{color:var(--dark);font-size:19px}
+.score{
+    background:var(--light);
+    color:var(--green);
+    border-radius:20px;
+    padding:5px 10px;
+    font-weight:800;
+    height:max-content;
+    font-size:13px;
+}
+.crop-result p{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6}
+.crop-result .reason{color:#405449}
+.bar{
+    height:7px;
+    background:#e8eee9;
+    border-radius:20px;
+    margin-top:13px;
     overflow:hidden;
 }
-
-.progress div {
-    height:100%;
-    background:linear-gradient(90deg,#20a66a,#80d99e);
-    border-radius:10px;
-}
-
-.reason {
-    margin-top:16px;
-    padding:12px;
-    background:#f0f8f2;
-    color:#426b50;
-    font-size:11px;
-    line-height:1.7;
-    border-radius:9px;
-}
-
-.warning {
+.bar span{display:block;height:100%;background:#2c9a60;border-radius:20px}
+.note{
+    margin-top:20px;
     background:#fff8e8;
-    border:1px solid #f2e5bd;
-    color:#80632a;
+    border:1px solid #f0dfb6;
     padding:15px;
-    border-radius:10px;
-    margin-top:22px;
-    font-size:11px;
-    line-height:1.8;
+    border-radius:12px;
+    color:#775b20;
+    font-size:13px;
+    line-height:1.6;
 }
-
-/* EMPTY STATE */
-
-.empty {
-    background:white;
-    padding:35px;
-    text-align:center;
-    border-radius:15px;
+.empty{
     color:var(--muted);
-}
-
-/* FOOTER */
-
-footer {
-    background:#0b2c20;
-    color:#b8cbbd;
-    padding:27px;
+    padding:25px;
     text-align:center;
-    font-size:11px;
-    margin-top:70px;
 }
-
-/* RESPONSIVE */
-
-@media(max-width:800px) {
-    .crop-grid {
-        grid-template-columns:repeat(2,1fr);
-    }
+footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    padding:25px;
 }
-
-@media(max-width:550px) {
-    header {
-        padding:0 5%;
-        height:68px;
-    }
-
-    .brand h2 {
-        font-size:19px;
-    }
-
-    .hero {
-        padding:48px 6%;
-    }
-
-    .container {
-        padding:0 14px;
-        margin:30px auto;
-    }
-
-    .form-card {
-        padding:20px;
-    }
-
-    .form-grid {
-        grid-template-columns:1fr;
-        gap:18px;
-    }
-
-    .crop-grid {
-        grid-template-columns:1fr;
-    }
-
-    .result-heading h2 {
-        font-size:23px;
-    }
+@media(max-width:750px){
+    .layout{grid-template-columns:1fr}
+    .hero{padding:27px}
+    .hero h1{font-size:28px}
+}
+@media(max-width:480px){
+    .form-grid,.result-grid{grid-template-columns:1fr}
+    header{padding:13px 4%}
+    .logo{font-size:19px}
+    .container{padding:22px 13px}
 }
 </style>
 </head>
@@ -474,796 +203,499 @@ footer {
 <body>
 
 <header>
-
-    <a href="index.html" class="brand">
-        <div class="logo">🌱</div>
-        <div>
-            <h2>CROPWISE</h2>
-            <small>SMART AGRICULTURE</small>
-        </div>
-    </a>
-
-    <a href="index.html" class="back">← Home</a>
-
+    <a href="index.html" class="logo">🌱 CROPWISE</a>
+    <div class="header-right">
+        <a href="index.html" class="back" data-t="back">← Home</a>
+        <select id="cropwiseLanguage" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+        </select>
+    </div>
 </header>
-
-
-<section class="hero">
-
-    <span>INTELLIGENT FARMING SYSTEM</span>
-
-    <h1>Smart Crop Recommendation</h1>
-
-    <p>
-        Discover crops that may suit your agricultural conditions.
-        Enter your location, soil characteristics, season, rainfall
-        and water availability to generate data-driven suggestions.
-    </p>
-
-</section>
-
 
 <main class="container">
 
-    <div class="section-title">
-        <h2>🌾 Enter Your Farm Details</h2>
-        <p>Provide accurate information for more relevant recommendations.</p>
-    </div>
+<section class="hero">
+    <span class="badge" data-t="badge">🌾 SMART AGRICULTURE TOOL</span>
+    <h1 data-t="title">Smart Crop Recommendation</h1>
+    <p data-t="intro">
+        Find suitable crops using your soil type, soil pH, farming season,
+        rainfall and water availability.
+    </p>
+</section>
 
+<div class="layout">
 
-    <form id="cropForm" class="form-card">
+<section class="card">
+    <h2 data-t="farmTitle">🌱 Farm Information</h2>
 
-        <h3 class="form-heading">01. Location Information</h3>
+    <form id="recommendationForm">
 
         <div class="form-grid">
 
             <div class="field">
-                <label>State</label>
-
-                <select id="state" required>
+                <label data-t="stateLabel" for="state">State</label>
+                <select id="state">
                     <option value="Karnataka">Karnataka</option>
+                    <option value="Maharashtra">Maharashtra</option>
                     <option value="Tamil Nadu">Tamil Nadu</option>
-                    <option value="Kerala">Kerala</option>
                     <option value="Andhra Pradesh">Andhra Pradesh</option>
                     <option value="Telangana">Telangana</option>
-                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Kerala">Kerala</option>
                     <option value="Other">Other</option>
                 </select>
             </div>
 
             <div class="field">
-                <label>District</label>
-
-                <select id="district" required>
-                    <option>Mysuru</option>
-                    <option>Mandya</option>
-                    <option>Hassan</option>
-                    <option>Chamarajanagar</option>
-                    <option>Kodagu</option>
-                    <option>Bengaluru</option>
-                    <option>Shivamogga</option>
-                    <option>Belagavi</option>
-                    <option>Dharwad</option>
-                    <option>Other</option>
+                <label data-t="districtLabel" for="district">District</label>
+                <select id="district">
+                    <option value="Mysuru">Mysuru</option>
+                    <option value="Mandya">Mandya</option>
+                    <option value="Hassan">Hassan</option>
+                    <option value="Kodagu">Kodagu</option>
+                    <option value="Chamarajanagar">Chamarajanagar</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Other">Other</option>
                 </select>
             </div>
 
-        </div>
-
-
-        <h3 class="form-heading">02. Soil Characteristics</h3>
-
-        <div class="form-grid">
-
             <div class="field">
-                <label>Soil Type</label>
-
+                <label data-t="soilLabel" for="soil">Soil Type</label>
                 <select id="soil" required>
-                    <option value="">Select soil type</option>
-                    <option value="Alluvial">Alluvial Soil</option>
-                    <option value="Black">Black Soil</option>
-                    <option value="Red">Red Soil</option>
-                    <option value="Laterite">Laterite Soil</option>
-                    <option value="Sandy">Sandy Soil</option>
-                    <option value="Clay">Clay Soil</option>
-                    <option value="Loamy">Loamy Soil</option>
+                    <option value="alluvial">Alluvial Soil</option>
+                    <option value="black">Black Soil</option>
+                    <option value="red">Red Soil</option>
+                    <option value="laterite">Laterite Soil</option>
+                    <option value="sandy">Sandy Soil</option>
+                    <option value="clay">Clay Soil</option>
+                    <option value="loamy">Loamy Soil</option>
                 </select>
             </div>
 
             <div class="field">
-                <label>Soil pH Value</label>
-
-                <input
-                    type="number"
-                    id="ph"
-                    min="3"
-                    max="10"
-                    step="0.1"
-                    placeholder="Example: 6.5"
-                    required
-                >
-
-                <small>Enter the pH value from your soil test, if available.</small>
+                <label data-t="phLabel" for="ph">Soil pH (0–14)</label>
+                <input type="number" id="ph" min="0" max="14" step="0.1" value="6.5" required>
             </div>
 
-        </div>
-
-
-        <h3 class="form-heading">03. Seasonal Information</h3>
-
-        <div class="form-grid">
-
             <div class="field">
-                <label>Farming Season</label>
-
-                <select id="season" required>
-                    <option value="">Select season</option>
-                    <option value="Kharif">Kharif (June – October)</option>
-                    <option value="Rabi">Rabi (October – March)</option>
-                    <option value="Zaid">Zaid (March – June)</option>
+                <label data-t="seasonLabel" for="season">Farming Season</label>
+                <select id="season">
+                    <option value="Kharif">Kharif</option>
+                    <option value="Rabi">Rabi</option>
+                    <option value="Zaid">Zaid</option>
                 </select>
             </div>
 
             <div class="field">
-                <label>Annual Rainfall (mm)</label>
-
-                <input
-                    type="number"
-                    id="rainfall"
-                    min="0"
-                    max="5000"
-                    placeholder="Example: 850"
-                    required
-                >
-
-                <small>Enter approximate annual rainfall in millimetres.</small>
+                <label data-t="rainLabel" for="rainfall">Annual Rainfall (mm)</label>
+                <input type="number" id="rainfall" min="0" max="10000" value="850" required>
             </div>
 
-        </div>
-
-
-        <h3 class="form-heading">04. Water and Land Information</h3>
-
-        <div class="form-grid">
-
             <div class="field">
-                <label>Water Availability</label>
-
-                <select id="water" required>
-                    <option value="">Select water availability</option>
-                    <option value="High">High – Reliable irrigation</option>
-                    <option value="Medium">Medium – Limited irrigation</option>
-                    <option value="Low">Low – Mainly rainfall dependent</option>
+                <label data-t="waterLabel" for="water">Water Availability</label>
+                <select id="water">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
                 </select>
             </div>
 
             <div class="field">
-                <label>Available Land (Acres)</label>
-
-                <input
-                    type="number"
-                    id="land"
-                    min="0.1"
-                    max="10000"
-                    step="0.1"
-                    placeholder="Example: 2.5"
-                    required
-                >
+                <label data-t="areaLabel" for="area">Farm Area (acres)</label>
+                <input type="number" id="area" min="0.1" step="0.1" value="2" required>
             </div>
 
         </div>
 
-
-        <button type="submit" class="submit-btn">
-            🌱 Generate Smart Recommendations
+        <button type="submit" class="primary-btn" data-t="generate">
+            🌱 Generate Crop Recommendations
         </button>
 
     </form>
+</section>
 
+<section class="card">
+    <h2 data-t="howTitle">📊 How It Works</h2>
 
-    <section id="results">
+    <p style="line-height:1.8;color:#708077;font-size:14px" data-t="howIntro">
+        CROPWISE evaluates farming conditions using a rule-based scoring
+        method to identify potentially suitable crops.
+    </p>
 
-        <div class="result-heading">
+    <div style="margin-top:22px">
 
-            <div>
-                <h2>Recommended Crops</h2>
-                <p id="resultDescription"></p>
-            </div>
+        <p style="margin-bottom:17px">🌱 <strong data-t="step1">Soil suitability</strong><br>
+        <small data-t="step1d">Checks crop compatibility with soil type.</small></p>
 
-            <button class="save-btn" id="saveBtn">
-                ♡ Save Results
-            </button>
+        <p style="margin-bottom:17px">🧪 <strong data-t="step2">Soil pH</strong><br>
+        <small data-t="step2d">Checks the approximate preferred pH range.</small></p>
 
-        </div>
+        <p style="margin-bottom:17px">🌦️ <strong data-t="step3">Season and rainfall</strong><br>
+        <small data-t="step3d">Evaluates seasonal and rainfall conditions.</small></p>
 
-        <div id="cropResults" class="crop-grid"></div>
+        <p style="margin-bottom:17px">💧 <strong data-t="step4">Water availability</strong><br>
+        <small data-t="step4d">Considers the available irrigation water.</small></p>
 
-        <div class="warning">
-            <strong>Important agricultural advisory:</strong>
-            These scores are illustrative rule-based suitability
-            estimates, not scientifically validated yield predictions.
-            Actual crop suitability depends on local climate, soil
-            testing, variety, irrigation, pests, planting dates and
-            agricultural practices. Consult your local Krishi Vigyan
-            Kendra or agricultural officer before making planting
-            decisions.
-        </div>
+    </div>
 
-    </section>
+    <div class="note" data-t="note">
+        Note: Recommendations are educational estimates based on
+        simplified suitability rules. They are not guaranteed yield
+        predictions or professional agricultural prescriptions.
+    </div>
+</section>
+
+</div>
+
+<section class="results" id="results">
+    <h2 data-t="resultTitle">🌾 Recommended Crops</h2>
+    <p id="resultSummary" style="color:#708077;margin-bottom:17px"></p>
+    <div class="result-grid" id="resultGrid"></div>
+</section>
 
 </main>
 
-
 <footer>
-    © 2026 CROPWISE | Empowering Farmers with Data-Driven Decisions.
+    © 2026 CROPWISE — Smart Agriculture & Crop Intelligence Platform 🌱
 </footer>
 
-
 <script>
+const translations = {
+    en: {
+        back:"← Home",
+        badge:"🌾 SMART AGRICULTURE TOOL",
+        title:"Smart Crop Recommendation",
+        intro:"Find suitable crops using your soil type, soil pH, farming season, rainfall and water availability.",
+        farmTitle:"🌱 Farm Information",
+        stateLabel:"State",
+        districtLabel:"District",
+        soilLabel:"Soil Type",
+        phLabel:"Soil pH (0–14)",
+        seasonLabel:"Farming Season",
+        rainLabel:"Annual Rainfall (mm)",
+        waterLabel:"Water Availability",
+        areaLabel:"Farm Area (acres)",
+        generate:"🌱 Generate Crop Recommendations",
+        howTitle:"📊 How It Works",
+        howIntro:"CROPWISE evaluates farming conditions using a rule-based scoring method to identify potentially suitable crops.",
+        step1:"Soil suitability",
+        step1d:"Checks crop compatibility with soil type.",
+        step2:"Soil pH",
+        step2d:"Checks the approximate preferred pH range.",
+        step3:"Season and rainfall",
+        step3d:"Evaluates seasonal and rainfall conditions.",
+        step4:"Water availability",
+        step4d:"Considers the available irrigation water.",
+        note:"Note: Recommendations are educational estimates based on simplified suitability rules. They are not guaranteed yield predictions or professional agricultural prescriptions.",
+        resultTitle:"🌾 Recommended Crops",
+        resultSummary:"Based on the information you entered.",
+        duration:"Growing duration",
+        waterNeed:"Water requirement",
+        seasons:"Suitable seasons",
+        reason:"Suitability",
+        days:"days",
+        noResults:"No suitable crops found. Try changing your farming conditions.",
+        saved:"Recommendation saved to your crop history.",
+        error:"Please enter valid values.",
+        best:"BEST MATCH",
+        backButton:"Back to Home"
+    },
+    kn: {
+        back:"← ಮುಖಪುಟ",
+        badge:"🌾 ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಸಾಧನ",
+        title:"ಸ್ಮಾರ್ಟ್ ಬೆಳೆ ಶಿಫಾರಸು",
+        intro:"ನಿಮ್ಮ ಮಣ್ಣಿನ ಪ್ರಕಾರ, ಮಣ್ಣಿನ pH, ಕೃಷಿ ಋತು, ಮಳೆ ಮತ್ತು ನೀರಿನ ಲಭ್ಯತೆಯ ಆಧಾರದ ಮೇಲೆ ಸೂಕ್ತ ಬೆಳೆಗಳನ್ನು ಕಂಡುಹಿಡಿಯಿರಿ.",
+        farmTitle:"🌱 ಕೃಷಿ ಮಾಹಿತಿ",
+        stateLabel:"ರಾಜ್ಯ",
+        districtLabel:"ಜಿಲ್ಲೆ",
+        soilLabel:"ಮಣ್ಣಿನ ಪ್ರಕಾರ",
+        phLabel:"ಮಣ್ಣಿನ pH (0–14)",
+        seasonLabel:"ಕೃಷಿ ಋತು",
+        rainLabel:"ವಾರ್ಷಿಕ ಮಳೆ (mm)",
+        waterLabel:"ನೀರಿನ ಲಭ್ಯತೆ",
+        areaLabel:"ಕೃಷಿ ಭೂಮಿಯ ವಿಸ್ತೀರ್ಣ (ಎಕರೆ)",
+        generate:"🌱 ಬೆಳೆ ಶಿಫಾರಸುಗಳನ್ನು ಪಡೆಯಿರಿ",
+        howTitle:"📊 ಇದು ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
+        howIntro:"ಸೂಕ್ತ ಬೆಳೆಗಳನ್ನು ಗುರುತಿಸಲು CROPWISE ನಿಯಮ ಆಧಾರಿತ ಅಂಕಗಳ ವಿಧಾನವನ್ನು ಬಳಸುತ್ತದೆ.",
+        step1:"ಮಣ್ಣಿನ ಸೂಕ್ತತೆ",
+        step1d:"ಬೆಳೆ ಮತ್ತು ಮಣ್ಣಿನ ಹೊಂದಾಣಿಕೆಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+        step2:"ಮಣ್ಣಿನ pH",
+        step2d:"ಬೆಳೆಗೆ ಸೂಕ್ತವಾದ ಅಂದಾಜು pH ಮಟ್ಟವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+        step3:"ಋತು ಮತ್ತು ಮಳೆ",
+        step3d:"ಋತುಮಾನ ಮತ್ತು ಮಳೆಯ ಪರಿಸ್ಥಿತಿಯನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡುತ್ತದೆ.",
+        step4:"ನೀರಿನ ಲಭ್ಯತೆ",
+        step4d:"ಲಭ್ಯವಿರುವ ನೀರಾವರಿ ನೀರನ್ನು ಪರಿಗಣಿಸುತ್ತದೆ.",
+        note:"ಸೂಚನೆ: ಈ ಶಿಫಾರಸುಗಳು ಸರಳೀಕೃತ ನಿಯಮಗಳ ಆಧಾರದ ಮೇಲೆ ನೀಡಲಾದ ಶೈಕ್ಷಣಿಕ ಅಂದಾಜುಗಳಾಗಿವೆ. ಇವು ಖಚಿತ ಇಳುವರಿ ಅಥವಾ ವೃತ್ತಿಪರ ಕೃಷಿ ಸಲಹೆಯಲ್ಲ.",
+        resultTitle:"🌾 ಶಿಫಾರಸು ಮಾಡಲಾದ ಬೆಳೆಗಳು",
+        resultSummary:"ನೀವು ನಮೂದಿಸಿದ ಮಾಹಿತಿಯ ಆಧಾರದ ಮೇಲೆ.",
+        duration:"ಬೆಳೆಯುವ ಅವಧಿ",
+        waterNeed:"ನೀರಿನ ಅವಶ್ಯಕತೆ",
+        seasons:"ಸೂಕ್ತ ಋತುಗಳು",
+        reason:"ಸೂಕ್ತತೆ",
+        days:"ದಿನಗಳು",
+        noResults:"ಸೂಕ್ತ ಬೆಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಕೃಷಿ ಮಾಹಿತಿಯನ್ನು ಬದಲಾಯಿಸಿ ಪ್ರಯತ್ನಿಸಿ.",
+        saved:"ಬೆಳೆ ಶಿಫಾರಸು ಇತಿಹಾಸದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ.",
+        error:"ದಯವಿಟ್ಟು ಸರಿಯಾದ ಮೌಲ್ಯಗಳನ್ನು ನಮೂದಿಸಿ.",
+        best:"ಅತ್ಯುತ್ತಮ ಹೊಂದಾಣಿಕೆ",
+        backButton:"ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ"
+    }
+};
 
-const crops = [
+const cropNames = {
+    en:{
+        Rice:"Rice",Ragi:"Finger Millet (Ragi)",Maize:"Maize",
+        Groundnut:"Groundnut",Cotton:"Cotton",TurDal:"Pigeon Pea",
+        Tomato:"Tomato",Chilli:"Chilli",GreenGram:"Green Gram",
+        Sugarcane:"Sugarcane"
+    },
+    kn:{
+        Rice:"ಭತ್ತ",Ragi:"ರಾಗಿ",Maize:"ಮೆಕ್ಕೆಜೋಳ",
+        Groundnut:"ನೆಲಗಡಲೆ",Cotton:"ಹತ್ತಿ",TurDal:"ತೊಗರಿ",
+        Tomato:"ಟೊಮೆಟೊ",Chilli:"ಮೆಣಸಿನಕಾಯಿ",
+        GreenGram:"ಹೆಸರುಕಾಳು",Sugarcane:"ಕಬ್ಬು"
+    }
+};
 
-{
-name:"Rice",
-emoji:"🌾",
-soils:["Alluvial","Clay","Loamy"],
-seasons:["Kharif","Rabi"],
-water:"High",
-rainMin:700,
-rainMax:2500,
-phMin:5,
-phMax:7,
-duration:"120–150 days",
-waterNeed:"High",
-description:"Requires sufficient water and suitable growing conditions."
-},
-
-{
-name:"Ragi",
-emoji:"🌾",
-soils:["Red","Laterite","Loamy","Sandy"],
-seasons:["Kharif","Rabi"],
-water:"Low",
-rainMin:400,
-rainMax:1000,
-phMin:5,
-phMax:7.5,
-duration:"100–120 days",
-waterNeed:"Low",
-description:"A drought-tolerant millet commonly cultivated in Karnataka."
-},
-
-{
-name:"Maize",
-emoji:"🌽",
-soils:["Alluvial","Red","Loamy","Black"],
-seasons:["Kharif","Rabi"],
-water:"Medium",
-rainMin:500,
-rainMax:1200,
-phMin:5.5,
-phMax:7.5,
-duration:"90–120 days",
-waterNeed:"Medium",
-description:"Suitable where drainage and moisture conditions are appropriate."
-},
-
-{
-name:"Groundnut",
-emoji:"🥜",
-soils:["Red","Sandy","Loamy"],
-seasons:["Kharif","Rabi"],
-water:"Low",
-rainMin:400,
-rainMax:1000,
-phMin:5.5,
-phMax:7,
-duration:"100–130 days",
-waterNeed:"Medium",
-description:"Requires well-drained soil and appropriate moisture."
-},
-
-{
-name:"Cotton",
-emoji:"🌿",
-soils:["Black","Alluvial"],
-seasons:["Kharif"],
-water:"Medium",
-rainMin:500,
-rainMax:1200,
-phMin:5.5,
-phMax:8,
-duration:"150–180 days",
-waterNeed:"Medium",
-description:"Often cultivated in black soils under suitable climatic conditions."
-},
-
-{
-name:"Tur Dal",
-emoji:"🫘",
-soils:["Black","Red","Loamy"],
-seasons:["Kharif"],
-water:"Low",
-rainMin:500,
-rainMax:1000,
-phMin:5.5,
-phMax:7.5,
-duration:"150–180 days",
-waterNeed:"Low",
-description:"A pulse crop that can tolerate moderate dry conditions."
-},
-
-{
-name:"Tomato",
-emoji:"🍅",
-soils:["Red","Loamy","Alluvial"],
-seasons:["Kharif","Rabi","Zaid"],
-water:"Medium",
-rainMin:400,
-rainMax:1200,
-phMin:5.5,
-phMax:7,
-duration:"90–120 days",
-waterNeed:"Medium",
-description:"Needs regular moisture, good drainage and appropriate management."
-},
-
-{
-name:"Chilli",
-emoji:"🌶️",
-soils:["Red","Black","Loamy"],
-seasons:["Kharif","Rabi"],
-water:"Medium",
-rainMin:500,
-rainMax:1200,
-phMin:5.5,
-phMax:7,
-duration:"120–150 days",
-waterNeed:"Medium",
-description:"Requires suitable temperature, drainage and moisture."
-},
-
-{
-name:"Green Gram",
-emoji:"🫛",
-soils:["Sandy","Loamy","Red"],
-seasons:["Kharif","Rabi","Zaid"],
-water:"Low",
-rainMin:300,
-rainMax:800,
-phMin:6,
-phMax:7.5,
-duration:"60–90 days",
-waterNeed:"Low",
-description:"A short-duration pulse crop suitable for several growing windows."
-},
-
-{
-name:"Sugarcane",
-emoji:"🎋",
-soils:["Black","Alluvial","Loamy"],
-seasons:["Kharif","Rabi"],
-water:"High",
-rainMin:750,
-rainMax:2000,
-phMin:6,
-phMax:8,
-duration:"10–18 months",
-waterNeed:"High",
-description:"A long-duration crop requiring substantial water and management."
-}
-
+const cropDatabase = [
+    {
+        id:"Rice",soil:["alluvial","clay","loamy"],
+        ph:[5.5,7.5],seasons:["Kharif","Rabi"],
+        rain:[1000,2500],water:"high",days:120,waterNeed:"High"
+    },
+    {
+        id:"Ragi",soil:["red","loamy","laterite"],
+        ph:[5,7.5],seasons:["Kharif","Rabi"],
+        rain:[400,1000],water:"low",days:100,waterNeed:"Low"
+    },
+    {
+        id:"Maize",soil:["alluvial","red","loamy"],
+        ph:[5.5,7.5],seasons:["Kharif","Rabi"],
+        rain:[500,1200],water:"medium",days:100,waterNeed:"Medium"
+    },
+    {
+        id:"Groundnut",soil:["red","sandy","loamy"],
+        ph:[5.5,7],seasons:["Kharif","Rabi"],
+        rain:[500,1000],water:"low",days:110,waterNeed:"Low"
+    },
+    {
+        id:"Cotton",soil:["black","alluvial","loamy"],
+        ph:[5.5,8],seasons:["Kharif"],
+        rain:[500,1200],water:"medium",days:160,waterNeed:"Medium"
+    },
+    {
+        id:"TurDal",soil:["black","red","loamy"],
+        ph:[5.5,7.5],seasons:["Kharif"],
+        rain:[600,1000],water:"low",days:150,waterNeed:"Low"
+    },
+    {
+        id:"Tomato",soil:["loamy","sandy","red"],
+        ph:[5.5,7],seasons:["Kharif","Rabi","Zaid"],
+        rain:[400,1000],water:"medium",days:90,waterNeed:"Medium"
+    },
+    {
+        id:"Chilli",soil:["black","red","loamy"],
+        ph:[5.5,7.5],seasons:["Kharif","Rabi"],
+        rain:[500,1200],water:"medium",days:120,waterNeed:"Medium"
+    },
+    {
+        id:"GreenGram",soil:["sandy","red","loamy"],
+        ph:[6,7.5],seasons:["Kharif","Rabi","Zaid"],
+        rain:[300,800],water:"low",days:70,waterNeed:"Low"
+    },
+    {
+        id:"Sugarcane",soil:["alluvial","black","loamy"],
+        ph:[6,8],seasons:["Kharif","Rabi"],
+        rain:[1000,1800],water:"high",days:330,waterNeed:"High"
+    }
 ];
 
+let currentLanguage = localStorage.getItem("cropwise-language") || "en";
 
-let latestResults = null;
+if(!translations[currentLanguage]) currentLanguage = "en";
 
-
-function getFormData() {
-
-    return {
-
-        state:document.getElementById("state").value,
-
-        district:document.getElementById("district").value,
-
-        soil:document.getElementById("soil").value,
-
-        ph:Number(document.getElementById("ph").value),
-
-        season:document.getElementById("season").value,
-
-        rainfall:Number(document.getElementById("rainfall").value),
-
-        water:document.getElementById("water").value,
-
-        land:Number(document.getElementById("land").value)
-
-    };
-
+function t(key){
+    return translations[currentLanguage][key] || translations.en[key] || key;
 }
 
+function applyLanguage(language){
+    currentLanguage = translations[language] ? language : "en";
 
-function calculateScore(crop,data) {
+    localStorage.setItem("cropwise-language",currentLanguage);
+    document.documentElement.lang = currentLanguage;
 
+    document.querySelectorAll("[data-t]").forEach(element=>{
+        const key = element.getAttribute("data-t");
+        element.textContent = t(key);
+    });
+
+    document.getElementById("cropwiseLanguage").value = currentLanguage;
+
+    if(document.getElementById("results").style.display === "block"){
+        generateResults(lastResults);
+    }
+}
+
+document.getElementById("cropwiseLanguage").addEventListener("change",function(){
+    applyLanguage(this.value);
+});
+
+let lastResults = [];
+
+function scoreCrop(crop,input){
     let score = 0;
-
     let reasons = [];
 
-    // SOIL COMPATIBILITY
-
-    if(crop.soils.includes(data.soil)) {
-
+    if(crop.soil.includes(input.soil)){
         score += 30;
-
-        reasons.push("Suitable soil category");
-
-    } else {
-
-        score += 5;
-
-        reasons.push("Soil compatibility needs verification");
-
+        reasons.push(currentLanguage==="kn"?"ಮಣ್ಣಿಗೆ ಹೊಂದಾಣಿಕೆ":"Suitable soil");
     }
 
-
-    // PH COMPATIBILITY
-
-    if(data.ph >= crop.phMin && data.ph <= crop.phMax) {
-
+    if(input.ph >= crop.ph[0] && input.ph <= crop.ph[1]){
         score += 20;
-
-        reasons.push("Soil pH within preferred range");
-
-    } else {
-
-        score += 5;
-
-        reasons.push("Soil pH may need management");
-
+        reasons.push(currentLanguage==="kn"?"pH ಹೊಂದಾಣಿಕೆ":"Suitable pH");
     }
 
-
-    // SEASON COMPATIBILITY
-
-    if(crop.seasons.includes(data.season)) {
-
+    if(crop.seasons.includes(input.season)){
         score += 20;
-
-        reasons.push("Season matches the general crop window");
-
-    } else {
-
-        score += 0;
-
-        reasons.push("Seasonal suitability is uncertain");
-
+        reasons.push(currentLanguage==="kn"?"ಋತುವಿಗೆ ಹೊಂದಾಣಿಕೆ":"Suitable season");
     }
 
-
-    // RAINFALL COMPATIBILITY
-
-    if(data.rainfall >= crop.rainMin &&
-       data.rainfall <= crop.rainMax) {
-
+    if(input.rainfall >= crop.rain[0] && input.rainfall <= crop.rain[1]){
         score += 20;
-
-        reasons.push("Rainfall is within the broad reference range");
-
-    } else {
-
-        score += 5;
-
-        reasons.push("Rainfall differs from the reference range");
-
-    }
-
-
-    // WATER COMPATIBILITY
-
-    const waterLevels = {
-        Low:1,
-        Medium:2,
-        High:3
-    };
-
-    const requiredLevels = {
-        Low:1,
-        Medium:2,
-        High:3
-    };
-
-    if(waterLevels[data.water] >= requiredLevels[crop.water]) {
-
+        reasons.push(currentLanguage==="kn"?"ಮಳೆ ಹೊಂದಾಣಿಕೆ":"Suitable rainfall");
+    }else if(input.rainfall >= crop.rain[0]*0.7 && input.rainfall <= crop.rain[1]*1.3){
         score += 10;
-
-        reasons.push("Water availability matches the reference need");
-
-    } else {
-
-        score += 2;
-
-        reasons.push("Water availability may be insufficient");
-
+        reasons.push(currentLanguage==="kn"?"ಮಳೆ ಭಾಗಶಃ ಹೊಂದಾಣಿಕೆ":"Partially suitable rainfall");
     }
 
+    const waterLevels = {low:1,medium:2,high:3};
+    const cropWater = {low:1,medium:2,high:3};
 
+    if(waterLevels[input.water] >= cropWater[crop.water]){
+        score += 10;
+        reasons.push(currentLanguage==="kn"?"ನೀರಿನ ಲಭ್ಯತೆ":"Water availability");
+    }
+
+    return {score,reasons};
+}
+
+function getInput(){
     return {
-
-        score:Math.min(score,100),
-
-        reasons:reasons
-
+        state:document.getElementById("state").value,
+        district:document.getElementById("district").value,
+        soil:document.getElementById("soil").value,
+        ph:Number(document.getElementById("ph").value),
+        season:document.getElementById("season").value,
+        rainfall:Number(document.getElementById("rainfall").value),
+        water:document.getElementById("water").value,
+        area:Number(document.getElementById("area").value)
     };
-
 }
 
+function generateResults(results){
+    const grid = document.getElementById("resultGrid");
+    grid.innerHTML = "";
 
-function generateRecommendations(data) {
-
-    return crops.map(function(crop) {
-
-        const result = calculateScore(crop,data);
-
-        return {
-
-            ...crop,
-
-            score:result.score,
-
-            reasons:result.reasons
-
-        };
-
-    })
-
-    .sort(function(a,b) {
-
-        return b.score-a.score;
-
-    })
-
-    .slice(0,6);
-
-}
-
-
-function displayResults(results,data) {
-
-    const container = document.getElementById("cropResults");
-
-    container.innerHTML = "";
-
-    if(!results.length) {
-
-        container.innerHTML =
-        '<div class="empty">No crop recommendations available.</div>';
-
+    if(!results.length){
+        grid.innerHTML = `<div class="empty">${t("noResults")}</div>`;
         return;
-
     }
 
+    results.forEach((item,index)=>{
+        const crop = item.crop;
+        const name = cropNames[currentLanguage][crop.id];
 
-    results.forEach(function(crop,index) {
+        const waterName = currentLanguage==="kn"
+            ? ({Low:"ಕಡಿಮೆ",Medium:"ಮಧ್ಯಮ",High:"ಹೆಚ್ಚು"}[crop.waterNeed])
+            : crop.waterNeed;
 
-        const card = document.createElement("article");
+        const seasons = currentLanguage==="kn"
+            ? crop.seasons.map(s=>({Kharif:"ಮುಂಗಾರು",Rabi:"ಹಿಂಗಾರು",Zaid:"ಬೇಸಿಗೆ"}[s])).join(", ")
+            : crop.seasons.join(", ");
 
-        card.className = "crop-card";
+        const reasons = item.reasons.join(", ");
 
-        card.innerHTML = `
+        const div = document.createElement("div");
+        div.className = "crop-result" + (index===0?" best":"");
 
+        div.innerHTML = `
             <div class="crop-top">
-
-                <div class="crop-emoji">${crop.emoji}</div>
-
-                <div class="score">
-
-                    <strong>${crop.score}%</strong>
-
-                    <small>RULE SCORE</small>
-
-                </div>
-
+                <h3>${name}</h3>
+                <span class="score">${item.score}%</span>
             </div>
-
-            <div class="crop-info">
-
-                <h3>${crop.name}</h3>
-
-                <p>${crop.description}</p>
-
-                <div class="crop-stats">
-
-                    <div class="crop-stat">
-
-                        <span>Growing Duration</span>
-
-                        <strong>${crop.duration}</strong>
-
-                    </div>
-
-                    <div class="crop-stat">
-
-                        <span>Water Requirement</span>
-
-                        <strong>${crop.waterNeed}</strong>
-
-                    </div>
-
-                    <div class="crop-stat">
-
-                        <span>Suitable Seasons</span>
-
-                        <strong>${crop.seasons.join(", ")}</strong>
-
-                    </div>
-
-                    <div class="crop-stat">
-
-                        <span>Land Area</span>
-
-                        <strong>${data.land} Acres</strong>
-
-                    </div>
-
-                </div>
-
-                <div class="suitability">
-
-                    <div class="suitability-label">
-
-                        <span>Rule-based suitability</span>
-
-                        <span>${crop.score}%</span>
-
-                    </div>
-
-                    <div class="progress">
-
-                        <div style="width:${crop.score}%"></div>
-
-                    </div>
-
-                </div>
-
-                <div class="reason">
-
-                    <strong>Analysis:</strong><br>
-
-                    ${crop.reasons.join(" • ")}
-
-                </div>
-
-            </div>
-
+            ${index===0?`<p><strong>⭐ ${t("best")}</strong></p>`:""}
+            <p><strong>${t("duration")}:</strong> ${crop.days} ${t("days")}</p>
+            <p><strong>${t("waterNeed")}:</strong> ${waterName}</p>
+            <p><strong>${t("seasons")}:</strong> ${seasons}</p>
+            <p class="reason"><strong>${t("reason")}:</strong> ${reasons}</p>
+            <div class="bar"><span style="width:${item.score}%"></span></div>
         `;
 
-        container.appendChild(card);
-
+        grid.appendChild(div);
     });
-
-    document.getElementById("resultDescription").textContent =
-
-        data.district + ", " + data.state +
-        " | " + data.season +
-        " | " + results.length + " suggested crops";
-
-    document.getElementById("results").style.display = "block";
-
 }
 
-
-document.getElementById("cropForm").addEventListener("submit",function(event) {
-
+document.getElementById("recommendationForm").addEventListener("submit",function(event){
     event.preventDefault();
 
-    const data = getFormData();
+    const input = getInput();
 
     if(
-
-        !data.soil ||
-
-        !data.season ||
-
-        !data.water ||
-
-        !Number.isFinite(data.ph) ||
-
-        !Number.isFinite(data.rainfall) ||
-
-        !Number.isFinite(data.land) ||
-
-        data.ph < 3 ||
-
-        data.ph > 10 ||
-
-        data.rainfall < 0 ||
-
-        data.rainfall > 5000 ||
-
-        data.land <= 0
-
-    ) {
-
-        alert("Please enter valid agricultural details.");
-
+        !Number.isFinite(input.ph) || input.ph<0 || input.ph>14 ||
+        !Number.isFinite(input.rainfall) || input.rainfall<0 ||
+        !Number.isFinite(input.area) || input.area<=0
+    ){
+        alert(t("error"));
         return;
-
     }
 
-    latestResults = {
+    lastResults = cropDatabase.map(crop=>{
+        const result = scoreCrop(crop,input);
+        return {
+            crop,
+            score:result.score,
+            reasons:result.reasons
+        };
+    }).filter(item=>item.score>0)
+      .sort((a,b)=>b.score-a.score)
+      .slice(0,6);
 
+    document.getElementById("results").style.display="block";
+
+    document.getElementById("resultSummary").textContent =
+        t("resultSummary")+" "+input.district+", "+input.state;
+
+    generateResults(lastResults);
+
+    const saved = {
+        id:Date.now(),
         date:new Date().toISOString(),
-
-        inputs:data,
-
-        recommendations:generateRecommendations(data)
-
+        inputs:input,
+        recommendations:lastResults.map(item=>({
+            crop:cropNames.en[item.crop.id],
+            score:item.score
+        }))
     };
 
-    displayResults(latestResults.recommendations,data);
+    try{
+        const history = JSON.parse(localStorage.getItem("cropwise-history") || "[]");
+        history.unshift(saved);
+        localStorage.setItem("cropwise-history",JSON.stringify(history.slice(0,50)));
+        alert(t("saved"));
+    }catch(error){
+        console.error("Unable to save history:",error);
+    }
 
     document.getElementById("results").scrollIntoView({
-
-        behavior:"smooth"
-
+        behavior:"smooth",
+        block:"start"
     });
-
 });
 
-
-document.getElementById("saveBtn").addEventListener("click",function() {
-
-    if(!latestResults) {
-
-        alert("Generate recommendations first.");
-
-        return;
-
-    }
-
-    let history = [];
-
-    try {
-
-        history = JSON.parse(
-
-            localStorage.getItem("cropwise-history") || "[]"
-
-        );
-
-        if(!Array.isArray(history)) history = [];
-
-    } catch(error) {
-
-        history = [];
-
-    }
-
-    history.unshift(latestResults);
-
-    history = history.slice(0,50);
-
-    localStorage.setItem(
-
-        "cropwise-history",
-
-        JSON.stringify(history)
-
-    );
-
-    alert("Your crop recommendations have been saved successfully!");
-
-});
-
-
-if(window.lucide) {
-
-    lucide.createIcons();
-
-}
-
+applyLanguage(currentLanguage);
 </script>
+
+<script src="js/language.js"></script>
 
 </body>
 </html>
