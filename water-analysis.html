@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Requirement Analysis | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--green:#176b45;--green2:#238653;--light:#eaf6ee;
+--bg:#f5f8f5;--text:#183629;--muted:#718579;
+--border:#e4eee7;--shadow:0 8px 30px rgba(24,65,43,.07)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:#e49b38}
+.back{padding:10px 17px;border-radius:10px;background:var(--light);color:var(--green);text-decoration:none;font-weight:700}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+.heading{margin-bottom:25px}
+.heading h1{font-family:Outfit,sans-serif;font-size:34px;margin-bottom:8px}
+.heading p{color:var(--muted);line-height:1.7}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.panel{background:white;padding:24px;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);margin-bottom:20px}
+.panel h2{font-family:Outfit,sans-serif;font-size:21px;margin-bottom:18px}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white;color:var(--text);outline:none;margin-bottom:16px}
+input:focus,select:focus{border-color:var(--green)}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:10px;padding:14px 20px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer;width:100%}
+button:hover{background:var(--green2)}
+button.secondary{background:var(--light);color:var(--green)}
+.results{display:none}
+.results.show{display:block}
+.hero-result{background:linear-gradient(120deg,#155d3d,#278c5a);color:white;padding:23px;border-radius:15px;margin-bottom:15px}
+.hero-result small{opacity:.85}
+.big{font-family:Outfit,sans-serif;font-size:42px;font-weight:800;margin:8px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{background:#f6faf7;border:1px solid var(--border);padding:16px;border-radius:12px}
+.metric small{color:var(--muted)}
+.metric strong{display:block;font-size:21px;margin-top:8px;color:var(--green)}
+.advice{padding:13px;background:#f6faf7;border:1px solid var(--border);border-radius:11px;margin-top:10px;font-size:13px;line-height:1.6}
+.bar{height:12px;background:#edf2ee;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar div{height:100%;background:linear-gradient(90deg,#83c995,#176b45);width:0}
+.note{background:#fff8e9;border:1px solid #f5e7c4;color:#795b21;padding:17px;border-radius:12px;font-size:13px;line-height:1.7;margin-top:5px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:750px){
+.layout{grid-template-columns:1fr}
+.heading h1{font-size:28px}
+}
+@media(max-width:430px){
+.field-grid{grid-template-columns:1fr}
+header{padding:0 5%}
+}
+@media print{
+header,form,.note,footer,.no-print{display:none!important}
+body{background:white}
+main{margin:0}
+.panel{box-shadow:none;break-inside:avoid}
+.results{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">CROP<span>WISE</span></a>
+<a href="index.html" class="back">← Home</a>
+</header>
+
+<main>
+<div class="heading">
+<h1>💧 Water Requirement Analysis</h1>
+<p>Estimate crop water needs, calculate irrigation volume and understand how rainfall and irrigation efficiency affect farm water planning.</p>
+</div>
+
+<div class="layout">
+
+<section class="panel">
+<h2>Enter Farm Details</h2>
+
+<form id="waterForm">
+
+<label for="crop">Select Crop</label>
+<select id="crop">
+<option value="rice">Rice</option>
+<option value="ragi">Ragi</option>
+<option value="maize">Maize</option>
+<option value="groundnut">Groundnut</option>
+<option value="cotton">Cotton</option>
+<option value="tur">Tur Dal</option>
+<option value="tomato">Tomato</option>
+<option value="sugarcane">Sugarcane</option>
+<option value="greengram">Green Gram</option>
+<option value="watermelon">Watermelon</option>
+</select>
+
+<div class="field-grid">
+<div>
+<label for="area">Farm Area (acres)</label>
+<input id="area" type="number" min="0.01" max="10000" step="0.01" value="2" required>
+</div>
+<div>
+<label for="rainfall">Effective Rainfall (mm)</label>
+<input id="rainfall" type="number" min="0" max="5000" value="100" required>
+</div>
+<div>
+<label for="efficiency">Irrigation Method</label>
+<select id="efficiency">
+<option value="0.90">Drip irrigation (90%)</option>
+<option value="0.75">Sprinkler (75%)</option>
+<option value="0.60">Surface / flood (60%)</option>
+</select>
+</div>
+<div>
+<label for="stage">Crop Growth Stage</label>
+<select id="stage">
+<option value="1">Initial stage</option>
+<option value="1.15">Development stage</option>
+<option value="1.30" selected>Mid-season stage</option>
+<option value="0.80">Late season stage</option>
+</select>
+</div>
+</div>
+
+<label for="soil">Soil Water Retention</label>
+<select id="soil">
+<option value="medium">Medium</option>
+<option value="high">High</option>
+<option value="low">Low</option>
+</select>
+
+<button type="submit">Calculate Water Requirement →</button>
+</form>
+</section>
+
+<section class="panel">
+<h2>Water Analysis Report</h2>
+
+<div id="empty">
+<div style="font-size:55px;margin:20px 0">💧</div>
+<h3>Ready to Calculate</h3>
+<p style="color:var(--muted);line-height:1.7;margin-top:10px">Enter your farm information to calculate estimated crop water requirements and irrigation volume.</p>
+</div>
+
+<div class="results" id="results">
+<div class="hero-result">
+<small>Estimated irrigation water required</small>
+<div class="big" id="waterLitres">--</div>
+<div id="waterDescription">For your selected farm</div>
+</div>
+
+<div class="metrics">
+<div class="metric">
+<small>Water per acre</small>
+<strong id="perAcre">--</strong>
+</div>
+<div class="metric">
+<small>Water volume</small>
+<strong id="cubic">--</strong>
+</div>
+<div class="metric">
+<small>Crop water need</small>
+<strong id="cropNeed">--</strong>
+</div>
+<div class="metric">
+<small>Net irrigation depth</small>
+<strong id="netDepth">--</strong>
+</div>
+<div class="metric">
+<small>Effective rainfall</small>
+<strong id="rainUsed">--</strong>
+</div>
+<div class="metric">
+<small>Estimated irrigation</small>
+<strong id="irrigation">--</strong>
+</div>
+</div>
+
+<h3 style="margin-top:22px">Water Requirement Breakdown</h3>
+<div class="bar"><div id="waterBar"></div></div>
+<p id="breakdown" style="font-size:13px;color:var(--muted);line-height:1.6"></p>
+
+<h3 style="margin-top:22px">Smart Irrigation Suggestions</h3>
+<div id="suggestions"></div>
+
+<button class="secondary no-print" style="margin-top:18px" onclick="window.print()">Print Water Report</button>
+</div>
+</section>
+
+</div>
+
+<div class="panel">
+<h2>How Water Requirement Is Calculated</h2>
+<p style="color:var(--muted);font-size:14px;line-height:1.8">
+The tool uses an illustrative crop water requirement, adjusts it for the selected growth stage, subtracts effective rainfall and adjusts for irrigation efficiency.
+</p>
+<div class="advice">
+<strong>Basic calculation:</strong><br>
+Adjusted crop water need = Reference crop water need × Growth-stage factor<br>
+Net irrigation depth = Maximum of (Adjusted crop water need − Effective rainfall, 0)<br>
+Gross irrigation depth = Net irrigation depth ÷ Irrigation efficiency<br>
+Water volume (litres) = Gross irrigation depth (mm) × Farm area (m²)
+</div>
+</div>
+
+<div class="note">
+<strong>Important:</strong> Results are planning estimates, not real-time irrigation prescriptions. The crop water values are illustrative reference assumptions and are not calculated from live evapotranspiration, soil moisture sensors or local weather observations. Actual requirements vary with crop variety, climate, soil, growth stage and farming practices. Consult local agricultural experts for precise irrigation scheduling.
+</div>
+
+</main>
+
+<footer>CROPWISE — Smart Agriculture & Crop Intelligence Platform</footer>
+
+<script>
+const cropData={
+rice:{name:"Rice",water:1200,description:"Rice generally requires substantial water, especially in flooded cultivation systems."},
+ragi:{name:"Ragi",water:450,description:"Ragi is relatively drought tolerant once established, although moisture is important during critical growth stages."},
+maize:{name:"Maize",water:500,description:"Maize needs suitable soil moisture during flowering and grain development."},
+groundnut:{name:"Groundnut",water:500,description:"Groundnut needs adequate moisture during flowering, pegging and pod development."},
+cotton:{name:"Cotton",water:700,description:"Cotton water demand changes through the growing season. Avoid excessive waterlogging."},
+tur:{name:"Tur Dal",water:600,description:"Tur dal can tolerate some dry conditions after establishment, but water stress during flowering can affect production."},
+tomato:{name:"Tomato",water:600,description:"Tomato benefits from regular moisture, particularly during flowering and fruit development."},
+sugarcane:{name:"Sugarcane",water:1800,description:"Sugarcane is a long-duration crop with considerable water demand."},
+greengram:{name:"Green Gram",water:350,description:"Green gram is a short-duration crop. Moisture is important during flowering and pod formation."},
+watermelon:{name:"Watermelon",water:450,description:"Watermelon requires suitable moisture during vine growth and fruit development."}
+};
+
+function $(id){return document.getElementById(id)}
+
+function formatNumber(value){
+return Math.round(value).toLocaleString("en-IN");
+}
+
+function calculate(event){
+event.preventDefault();
+
+const cropKey=$("crop").value;
+const crop=cropData[cropKey];
+
+const area=Number($("area").value);
+const rainfall=Number($("rainfall").value);
+const efficiency=Number($("efficiency").value);
+const stage=Number($("stage").value);
+const soil=$("soil").value;
+
+if(!Number.isFinite(area)||!Number.isFinite(rainfall)||area<=0||rainfall<0||area>10000||rainfall>5000){
+alert("Please enter valid farm area and rainfall values.");
+return;
+}
+
+const adjustedNeed=crop.water*stage;
+const netDepth=Math.max(0,adjustedNeed-rainfall);
+const grossDepth=netDepth/efficiency;
+
+const areaSquareMetres=area*4046.8564224;
+const totalLitres=grossDepth*areaSquareMetres;
+const totalCubicMetres=totalLitres/1000;
+const perAcre=totalLitres/area;
+
+$("empty").style.display="none";
+$("results").classList.add("show");
+
+$("waterLitres").textContent=formatNumber(totalLitres)+" L";
+$("waterDescription").textContent=crop.name+" · "+area+" acre(s)";
+$("perAcre").textContent=formatNumber(perAcre)+" L";
+$("cubic").textContent=formatNumber(totalCubicMetres)+" m³";
+$("cropNeed").textContent=formatNumber(adjustedNeed)+" mm";
+$("netDepth").textContent=formatNumber(netDepth)+" mm";
+$("rainUsed").textContent=formatNumber(Math.min(rainfall,adjustedNeed))+" mm";
+$("irrigation").textContent=(grossDepth===0?"No additional water in this estimate":formatNumber(grossDepth)+" mm");
+
+const rainfallContribution=Math.min(rainfall,adjustedNeed);
+const remaining=Math.max(0,adjustedNeed-rainfallContribution);
+const rainPercent=adjustedNeed>0?(rainfallContribution/adjustedNeed)*100:0;
+
+$("waterBar").style.width=Math.min(100,rainPercent)+"%";
+$("breakdown").textContent=
+"Illustrative crop water need: "+formatNumber(adjustedNeed)+" mm. Effective rainfall contribution: "+formatNumber(rainfallContribution)+" mm. Remaining net irrigation requirement: "+formatNumber(remaining)+" mm. Gross irrigation is adjusted for the selected system efficiency.";
+
+const advice=[];
+
+advice.push(crop.description);
+
+if(rainfall>=adjustedNeed){
+advice.push("The entered effective rainfall meets or exceeds the estimated crop water need. This simplified calculation shows no additional irrigation requirement.");
+}else{
+advice.push("The estimated gross irrigation volume is "+formatNumber(totalLitres)+" litres for the selected farm area.");
+}
+
+if(soil==="low"){
+advice.push("Low water retention selected: consider suitable mulching and more frequent, smaller irrigation applications where appropriate.");
+}
+if(soil==="high"){
+advice.push("High water retention selected: monitor drainage and avoid over-irrigation or waterlogging.");
+}
+if(soil==="medium"){
+advice.push("Medium water retention selected: monitor soil moisture regularly and adjust irrigation intervals.");
+}
+
+if(efficiency>=0.89){
+advice.push("Drip irrigation can deliver water close to the root zone and may reduce application losses when properly designed and maintained.");
+}else if(efficiency>=0.74){
+advice.push("Sprinkler systems can distribute water across the field. Check pressure, wind and uniformity.");
+}else{
+advice.push("Surface irrigation may have greater application losses. Field levelling and careful water management can improve efficiency.");
+}
+
+if(stage===1.15||stage===1.30){
+advice.push("Pay attention to moisture during active crop growth and critical reproductive stages.");
+}
+
+$("suggestions").innerHTML="";
+advice.forEach(item=>{
+const div=document.createElement("div");
+div.className="advice";
+div.textContent="• "+item;
+$("suggestions").appendChild(div);
+});
+}
+
+$("waterForm").addEventListener("submit",calculate);
+</script>
+
+</body>
+</html>
