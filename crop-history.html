@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop History | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#166534;
+  --emerald:#16a34a;
+  --light:#f0fdf4;
+  --bg:#f7faf7;
+  --white:#fff;
+  --text:#183326;
+  --muted:#718477;
+  --border:#e2ebe4;
+  --shadow:0 10px 30px rgba(20,83,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{
+  background:white;border-bottom:1px solid var(--border);
+  padding:17px 5%;display:flex;justify-content:space-between;
+  align-items:center;gap:15px;position:sticky;top:0;z-index:10
+}
+.logo{font-family:'Outfit';font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:var(--emerald)}
+.back{background:var(--light);color:var(--green);padding:10px 17px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px}
+.container{max-width:1150px;margin:auto;padding:30px 20px 60px}
+.hero{
+  background:linear-gradient(120deg,#14532d,#16a34a);
+  color:white;border-radius:22px;padding:38px;margin-bottom:25px
+}
+.hero small{font-weight:700;letter-spacing:2px;color:#bbf7d0}
+.hero h1{font-family:'Outfit';font-size:36px;margin:12px 0}
+.hero p{max-width:650px;line-height:1.7;color:#e0f2e7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.card{background:white;border:1px solid var(--border);border-radius:16px;padding:21px;box-shadow:var(--shadow)}
+.stat-label{font-size:13px;color:var(--muted);font-weight:600}
+.stat-number{font-family:'Outfit';font-size:30px;font-weight:800;color:var(--green);margin-top:8px}
+.section-title{font-family:'Outfit';font-size:25px;margin:30px 0 15px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input,.toolbar select{
+  flex:1;min-width:180px;padding:13px;border:1px solid var(--border);
+  border-radius:10px;font:inherit;background:white;color:var(--text)
+}
+button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:white}
+.secondary{background:var(--light);color:var(--green)}
+.danger{background:#fff0f0;color:#b42318}
+button:hover{opacity:.86}
+.history-list{display:grid;gap:15px}
+.history-card{background:white;border:1px solid var(--border);border-radius:16px;padding:21px;box-shadow:var(--shadow)}
+.history-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.history-date{font-size:12px;color:var(--muted);margin-bottom:8px}
+.history-card h3{font-family:'Outfit';font-size:20px;color:var(--green)}
+.badge{background:var(--light);color:var(--green);padding:6px 11px;border-radius:30px;font-size:11px;font-weight:800;height:max-content}
+.details{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.detail{background:#f7faf7;border:1px solid var(--border);padding:8px 11px;border-radius:8px;font-size:12px;color:#52665a}
+.crop-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.crop-tag{background:#e9f8ed;color:#166534;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700}
+.empty{text-align:center;padding:50px 20px;background:white;border:1px dashed #b9cbbd;border-radius:16px}
+.empty .icon{font-size:48px;margin-bottom:12px}
+.empty h3{font-family:'Outfit';font-size:22px;margin-bottom:8px}
+.empty p{color:var(--muted);font-size:14px;line-height:1.7}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.notice{background:#fff7e6;border:1px solid #f5d58a;padding:15px;border-radius:12px;color:#79520b;font-size:13px;line-height:1.7;margin-top:20px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px){
+  .stats{grid-template-columns:1fr}
+  .hero{padding:27px}
+  .hero h1{font-size:29px}
+  .toolbar{flex-direction:column}
+  .toolbar input,.toolbar select{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">CROP<span>WISE</span> 🌱</a>
+  <a class="back" href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <small>FARMER DASHBOARD • SAVED ACTIVITY</small>
+  <h1>Your Crop Recommendation History</h1>
+  <p>Review your previously generated crop recommendations, check the conditions you entered and keep track of your farming decisions in one place.</p>
+</section>
+
+<section class="stats">
+  <div class="card">
+    <div class="stat-label">Total Saved Records</div>
+    <div class="stat-number" id="totalRecords">0</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Different Crops Recommended</div>
+    <div class="stat-number" id="differentCrops">0</div>
+  </div>
+  <div class="card">
+    <div class="stat-label">Latest Recommendation</div>
+    <div class="stat-number" id="latestDate" style="font-size:19px">--</div>
+  </div>
+</section>
+
+<h2 class="section-title">Saved Recommendations</h2>
+
+<div class="toolbar">
+  <input type="search" id="searchInput" placeholder="Search crop, soil or season...">
+  <select id="seasonFilter">
+    <option value="">All Seasons</option>
+    <option value="Kharif">Kharif</option>
+    <option value="Rabi">Rabi</option>
+    <option value="Zaid">Zaid</option>
+  </select>
+  <button class="secondary" id="exportBtn">↓ Export CSV</button>
+  <button class="danger" id="clearBtn">Clear All History</button>
+</div>
+
+<div class="history-list" id="historyList"></div>
+
+<div class="notice">
+  <strong>Storage information:</strong> Crop history is stored in your browser using LocalStorage. It is available on the same browser and device where the recommendations were saved. Clearing browser storage may remove these records.
+</div>
+
+</main>
+
+<footer>
+  CROPWISE — Smart Agriculture & Crop Intelligence Platform
+</footer>
+
+<script>
+const STORAGE_KEY = "cropwise-history";
+
+let historyData = [];
+
+function loadHistory(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const parsed = saved ? JSON.parse(saved) : [];
+    historyData = Array.isArray(parsed) ? parsed : [];
+  }catch(error){
+    historyData = [];
+    console.error("Could not read crop history:",error);
+  }
+}
+
+function getValue(obj,keys,fallback="Not specified"){
+  for(const key of keys){
+    if(obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== ""){
+      return obj[key];
+    }
+  }
+  return fallback;
+}
+
+function getInputs(record){
+  return record.inputs || record.formData || record.conditions || record.details || record;
+}
+
+function getRecommendations(record){
+  const possible =
+    record.recommendations ||
+    record.results ||
+    record.crops ||
+    record.recommendedCrops ||
+    [];
+
+  if(Array.isArray(possible)) return possible;
+
+  if(possible && typeof possible === "object"){
+    return Object.values(possible);
+  }
+
+  return [];
+}
+
+function getCropName(crop){
+  if(typeof crop === "string") return crop;
+
+  return getValue(
+    crop,
+    ["name","crop","cropName","title"],
+    "Unnamed crop"
+  );
+}
+
+function getDate(record){
+  const raw = getValue(
+    record,
+    ["date","timestamp","createdAt","savedAt"],
+    ""
+  );
+
+  if(!raw) return "Date not recorded";
+
+  const date = new Date(raw);
+
+  if(Number.isNaN(date.getTime())) return String(raw);
+
+  return date.toLocaleString("en-IN",{
+    day:"2-digit",
+    month:"short",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+function updateStats(){
+  const cropNames = new Set();
+
+  historyData.forEach(record=>{
+    getRecommendations(record).forEach(crop=>{
+      cropNames.add(getCropName(crop).toLowerCase());
+    });
+  });
+
+  document.getElementById("totalRecords").textContent=historyData.length;
+  document.getElementById("differentCrops").textContent=cropNames.size;
+
+  if(historyData.length){
+    const raw=getValue(
+      historyData[0],
+      ["date","timestamp","createdAt","savedAt"],
+      ""
+    );
+    const date=raw ? new Date(raw) : null;
+
+    document.getElementById("latestDate").textContent=
+      date && !Number.isNaN(date.getTime())
+      ? date.toLocaleDateString("en-IN",{day:"2-digit",month:"short"})
+      : "Available";
+  }else{
+    document.getElementById("latestDate").textContent="--";
+  }
+}
+
+function renderHistory(){
+  const list=document.getElementById("historyList");
+  const search=document.getElementById("searchInput").value.toLowerCase();
+  const season=document.getElementById("seasonFilter").value;
+
+  updateStats();
+
+  const filtered=historyData.filter(record=>{
+    const inputs=getInputs(record);
+
+    const soil=getValue(inputs,["soil","soilType"]);
+    const selectedSeason=getValue(inputs,["season"]);
+    const crops=getRecommendations(record).map(getCropName).join(" ");
+
+    const searchable=[
+      soil,
+      selectedSeason,
+      crops,
+      getValue(inputs,["district"]),
+      getValue(inputs,["state"])
+    ].join(" ").toLowerCase();
+
+    const matchesSearch=searchable.includes(search);
+    const matchesSeason=!season || String(selectedSeason).toLowerCase()===season.toLowerCase();
+
+    return matchesSearch && matchesSeason;
+  });
+
+  if(!filtered.length){
+    list.innerHTML=`
+      <div class="empty">
+        <div class="icon">📋</div>
+        <h3>${historyData.length ? "No matching records" : "No Crop History Yet"}</h3>
+        <p>${historyData.length
+          ? "Try changing your search or season filter."
+          : "Generate a crop recommendation using the Smart Crop Recommendation page. Save it there, and it will appear here."}</p>
+        <a href="recommendation.html" style="display:inline-block;margin-top:18px;background:#166534;color:white;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700">Generate Recommendation →</a>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML=filtered.map(record=>{
+    const originalIndex=historyData.indexOf(record);
+    const inputs=getInputs(record);
+    const crops=getRecommendations(record);
+
+    const state=getValue(inputs,["state"]);
+    const district=getValue(inputs,["district"]);
+    const soil=getValue(inputs,["soil","soilType"]);
+    const seasonName=getValue(inputs,["season"]);
+    const rainfall=getValue(inputs,["rainfall","annualRainfall"]);
+    const water=getValue(inputs,["water","waterAvailability"]);
+    const area=getValue(inputs,["area","farmArea"]);
+
+    const cropTags=crops.length
+      ? crops.map(crop=>{
+          const name=getCropName(crop);
+          const score=typeof crop==="object"
+            ? getValue(crop,["score","match","percentage"],"")
+            : "";
+
+          return `<span class="crop-tag">${escapeHTML(name)}${score!=="" ? " • "+escapeHTML(String(score))+"%" : ""}</span>`;
+        }).join("")
+      : `<span class="crop-tag">Recommendation details unavailable</span>`;
+
+    return `
+      <article class="history-card">
+        <div class="history-top">
+          <div>
+            <div class="history-date">📅 ${escapeHTML(getDate(record))}</div>
+            <h3>Crop Recommendation #${originalIndex+1}</h3>
+          </div>
+          <span class="badge">${escapeHTML(String(seasonName))}</span>
+        </div>
+
+        <div class="details">
+          <span class="detail">📍 ${escapeHTML(String(district))}, ${escapeHTML(String(state))}</span>
+          <span class="detail">🌱 Soil: ${escapeHTML(String(soil))}</span>
+          <span class="detail">🌧 Rainfall: ${escapeHTML(String(rainfall))}</span>
+          <span class="detail">💧 Water: ${escapeHTML(String(water))}</span>
+          <span class="detail">📐 Area: ${escapeHTML(String(area))}</span>
+        </div>
+
+        <strong style="font-size:13px;color:#52665a">Recommended Crops</strong>
+        <div class="crop-tags">${cropTags}</div>
+
+        <div class="card-actions">
+          <button class="danger" onclick="deleteRecord(${originalIndex})">Delete Record</button>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function deleteRecord(index){
+  if(!confirm("Delete this crop history record?")) return;
+
+  historyData.splice(index,1);
+  saveHistory();
+}
+
+function saveHistory(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(historyData));
+  renderHistory();
+}
+
+document.getElementById("searchInput").addEventListener("input",renderHistory);
+document.getElementById("seasonFilter").addEventListener("change",renderHistory);
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+  if(!historyData.length){
+    alert("There are no records to clear.");
+    return;
+  }
+
+  if(confirm("Are you sure you want to permanently clear all crop history records?")){
+    historyData=[];
+    saveHistory();
+  }
+});
+
+document.getElementById("exportBtn").addEventListener("click",()=>{
+  if(!historyData.length){
+    alert("No crop history available to export.");
+    return;
+  }
+
+  const rows=[
+    ["Date","State","District","Soil","Season","Rainfall","Water","Farm Area","Recommended Crops"]
+  ];
+
+  historyData.forEach(record=>{
+    const inputs=getInputs(record);
+
+    rows.push([
+      getDate(record),
+      getValue(inputs,["state"]),
+      getValue(inputs,["district"]),
+      getValue(inputs,["soil","soilType"]),
+      getValue(inputs,["season"]),
+      getValue(inputs,["rainfall","annualRainfall"]),
+      getValue(inputs,["water","waterAvailability"]),
+      getValue(inputs,["area","farmArea"]),
+      getRecommendations(record).map(getCropName).join("; ")
+    ]);
+  });
+
+  const csv=rows.map(row=>
+    row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")
+  ).join("\n");
+
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="CROPWISE_Crop_History.csv";
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
+
+window.addEventListener("storage",event=>{
+  if(event.key===STORAGE_KEY){
+    loadHistory();
+    renderHistory();
+  }
+});
+
+loadHistory();
+renderHistory();
+</script>
+
+</body>
+</html>
