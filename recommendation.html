@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Crop Recommendation | CROPWISE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --green:#176b45;
+    --dark:#103c2c;
+    --emerald:#20a66a;
+    --bg:#f5f9f6;
+    --card:#ffffff;
+    --text:#193c2c;
+    --muted:#75867b;
+    --border:#e4ece6;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button,input,select {
+    font:inherit;
+}
+
+a {
+    text-decoration:none;
+    color:inherit;
+}
+
+/* HEADER */
+
+header {
+    background:white;
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+    border-bottom:1px solid var(--border);
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo {
+    width:43px;
+    height:43px;
+    background:#e5f5e9;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    font-size:25px;
+}
+
+.brand h2 {
+    font-family:'Outfit',sans-serif;
+    color:var(--green);
+    font-size:23px;
+}
+
+.brand small {
+    font-size:9px;
+    letter-spacing:2px;
+    color:var(--muted);
+    font-weight:700;
+    display:block;
+}
+
+.back {
+    background:#e8f5ec;
+    color:var(--green);
+    padding:11px 17px;
+    border-radius:9px;
+    font-weight:700;
+    font-size:12px;
+}
+
+/* HERO */
+
+.hero {
+    background:
+    linear-gradient(90deg,rgba(8,48,30,.95),rgba(13,81,49,.79)),
+    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1500') center/cover;
+    color:white;
+    padding:65px 8%;
+}
+
+.hero span {
+    color:#91e3aa;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+.hero h1 {
+    font-family:'Outfit',sans-serif;
+    font-size:clamp(35px,5vw,55px);
+    margin-top:13px;
+}
+
+.hero p {
+    max-width:650px;
+    color:#d6e9dc;
+    font-size:14px;
+    line-height:1.9;
+    margin-top:12px;
+}
+
+/* MAIN */
+
+.container {
+    max-width:1200px;
+    margin:45px auto;
+    padding:0 22px;
+}
+
+.section-title {
+    margin-bottom:25px;
+}
+
+.section-title h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:26px;
+}
+
+.section-title p {
+    font-size:13px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+/* FORM */
+
+.form-card {
+    background:white;
+    padding:32px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    box-shadow:0 8px 30px rgba(20,60,40,.04);
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:23px;
+}
+
+.field label {
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:9px;
+}
+
+.field input,
+.field select {
+    width:100%;
+    padding:14px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    outline:none;
+    background:#fbfdfb;
+    color:var(--text);
+    font-size:13px;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color:var(--emerald);
+    box-shadow:0 0 0 3px rgba(32,166,106,.1);
+}
+
+.field small {
+    display:block;
+    margin-top:6px;
+    font-size:10px;
+    color:var(--muted);
+}
+
+.form-heading {
+    font-family:'Outfit',sans-serif;
+    font-size:16px;
+    color:var(--green);
+    margin:30px 0 17px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--border);
+}
+
+.form-heading:first-child {
+    margin-top:0;
+}
+
+.submit-btn {
+    width:100%;
+    margin-top:30px;
+    padding:16px;
+    background:var(--green);
+    color:white;
+    border:0;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    transition:.3s;
+}
+
+.submit-btn:hover {
+    background:var(--emerald);
+    transform:translateY(-2px);
+}
+
+/* RESULTS */
+
+#results {
+    display:none;
+    margin-top:45px;
+}
+
+.result-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.result-heading h2 {
+    font-family:'Outfit',sans-serif;
+    font-size:26px;
+}
+
+.result-heading p {
+    font-size:12px;
+    color:var(--muted);
+}
+
+.save-btn {
+    background:#e5f5eb;
+    color:var(--green);
+    border:0;
+    padding:12px 17px;
+    border-radius:9px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.crop-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.crop-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.crop-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(20,60,40,.09);
+}
+
+.crop-top {
+    padding:23px;
+    background:linear-gradient(135deg,#e8f7ec,#f5fbf6);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.crop-emoji {
+    font-size:38px;
+}
+
+.score {
+    background:white;
+    border-radius:12px;
+    padding:9px 12px;
+    text-align:center;
+}
+
+.score strong {
+    display:block;
+    color:var(--green);
+    font-size:21px;
+}
+
+.score small {
+    color:var(--muted);
+    font-size:9px;
+}
+
+.crop-info {
+    padding:22px;
+}
+
+.crop-info h3 {
+    font-family:'Outfit',sans-serif;
+    font-size:21px;
+}
+
+.crop-info > p {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:6px;
+}
+
+.crop-stats {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:20px;
+}
+
+.crop-stat {
+    background:#f5f9f6;
+    padding:12px;
+    border-radius:9px;
+}
+
+.crop-stat span {
+    display:block;
+    font-size:10px;
+    color:var(--muted);
+}
+
+.crop-stat strong {
+    display:block;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.suitability {
+    margin-top:18px;
+}
+
+.suitability-label {
+    display:flex;
+    justify-content:space-between;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.progress {
+    height:7px;
+    background:#e7eee9;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.progress div {
+    height:100%;
+    background:linear-gradient(90deg,#20a66a,#80d99e);
+    border-radius:10px;
+}
+
+.reason {
+    margin-top:16px;
+    padding:12px;
+    background:#f0f8f2;
+    color:#426b50;
+    font-size:11px;
+    line-height:1.7;
+    border-radius:9px;
+}
+
+.warning {
+    background:#fff8e8;
+    border:1px solid #f2e5bd;
+    color:#80632a;
+    padding:15px;
+    border-radius:10px;
+    margin-top:22px;
+    font-size:11px;
+    line-height:1.8;
+}
+
+/* EMPTY STATE */
+
+.empty {
+    background:white;
+    padding:35px;
+    text-align:center;
+    border-radius:15px;
+    color:var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    background:#0b2c20;
+    color:#b8cbbd;
+    padding:27px;
+    text-align:center;
+    font-size:11px;
+    margin-top:70px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+    .crop-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        padding:0 5%;
+        height:68px;
+    }
+
+    .brand h2 {
+        font-size:19px;
+    }
+
+    .hero {
+        padding:48px 6%;
+    }
+
+    .container {
+        padding:0 14px;
+        margin:30px auto;
+    }
+
+    .form-card {
+        padding:20px;
+    }
+
+    .form-grid {
+        grid-template-columns:1fr;
+        gap:18px;
+    }
+
+    .crop-grid {
+        grid-template-columns:1fr;
+    }
+
+    .result-heading h2 {
+        font-size:23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="brand">
+        <div class="logo">🌱</div>
+        <div>
+            <h2>CROPWISE</h2>
+            <small>SMART AGRICULTURE</small>
+        </div>
+    </a>
+
+    <a href="index.html" class="back">← Home</a>
+
+</header>
+
+
+<section class="hero">
+
+    <span>INTELLIGENT FARMING SYSTEM</span>
+
+    <h1>Smart Crop Recommendation</h1>
+
+    <p>
+        Discover crops that may suit your agricultural conditions.
+        Enter your location, soil characteristics, season, rainfall
+        and water availability to generate data-driven suggestions.
+    </p>
+
+</section>
+
+
+<main class="container">
+
+    <div class="section-title">
+        <h2>🌾 Enter Your Farm Details</h2>
+        <p>Provide accurate information for more relevant recommendations.</p>
+    </div>
+
+
+    <form id="cropForm" class="form-card">
+
+        <h3 class="form-heading">01. Location Information</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>State</label>
+
+                <select id="state" required>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>District</label>
+
+                <select id="district" required>
+                    <option>Mysuru</option>
+                    <option>Mandya</option>
+                    <option>Hassan</option>
+                    <option>Chamarajanagar</option>
+                    <option>Kodagu</option>
+                    <option>Bengaluru</option>
+                    <option>Shivamogga</option>
+                    <option>Belagavi</option>
+                    <option>Dharwad</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <h3 class="form-heading">02. Soil Characteristics</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Soil Type</label>
+
+                <select id="soil" required>
+                    <option value="">Select soil type</option>
+                    <option value="Alluvial">Alluvial Soil</option>
+                    <option value="Black">Black Soil</option>
+                    <option value="Red">Red Soil</option>
+                    <option value="Laterite">Laterite Soil</option>
+                    <option value="Sandy">Sandy Soil</option>
+                    <option value="Clay">Clay Soil</option>
+                    <option value="Loamy">Loamy Soil</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Soil pH Value</label>
+
+                <input
+                    type="number"
+                    id="ph"
+                    min="3"
+                    max="10"
+                    step="0.1"
+                    placeholder="Example: 6.5"
+                    required
+                >
+
+                <small>Enter the pH value from your soil test, if available.</small>
+            </div>
+
+        </div>
+
+
+        <h3 class="form-heading">03. Seasonal Information</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Farming Season</label>
+
+                <select id="season" required>
+                    <option value="">Select season</option>
+                    <option value="Kharif">Kharif (June – October)</option>
+                    <option value="Rabi">Rabi (October – March)</option>
+                    <option value="Zaid">Zaid (March – June)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Annual Rainfall (mm)</label>
+
+                <input
+                    type="number"
+                    id="rainfall"
+                    min="0"
+                    max="5000"
+                    placeholder="Example: 850"
+                    required
+                >
+
+                <small>Enter approximate annual rainfall in millimetres.</small>
+            </div>
+
+        </div>
+
+
+        <h3 class="form-heading">04. Water and Land Information</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Water Availability</label>
+
+                <select id="water" required>
+                    <option value="">Select water availability</option>
+                    <option value="High">High – Reliable irrigation</option>
+                    <option value="Medium">Medium – Limited irrigation</option>
+                    <option value="Low">Low – Mainly rainfall dependent</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Available Land (Acres)</label>
+
+                <input
+                    type="number"
+                    id="land"
+                    min="0.1"
+                    max="10000"
+                    step="0.1"
+                    placeholder="Example: 2.5"
+                    required
+                >
+            </div>
+
+        </div>
+
+
+        <button type="submit" class="submit-btn">
+            🌱 Generate Smart Recommendations
+        </button>
+
+    </form>
+
+
+    <section id="results">
+
+        <div class="result-heading">
+
+            <div>
+                <h2>Recommended Crops</h2>
+                <p id="resultDescription"></p>
+            </div>
+
+            <button class="save-btn" id="saveBtn">
+                ♡ Save Results
+            </button>
+
+        </div>
+
+        <div id="cropResults" class="crop-grid"></div>
+
+        <div class="warning">
+            <strong>Important agricultural advisory:</strong>
+            These scores are illustrative rule-based suitability
+            estimates, not scientifically validated yield predictions.
+            Actual crop suitability depends on local climate, soil
+            testing, variety, irrigation, pests, planting dates and
+            agricultural practices. Consult your local Krishi Vigyan
+            Kendra or agricultural officer before making planting
+            decisions.
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    © 2026 CROPWISE | Empowering Farmers with Data-Driven Decisions.
+</footer>
+
+
+<script>
+
+const crops = [
+
+{
+name:"Rice",
+emoji:"🌾",
+soils:["Alluvial","Clay","Loamy"],
+seasons:["Kharif","Rabi"],
+water:"High",
+rainMin:700,
+rainMax:2500,
+phMin:5,
+phMax:7,
+duration:"120–150 days",
+waterNeed:"High",
+description:"Requires sufficient water and suitable growing conditions."
+},
+
+{
+name:"Ragi",
+emoji:"🌾",
+soils:["Red","Laterite","Loamy","Sandy"],
+seasons:["Kharif","Rabi"],
+water:"Low",
+rainMin:400,
+rainMax:1000,
+phMin:5,
+phMax:7.5,
+duration:"100–120 days",
+waterNeed:"Low",
+description:"A drought-tolerant millet commonly cultivated in Karnataka."
+},
+
+{
+name:"Maize",
+emoji:"🌽",
+soils:["Alluvial","Red","Loamy","Black"],
+seasons:["Kharif","Rabi"],
+water:"Medium",
+rainMin:500,
+rainMax:1200,
+phMin:5.5,
+phMax:7.5,
+duration:"90–120 days",
+waterNeed:"Medium",
+description:"Suitable where drainage and moisture conditions are appropriate."
+},
+
+{
+name:"Groundnut",
+emoji:"🥜",
+soils:["Red","Sandy","Loamy"],
+seasons:["Kharif","Rabi"],
+water:"Low",
+rainMin:400,
+rainMax:1000,
+phMin:5.5,
+phMax:7,
+duration:"100–130 days",
+waterNeed:"Medium",
+description:"Requires well-drained soil and appropriate moisture."
+},
+
+{
+name:"Cotton",
+emoji:"🌿",
+soils:["Black","Alluvial"],
+seasons:["Kharif"],
+water:"Medium",
+rainMin:500,
+rainMax:1200,
+phMin:5.5,
+phMax:8,
+duration:"150–180 days",
+waterNeed:"Medium",
+description:"Often cultivated in black soils under suitable climatic conditions."
+},
+
+{
+name:"Tur Dal",
+emoji:"🫘",
+soils:["Black","Red","Loamy"],
+seasons:["Kharif"],
+water:"Low",
+rainMin:500,
+rainMax:1000,
+phMin:5.5,
+phMax:7.5,
+duration:"150–180 days",
+waterNeed:"Low",
+description:"A pulse crop that can tolerate moderate dry conditions."
+},
+
+{
+name:"Tomato",
+emoji:"🍅",
+soils:["Red","Loamy","Alluvial"],
+seasons:["Kharif","Rabi","Zaid"],
+water:"Medium",
+rainMin:400,
+rainMax:1200,
+phMin:5.5,
+phMax:7,
+duration:"90–120 days",
+waterNeed:"Medium",
+description:"Needs regular moisture, good drainage and appropriate management."
+},
+
+{
+name:"Chilli",
+emoji:"🌶️",
+soils:["Red","Black","Loamy"],
+seasons:["Kharif","Rabi"],
+water:"Medium",
+rainMin:500,
+rainMax:1200,
+phMin:5.5,
+phMax:7,
+duration:"120–150 days",
+waterNeed:"Medium",
+description:"Requires suitable temperature, drainage and moisture."
+},
+
+{
+name:"Green Gram",
+emoji:"🫛",
+soils:["Sandy","Loamy","Red"],
+seasons:["Kharif","Rabi","Zaid"],
+water:"Low",
+rainMin:300,
+rainMax:800,
+phMin:6,
+phMax:7.5,
+duration:"60–90 days",
+waterNeed:"Low",
+description:"A short-duration pulse crop suitable for several growing windows."
+},
+
+{
+name:"Sugarcane",
+emoji:"🎋",
+soils:["Black","Alluvial","Loamy"],
+seasons:["Kharif","Rabi"],
+water:"High",
+rainMin:750,
+rainMax:2000,
+phMin:6,
+phMax:8,
+duration:"10–18 months",
+waterNeed:"High",
+description:"A long-duration crop requiring substantial water and management."
+}
+
+];
+
+
+let latestResults = null;
+
+
+function getFormData() {
+
+    return {
+
+        state:document.getElementById("state").value,
+
+        district:document.getElementById("district").value,
+
+        soil:document.getElementById("soil").value,
+
+        ph:Number(document.getElementById("ph").value),
+
+        season:document.getElementById("season").value,
+
+        rainfall:Number(document.getElementById("rainfall").value),
+
+        water:document.getElementById("water").value,
+
+        land:Number(document.getElementById("land").value)
+
+    };
+
+}
+
+
+function calculateScore(crop,data) {
+
+    let score = 0;
+
+    let reasons = [];
+
+    // SOIL COMPATIBILITY
+
+    if(crop.soils.includes(data.soil)) {
+
+        score += 30;
+
+        reasons.push("Suitable soil category");
+
+    } else {
+
+        score += 5;
+
+        reasons.push("Soil compatibility needs verification");
+
+    }
+
+
+    // PH COMPATIBILITY
+
+    if(data.ph >= crop.phMin && data.ph <= crop.phMax) {
+
+        score += 20;
+
+        reasons.push("Soil pH within preferred range");
+
+    } else {
+
+        score += 5;
+
+        reasons.push("Soil pH may need management");
+
+    }
+
+
+    // SEASON COMPATIBILITY
+
+    if(crop.seasons.includes(data.season)) {
+
+        score += 20;
+
+        reasons.push("Season matches the general crop window");
+
+    } else {
+
+        score += 0;
+
+        reasons.push("Seasonal suitability is uncertain");
+
+    }
+
+
+    // RAINFALL COMPATIBILITY
+
+    if(data.rainfall >= crop.rainMin &&
+       data.rainfall <= crop.rainMax) {
+
+        score += 20;
+
+        reasons.push("Rainfall is within the broad reference range");
+
+    } else {
+
+        score += 5;
+
+        reasons.push("Rainfall differs from the reference range");
+
+    }
+
+
+    // WATER COMPATIBILITY
+
+    const waterLevels = {
+        Low:1,
+        Medium:2,
+        High:3
+    };
+
+    const requiredLevels = {
+        Low:1,
+        Medium:2,
+        High:3
+    };
+
+    if(waterLevels[data.water] >= requiredLevels[crop.water]) {
+
+        score += 10;
+
+        reasons.push("Water availability matches the reference need");
+
+    } else {
+
+        score += 2;
+
+        reasons.push("Water availability may be insufficient");
+
+    }
+
+
+    return {
+
+        score:Math.min(score,100),
+
+        reasons:reasons
+
+    };
+
+}
+
+
+function generateRecommendations(data) {
+
+    return crops.map(function(crop) {
+
+        const result = calculateScore(crop,data);
+
+        return {
+
+            ...crop,
+
+            score:result.score,
+
+            reasons:result.reasons
+
+        };
+
+    })
+
+    .sort(function(a,b) {
+
+        return b.score-a.score;
+
+    })
+
+    .slice(0,6);
+
+}
+
+
+function displayResults(results,data) {
+
+    const container = document.getElementById("cropResults");
+
+    container.innerHTML = "";
+
+    if(!results.length) {
+
+        container.innerHTML =
+        '<div class="empty">No crop recommendations available.</div>';
+
+        return;
+
+    }
+
+
+    results.forEach(function(crop,index) {
+
+        const card = document.createElement("article");
+
+        card.className = "crop-card";
+
+        card.innerHTML = `
+
+            <div class="crop-top">
+
+                <div class="crop-emoji">${crop.emoji}</div>
+
+                <div class="score">
+
+                    <strong>${crop.score}%</strong>
+
+                    <small>RULE SCORE</small>
+
+                </div>
+
+            </div>
+
+            <div class="crop-info">
+
+                <h3>${crop.name}</h3>
+
+                <p>${crop.description}</p>
+
+                <div class="crop-stats">
+
+                    <div class="crop-stat">
+
+                        <span>Growing Duration</span>
+
+                        <strong>${crop.duration}</strong>
+
+                    </div>
+
+                    <div class="crop-stat">
+
+                        <span>Water Requirement</span>
+
+                        <strong>${crop.waterNeed}</strong>
+
+                    </div>
+
+                    <div class="crop-stat">
+
+                        <span>Suitable Seasons</span>
+
+                        <strong>${crop.seasons.join(", ")}</strong>
+
+                    </div>
+
+                    <div class="crop-stat">
+
+                        <span>Land Area</span>
+
+                        <strong>${data.land} Acres</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="suitability">
+
+                    <div class="suitability-label">
+
+                        <span>Rule-based suitability</span>
+
+                        <span>${crop.score}%</span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div style="width:${crop.score}%"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="reason">
+
+                    <strong>Analysis:</strong><br>
+
+                    ${crop.reasons.join(" • ")}
+
+                </div>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+    document.getElementById("resultDescription").textContent =
+
+        data.district + ", " + data.state +
+        " | " + data.season +
+        " | " + results.length + " suggested crops";
+
+    document.getElementById("results").style.display = "block";
+
+}
+
+
+document.getElementById("cropForm").addEventListener("submit",function(event) {
+
+    event.preventDefault();
+
+    const data = getFormData();
+
+    if(
+
+        !data.soil ||
+
+        !data.season ||
+
+        !data.water ||
+
+        !Number.isFinite(data.ph) ||
+
+        !Number.isFinite(data.rainfall) ||
+
+        !Number.isFinite(data.land) ||
+
+        data.ph < 3 ||
+
+        data.ph > 10 ||
+
+        data.rainfall < 0 ||
+
+        data.rainfall > 5000 ||
+
+        data.land <= 0
+
+    ) {
+
+        alert("Please enter valid agricultural details.");
+
+        return;
+
+    }
+
+    latestResults = {
+
+        date:new Date().toISOString(),
+
+        inputs:data,
+
+        recommendations:generateRecommendations(data)
+
+    };
+
+    displayResults(latestResults.recommendations,data);
+
+    document.getElementById("results").scrollIntoView({
+
+        behavior:"smooth"
+
+    });
+
+});
+
+
+document.getElementById("saveBtn").addEventListener("click",function() {
+
+    if(!latestResults) {
+
+        alert("Generate recommendations first.");
+
+        return;
+
+    }
+
+    let history = [];
+
+    try {
+
+        history = JSON.parse(
+
+            localStorage.getItem("cropwise-history") || "[]"
+
+        );
+
+        if(!Array.isArray(history)) history = [];
+
+    } catch(error) {
+
+        history = [];
+
+    }
+
+    history.unshift(latestResults);
+
+    history = history.slice(0,50);
+
+    localStorage.setItem(
+
+        "cropwise-history",
+
+        JSON.stringify(history)
+
+    );
+
+    alert("Your crop recommendations have been saved successfully!");
+
+});
+
+
+if(window.lucide) {
+
+    lucide.createIcons();
+
+}
+
+</script>
+
+</body>
+</html>
