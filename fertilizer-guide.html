@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fertilizer Guide | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#166534;
+  --emerald:#16a34a;
+  --light:#f0fdf4;
+  --bg:#f7faf7;
+  --white:#ffffff;
+  --text:#183326;
+  --muted:#718477;
+  --border:#e2ebe4;
+  --shadow:0 10px 30px rgba(20,83,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{background:#fff;border-bottom:1px solid var(--border);padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:10}
+.logo{font-family:'Outfit',sans-serif;font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:var(--emerald)}
+.back{background:var(--light);color:var(--green);padding:10px 17px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px}
+.container{max-width:1150px;margin:auto;padding:30px 20px 60px}
+.hero{background:linear-gradient(120deg,#14532d,#16a34a);color:white;border-radius:22px;padding:38px;margin-bottom:25px;position:relative;overflow:hidden}
+.hero:after{content:"🌱";position:absolute;right:45px;top:20px;font-size:100px;opacity:.17}
+.hero small{font-weight:700;letter-spacing:2px;color:#bbf7d0}
+.hero h1{font-family:'Outfit',sans-serif;font-size:36px;margin:12px 0}
+.hero p{max-width:650px;line-height:1.7;color:#e0f2e7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:22px 0}
+.card{background:white;border:1px solid var(--border);border-radius:17px;padding:23px;box-shadow:var(--shadow)}
+.nutrient{border-top:5px solid var(--emerald)}
+.nutrient h2{font-family:'Outfit';font-size:25px;color:var(--green)}
+.nutrient .symbol{font-size:35px;margin-bottom:10px}
+.nutrient p{font-size:14px;color:var(--muted);line-height:1.65;margin-top:9px}
+.section-title{font-family:'Outfit';font-size:25px;margin:32px 0 15px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+input:focus,select:focus{outline:2px solid #86efac;border-color:var(--emerald)}
+button{border:0;background:var(--green);color:white;padding:13px 20px;border-radius:10px;font-weight:700;font:inherit;cursor:pointer;margin-top:15px}
+button:hover{background:#14532d}
+.result{display:none;margin-top:20px;background:var(--light);border:1px solid #bbf7d0;border-radius:14px;padding:20px;line-height:1.8}
+.result strong{color:var(--green)}
+.info-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.info{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px}
+.info h3{font-family:'Outfit';margin-bottom:8px;color:var(--green)}
+.info p{font-size:14px;color:var(--muted);line-height:1.7}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:14px;border-bottom:1px solid var(--border);font-size:13px}
+th{background:var(--light);color:var(--green)}
+.notice{background:#fff7e6;border:1px solid #f5d58a;padding:17px;border-radius:13px;color:#79520b;font-size:13px;line-height:1.7;margin-top:20px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:750px){
+ .grid{grid-template-columns:1fr}
+ .form-grid,.info-list{grid-template-columns:1fr}
+ .hero{padding:27px}
+ .hero h1{font-size:29px}
+ .hero:after{right:10px;font-size:65px}
+ .card{padding:18px}
+ table{display:block;overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">CROP<span>WISE</span> 🌱</a>
+  <a class="back" href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <small>SMART FARMING • NUTRIENT MANAGEMENT</small>
+  <h1>Fertilizer Awareness Guide</h1>
+  <p>Understand essential plant nutrients, learn about fertilizer management, identify possible nutrient deficiencies and calculate fertilizer quantities using your soil-test recommendations.</p>
+</section>
+
+<h2 class="section-title">Understanding Essential NPK Nutrients</h2>
+
+<section class="grid">
+  <div class="card nutrient">
+    <div class="symbol">🌿</div>
+    <h2>N — Nitrogen</h2>
+    <p>Supports leafy growth, chlorophyll formation and healthy plant development. Nitrogen deficiency may cause older leaves to turn pale or yellow.</p>
+  </div>
+  <div class="card nutrient">
+    <div class="symbol">🌱</div>
+    <h2>P — Phosphorus</h2>
+    <p>Supports root development, energy transfer, flowering and seed formation. Deficiency may result in slow growth and unusual dark or purplish leaves.</p>
+  </div>
+  <div class="card nutrient">
+    <div class="symbol">🌾</div>
+    <h2>K — Potassium</h2>
+    <p>Helps regulate water movement, improve stress tolerance and support crop quality. Deficiency may cause yellowing or browning around leaf edges.</p>
+  </div>
+</section>
+
+<h2 class="section-title">Other Important Plant Nutrients</h2>
+<section class="info-list">
+  <div class="info">
+    <h3>Calcium (Ca)</h3>
+    <p>Supports cell walls, root development and healthy growing tissues.</p>
+  </div>
+  <div class="info">
+    <h3>Magnesium (Mg)</h3>
+    <p>Essential for chlorophyll and photosynthesis. Deficiency can cause yellowing between leaf veins.</p>
+  </div>
+  <div class="info">
+    <h3>Sulphur (S)</h3>
+    <p>Supports protein formation and enzyme activity. Deficiency can cause pale young leaves.</p>
+  </div>
+  <div class="info">
+    <h3>Micronutrients</h3>
+    <p>Iron, zinc, boron, manganese, copper, molybdenum and chlorine are required in smaller quantities.</p>
+  </div>
+</section>
+
+<h2 class="section-title">Crop-wise Nutrient Awareness</h2>
+<div class="card">
+  <p style="color:var(--muted);font-size:13px;margin-bottom:15px;line-height:1.6">
+    These are general educational notes. Actual fertilizer requirements depend on soil testing, crop variety, location and growth stage.
+  </p>
+  <table>
+    <thead>
+      <tr><th>Crop</th><th>Nutrient management focus</th><th>Important consideration</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Rice</td><td>Balanced N, P and K</td><td>Manage nitrogen carefully according to crop stage.</td></tr>
+      <tr><td>Ragi</td><td>Balanced nutrients and organic matter</td><td>Consider soil fertility and rainfall conditions.</td></tr>
+      <tr><td>Maize</td><td>N, P and K</td><td>Pay attention to nitrogen availability during growth.</td></tr>
+      <tr><td>Groundnut</td><td>Calcium, sulphur and balanced nutrients</td><td>Calcium availability is important during pod development.</td></tr>
+      <tr><td>Cotton</td><td>Balanced N, P and K</td><td>Avoid excessive nitrogen that may encourage vegetative growth.</td></tr>
+      <tr><td>Tur Dal</td><td>Phosphorus and balanced nutrition</td><td>Legumes can obtain nitrogen through biological fixation.</td></tr>
+      <tr><td>Tomato</td><td>Balanced N, P, K and calcium</td><td>Consistent water and nutrient availability matter.</td></tr>
+      <tr><td>Sugarcane</td><td>Balanced N, P and K</td><td>Requirements vary with crop duration and soil conditions.</td></tr>
+      <tr><td>Green Gram</td><td>Phosphorus and balanced nutrition</td><td>Rhizobium inoculation may support biological nitrogen fixation.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="section-title">Possible Nutrient Deficiency Signs</h2>
+<section class="info-list">
+  <div class="info">
+    <h3>🍃 Nitrogen deficiency</h3>
+    <p>Older leaves may become pale green or yellow, with reduced plant growth.</p>
+  </div>
+  <div class="info">
+    <h3>🌱 Phosphorus deficiency</h3>
+    <p>Plants may grow slowly. Some crops show dark green or purplish leaf coloration.</p>
+  </div>
+  <div class="info">
+    <h3>🌾 Potassium deficiency</h3>
+    <p>Leaf edges may become yellow or brown, sometimes appearing scorched.</p>
+  </div>
+  <div class="info">
+    <h3>🍂 Magnesium deficiency</h3>
+    <p>Yellowing may develop between the veins of older leaves.</p>
+  </div>
+</section>
+
+<div class="notice">
+  <strong>Important:</strong> Visual symptoms alone cannot confirm a nutrient deficiency. Water stress, pests, diseases, soil pH and other problems can produce similar symptoms. A laboratory soil test and agricultural expert's advice are recommended before applying fertilizers.
+</div>
+
+<h2 class="section-title">Organic Fertilizer Awareness</h2>
+<section class="grid">
+  <div class="card">
+    <h3>🐄 Farmyard Manure</h3>
+    <p style="color:var(--muted);font-size:14px;line-height:1.7;margin-top:10px">Well-decomposed farmyard manure adds organic matter and supports soil structure and biological activity.</p>
+  </div>
+  <div class="card">
+    <h3>🍂 Compost</h3>
+    <p style="color:var(--muted);font-size:14px;line-height:1.7;margin-top:10px">Compost recycles organic waste and contributes to soil health and nutrient cycling.</p>
+  </div>
+  <div class="card">
+    <h3>🌿 Green Manure</h3>
+    <p style="color:var(--muted);font-size:14px;line-height:1.7;margin-top:10px">Green manure crops can improve soil organic matter and, in some cases, contribute nitrogen.</p>
+  </div>
+</section>
+
+<h2 class="section-title">Nutrient-Based Fertilizer Calculator</h2>
+<div class="card">
+  <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px">
+    Enter nutrient quantities recommended by your soil-test report or agricultural expert. Select the nutrient percentage printed on your fertilizer product label. The calculator estimates the product quantity required to supply that nutrient.
+  </p>
+
+  <form id="fertForm">
+    <div class="form-grid">
+      <div>
+        <label for="area">Farm area (acres)</label>
+        <input type="number" id="area" min="0.01" step="0.01" value="1" required>
+      </div>
+      <div>
+        <label for="nutrient">Nutrient to calculate</label>
+        <select id="nutrient">
+          <option value="N">Nitrogen (N)</option>
+          <option value="P">Phosphate (P₂O₅)</option>
+          <option value="K">Potash (K₂O)</option>
+        </select>
+      </div>
+      <div>
+        <label for="target">Recommended nutrient quantity (kg per acre)</label>
+        <input type="number" id="target" min="0" step="0.01" placeholder="Enter soil-test recommendation" required>
+      </div>
+      <div>
+        <label for="percentage">Nutrient percentage in fertilizer (%)</label>
+        <input type="number" id="percentage" min="0.01" max="100" step="0.01" placeholder="Example: 46" required>
+      </div>
+    </div>
+    <button type="submit">Calculate Fertilizer Quantity</button>
+  </form>
+
+  <div class="result" id="result" aria-live="polite"></div>
+</div>
+
+<h2 class="section-title">Good Fertilizer Management Practices</h2>
+<section class="info-list">
+  <div class="info">
+    <h3>01. Test your soil</h3>
+    <p>Use a reliable soil test to understand pH and available nutrients before deciding on fertilizer application.</p>
+  </div>
+  <div class="info">
+    <h3>02. Apply balanced nutrients</h3>
+    <p>Consider the crop's nutrient requirements and avoid excessive or unnecessary fertilizer application.</p>
+  </div>
+  <div class="info">
+    <h3>03. Follow the right timing</h3>
+    <p>Follow crop-specific recommendations for application timing and placement.</p>
+  </div>
+  <div class="info">
+    <h3>04. Protect the environment</h3>
+    <p>Avoid applying fertilizers immediately before heavy rainfall and prevent runoff into water bodies.</p>
+  </div>
+</section>
+
+<div class="notice">
+  <strong>Safety and accuracy note:</strong> This calculator performs a mathematical conversion using the values you enter. It does not recommend fertilizer doses. The nutrient target must come from a valid soil-test recommendation or qualified agricultural advice. Product labels, nutrient forms and local recommendations must be checked before application.
+</div>
+
+</main>
+
+<footer>
+  CROPWISE — Smart Agriculture & Crop Intelligence Platform<br>
+  Educational project • Fertilizer awareness and nutrient management
+</footer>
+
+<script>
+document.getElementById("fertForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const area=parseFloat(document.getElementById("area").value);
+  const target=parseFloat(document.getElementById("target").value);
+  const percentage=parseFloat(document.getElementById("percentage").value);
+  const nutrient=document.getElementById("nutrient").value;
+  const result=document.getElementById("result");
+
+  if(!Number.isFinite(area)||!Number.isFinite(target)||!Number.isFinite(percentage)||
+     area<=0||target<0||percentage<=0||percentage>100){
+    result.style.display="block";
+    result.innerHTML="<strong>Please enter valid values.</strong>";
+    return;
+  }
+
+  const totalNutrient=target*area;
+  const fertilizerKg=totalNutrient/(percentage/100);
+  const nutrientName={
+    N:"Nitrogen (N)",
+    P:"Phosphate (P₂O₅)",
+    K:"Potash (K₂O)"
+  }[nutrient];
+
+  result.style.display="block";
+  result.innerHTML=`
+    <h3 style="color:#166534;margin-bottom:10px">Calculation Result</h3>
+    <p>Selected nutrient: <strong>${nutrientName}</strong></p>
+    <p>Farm area: <strong>${area.toFixed(2)} acres</strong></p>
+    <p>Total target nutrient: <strong>${totalNutrient.toFixed(2)} kg</strong></p>
+    <p>Fertilizer nutrient percentage: <strong>${percentage}%</strong></p>
+    <hr style="border:0;border-top:1px solid #bbf7d0;margin:13px 0">
+    <h2 style="color:#166534;font-size:30px">${fertilizerKg.toFixed(2)} kg</h2>
+    <p><strong>Estimated fertilizer product quantity</strong> for the entered nutrient target.</p>
+    <p style="font-size:12px;color:#647568;margin-top:10px">Formula: Total nutrient required ÷ (Nutrient percentage ÷ 100). This is a mathematical estimate, not an application recommendation. Check the fertilizer label and soil-test advice.</p>
+  `;
+
+  result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+</script>
+
+</body>
+</html>
