@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seasonal Crop Calendar | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--green:#176b45;
+--green2:#238653;
+--light:#eaf6ee;
+--bg:#f5f8f5;
+--text:#183629;
+--muted:#718579;
+--border:#e4eee7;
+--shadow:0 8px 30px rgba(24,65,43,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:#e49b38}
+.back{padding:10px 17px;border-radius:10px;background:var(--light);color:var(--green);text-decoration:none;font-weight:700}
+main{max-width:1150px;margin:35px auto;padding:0 20px}
+.heading{margin-bottom:25px}
+.heading h1{font-family:Outfit,sans-serif;font-size:34px;margin-bottom:8px}
+.heading p{color:var(--muted);line-height:1.7}
+.panel{background:white;padding:23px;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);margin-bottom:22px}
+.panel h2{font-family:Outfit,sans-serif;font-size:21px;margin-bottom:17px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+label{font-weight:700;font-size:13px;display:block;margin-bottom:7px}
+select,input{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white;color:var(--text);outline:none}
+select:focus,input:focus{border-color:var(--green)}
+button{border:0;border-radius:10px;padding:13px 20px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:var(--green2)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.month{padding:15px 8px;border:1px solid var(--border);border-radius:12px;text-align:center;background:#f9fcfa;cursor:pointer;font-weight:700}
+.month:hover,.month.active{background:var(--green);color:white;border-color:var(--green)}
+.month small{display:block;font-size:10px;font-weight:500;margin-top:5px;opacity:.8}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:15px 0;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.plant{background:#238653}.harvest{background:#e6a33c}.both{background:#4289c7}
+.crop-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.crop-card{border:1px solid var(--border);padding:17px;border-radius:13px;background:#fbfdfb}
+.crop-card h3{font-family:Outfit,sans-serif;font-size:18px;margin-bottom:8px}
+.crop-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11px;padding:6px 9px;border-radius:20px;background:var(--light);color:var(--green);font-weight:700}
+.timeline-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:850px;font-size:12px}
+th,td{border:1px solid var(--border);padding:11px 8px;text-align:center}
+th{background:#edf6ef;color:var(--green)}
+td:first-child{text-align:left;font-weight:700;min-width:120px}
+.plant-cell{background:#d9f1df;color:#176b45;font-weight:700}
+.harvest-cell{background:#fff0ce;color:#8b6418;font-weight:700}
+.both-cell{background:#dcecff;color:#245b91;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:25px}
+.advisory{background:#fff8e9;border:1px solid #f5e7c4;color:#795b21;padding:17px;border-radius:12px;font-size:13px;line-height:1.7}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:750px){
+.filters{grid-template-columns:1fr}
+.months{grid-template-columns:repeat(4,1fr)}
+.crop-list{grid-template-columns:1fr}
+.heading h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">CROP<span>WISE</span></a>
+<a href="index.html" class="back">← Home</a>
+</header>
+
+<main>
+
+<div class="heading">
+<h1>🗓️ Seasonal Crop Calendar</h1>
+<p>Plan sowing, cultivation and harvesting with a month-wise agricultural calendar. Explore crop seasons and important farming periods.</p>
+</div>
+
+<section class="panel">
+<h2>Calendar Settings</h2>
+<div class="filters">
+<div>
+<label for="state">Select State</label>
+<select id="state">
+<option value="karnataka">Karnataka</option>
+<option value="maharashtra">Maharashtra</option>
+<option value="tamilnadu">Tamil Nadu</option>
+<option value="andhra">Andhra Pradesh</option>
+<option value="telangana">Telangana</option>
+<option value="kerala">Kerala</option>
+<option value="general">General India</option>
+</select>
+</div>
+<div>
+<label for="season">Select Season</label>
+<select id="season">
+<option value="all">All Seasons</option>
+<option value="kharif">Kharif</option>
+<option value="rabi">Rabi</option>
+<option value="zaid">Zaid / Summer</option>
+</select>
+</div>
+<div>
+<label for="search">Search Crop</label>
+<input id="search" type="text" placeholder="Example: Rice, Ragi...">
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Explore the 12 Months</h2>
+<div class="months" id="months"></div>
+<div class="legend">
+<span><i class="dot plant"></i>Sowing / Planting</span>
+<span><i class="dot harvest"></i>Harvesting</span>
+<span><i class="dot both"></i>Both activities</span>
+</div>
+</section>
+
+<section class="panel">
+<h2 id="selectedHeading">January — Agricultural Activities</h2>
+<div class="crop-list" id="monthCrops"></div>
+</section>
+
+<section class="panel">
+<h2>Annual Crop Activity Timeline</h2>
+<p style="font-size:13px;color:var(--muted);margin-bottom:15px">Month-wise planting and harvesting periods for selected crops.</p>
+<div class="timeline-wrap">
+<table>
+<thead id="timelineHead"></thead>
+<tbody id="timelineBody"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<h2>Seasonal Farming Guide</h2>
+<div class="crop-list">
+<div class="crop-card">
+<h3>🌧️ Kharif Season</h3>
+<p>Generally associated with the southwest monsoon. Many crops are sown around June–July and harvested from September onward, depending on crop and location.</p>
+<div class="tags"><span class="tag">June – October</span><span class="tag">Monsoon crops</span></div>
+</div>
+<div class="crop-card">
+<h3>❄️ Rabi Season</h3>
+<p>Generally associated with the cooler months. Sowing commonly takes place around October–December, with harvesting in the following months.</p>
+<div class="tags"><span class="tag">October – March</span><span class="tag">Winter crops</span></div>
+</div>
+<div class="crop-card">
+<h3>☀️ Zaid / Summer Season</h3>
+<p>A short cropping period between major seasons. Irrigation is often important because rainfall may be limited.</p>
+<div class="tags"><span class="tag">March – June</span><span class="tag">Summer crops</span></div>
+</div>
+<div class="crop-card">
+<h3>🌱 Perennial / Long-Duration Crops</h3>
+<p>Some crops have longer growing cycles or multiple planting windows. Their calendar depends strongly on local climate and farming practices.</p>
+<div class="tags"><span class="tag">Location dependent</span><span class="tag">Long duration</span></div>
+</div>
+</div>
+</section>
+
+<div class="advisory">
+<strong>⚠️ Agricultural Advisory:</strong>
+This calendar provides illustrative general planting and harvesting windows, not official district-specific sowing dates. Actual crop calendars vary with rainfall onset, irrigation, variety, elevation and local agricultural recommendations. Check current advisories from the state agriculture department or your nearest Krishi Vigyan Kendra before sowing.
+</div>
+
+</main>
+
+<footer>CROPWISE — Smart Agriculture & Crop Intelligence Platform</footer>
+
+<script>
+const months=[
+"January","February","March","April","May","June",
+"July","August","September","October","November","December"
+];
+
+const cropData=[
+{
+name:"Rice",emoji:"🌾",season:"kharif",
+states:["karnataka","tamilnadu","andhra","telangana","kerala","general"],
+sow:[5,6,7],harvest:[9,10,11],
+duration:"110–150 days",
+details:"A cereal crop commonly grown during monsoon or irrigated seasons. Planting dates vary by region and variety."
+},
+{
+name:"Ragi",emoji:"🌿",season:"kharif",
+states:["karnataka","tamilnadu","andhra","general"],
+sow:[5,6,7],harvest:[9,10,11],
+duration:"100–120 days",
+details:"A millet crop grown in rainfed and irrigated areas. Karnataka has important ragi-growing regions."
+},
+{
+name:"Maize",emoji:"🌽",season:"kharif",
+states:["karnataka","maharashtra","andhra","telangana","general"],
+sow:[5,6,7],harvest:[8,9,10],
+duration:"90–120 days",
+details:"A versatile crop grown in different seasons where rainfall or irrigation is suitable."
+},
+{
+name:"Groundnut",emoji:"🥜",season:"kharif",
+states:["karnataka","maharashtra","andhra","tamilnadu","telangana","general"],
+sow:[5,6,7],harvest:[9,10], 
+duration:"100–130 days",
+details:"An oilseed crop generally suited to well-drained soils. It may also be cultivated in selected irrigated seasons."
+},
+{
+name:"Cotton",emoji:"☁️",season:"kharif",
+states:["karnataka","maharashtra","telangana","andhra","general"],
+sow:[5,6,7],harvest:[10,11,0,1],
+duration:"150–180 days",
+details:"A long-duration commercial crop. Picking can take place over several months."
+},
+{
+name:"Tur Dal",emoji:"🫘",season:"kharif",
+states:["karnataka","maharashtra","telangana","andhra","general"],
+sow:[5,6,7],harvest:[10,11,0],
+duration:"150–180 days",
+details:"A pulse crop commonly planted during the monsoon and harvested in the following months."
+},
+{
+name:"Wheat",emoji:"🌾",season:"rabi",
+states:["maharashtra","general"],
+sow:[9,10,11],harvest:[1,2,3],
+duration:"110–140 days",
+details:"A major winter cereal crop. Suitability in southern regions depends on local climate and variety."
+},
+{
+name:"Chickpea",emoji:"🫘",season:"rabi",
+states:["karnataka","maharashtra","andhra","telangana","general"],
+sow:[9,10,11],harvest:[1,2,3],
+duration:"100–130 days",
+details:"A pulse crop generally grown during the post-monsoon season with suitable soil moisture."
+},
+{
+name:"Mustard",emoji:"🌼",season:"rabi",
+states:["maharashtra","general"],
+sow:[9,10],harvest:[1,2],
+duration:"100–140 days",
+details:"An oilseed crop commonly cultivated in cooler growing conditions."
+},
+{
+name:"Green Gram",emoji:"🌱",season:"zaid",
+states:["karnataka","tamilnadu","andhra","telangana","maharashtra","general"],
+sow:[2,3,4],harvest:[4,5,6],
+duration:"60–80 days",
+details:"A short-duration pulse crop that can be cultivated in selected summer windows with irrigation."
+},
+{
+name:"Watermelon",emoji:"🍉",season:"zaid",
+states:["karnataka","tamilnadu","andhra","telangana","maharashtra","kerala","general"],
+sow:[1,2,3],harvest:[3,4,5],
+duration:"80–100 days",
+details:"A summer fruit crop that requires suitable temperatures and planned irrigation."
+},
+{
+name:"Cucumber",emoji:"🥒",season:"zaid",
+states:["karnataka","tamilnadu","andhra","telangana","kerala","general"],
+sow:[1,2,3,4],harvest:[3,4,5],
+duration:"60–90 days",
+details:"A short-duration vegetable crop grown in different seasons depending on local conditions."
+},
+{
+name:"Sugarcane",emoji:"🎋",season:"all",
+states:["karnataka","maharashtra","tamilnadu","andhra","telangana","kerala","general"],
+sow:[0,1,2,3,9,10,11],harvest:[10,11,0,1,2,3],
+duration:"10–18 months",
+details:"A long-duration crop with region-specific planting windows and harvesting schedules."
+},
+{
+name:"Tomato",emoji:"🍅",season:"all",
+states:["karnataka","maharashtra","tamilnadu","andhra","telangana","kerala","general"],
+sow:[0,1,2,5,6,7,9,10],harvest:[2,3,4,8,9,10,11],
+duration:"90–120 days",
+details:"A vegetable crop with multiple possible planting windows depending on temperature, rainfall and irrigation."
+}
+];
+
+let selectedMonth=new Date().getMonth();
+
+function $(id){return document.getElementById(id)}
+
+function visibleCrops(){
+const state=$("state").value;
+const season=$("season").value;
+const query=$("search").value.trim().toLowerCase();
+
+return cropData.filter(crop=>{
+const stateMatch=crop.states.includes(state)||state==="general";
+const seasonMatch=season==="all"||crop.season===season||crop.season==="all";
+const searchMatch=crop.name.toLowerCase().includes(query);
+return stateMatch&&seasonMatch&&searchMatch;
+});
+}
+
+function activity(crop,month){
+const planting=crop.sow.includes(month);
+const harvesting=crop.harvest.includes(month);
+if(planting&&harvesting)return "both-cell";
+if(planting)return "plant-cell";
+if(harvesting)return "harvest-cell";
+return "";
+}
+
+function renderMonths(){
+$("months").innerHTML="";
+months.forEach((month,index)=>{
+const button=document.createElement("button");
+button.className="month"+(index===selectedMonth?" active":"");
+button.innerHTML=month.slice(0,3)+"<small>"+month+"</small>";
+button.onclick=()=>{
+selectedMonth=index;
+renderMonths();
+renderMonthCrops();
+};
+$("months").appendChild(button);
+});
+}
+
+function renderMonthCrops(){
+const list=visibleCrops();
+const container=$("monthCrops");
+container.innerHTML="";
+$("selectedHeading").textContent=months[selectedMonth]+" — Agricultural Activities";
+
+const active=list.filter(c=>c.sow.includes(selectedMonth)||c.harvest.includes(selectedMonth));
+
+if(!active.length){
+container.innerHTML='<div class="empty">No activities match this month and filter. Try another month or season.</div>';
+return;
+}
+
+active.forEach(crop=>{
+const planting=crop.sow.includes(selectedMonth);
+const harvesting=crop.harvest.includes(selectedMonth);
+let action=planting&&harvesting?"Planting and harvesting window":planting?"Possible sowing / planting window":"Possible harvesting window";
+
+const card=document.createElement("div");
+card.className="crop-card";
+card.innerHTML=`
+<h3>${crop.emoji} ${crop.name}</h3>
+<p>${crop.details}</p>
+<div class="tags">
+<span class="tag">${action}</span>
+<span class="tag">${crop.season==="all"?"Multiple seasons":crop.season.toUpperCase()}</span>
+<span class="tag">${crop.duration}</span>
+</div>`;
+container.appendChild(card);
+});
+}
+
+function renderTimeline(){
+const list=visibleCrops();
+
+$("timelineHead").innerHTML="<tr><th>Crop</th>"+months.map(m=>"<th>"+m.slice(0,3)+"</th>").join("")+"</tr>";
+$("timelineBody").innerHTML="";
+
+list.forEach(crop=>{
+const row=document.createElement("tr");
+let html="<td>"+crop.emoji+" "+crop.name+"</td>";
+
+months.forEach((month,index)=>{
+const type=activity(crop,index);
+let label=type==="plant-cell"?"Sow":type==="harvest-cell"?"Harvest":type==="both-cell"?"Both":"—";
+html+="<td class='"+type+"'>"+label+"</td>";
+});
+
+row.innerHTML=html;
+$("timelineBody").appendChild(row);
+});
+
+if(!list.length){
+$("timelineBody").innerHTML='<tr><td colspan="13">No crops match your filters.</td></tr>';
+}
+}
+
+function render(){
+renderMonths();
+renderMonthCrops();
+renderTimeline();
+}
+
+$("state").addEventListener("change",render);
+$("season").addEventListener("change",render);
+$("search").addEventListener("input",render);
+
+render();
+</script>
+
+</body>
+</html>
