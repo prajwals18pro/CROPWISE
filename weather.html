@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Weather | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root {
+    --green:#176b45;
+    --green2:#238653;
+    --light:#eaf6ee;
+    --bg:#f5f8f5;
+    --card:#fff;
+    --text:#183629;
+    --muted:#718579;
+    --border:#e4eee7;
+    --shadow:0 8px 30px rgba(24,65,43,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:10}
+.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:#e49b38}
+.back{padding:10px 17px;border-radius:10px;background:var(--light);color:var(--green);text-decoration:none;font-weight:700}
+main{max-width:1150px;margin:35px auto;padding:0 22px}
+.heading{margin-bottom:25px}
+.heading h1{font-family:Outfit,sans-serif;font-size:34px;margin-bottom:8px}
+.heading p{color:var(--muted);line-height:1.6}
+.searchbox{display:flex;gap:10px;flex-wrap:wrap;background:white;padding:18px;border:1px solid var(--border);border-radius:16px;margin-bottom:22px}
+.searchbox input{flex:1;min-width:190px;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;outline:none}
+button{border:0;border-radius:10px;padding:13px 18px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:var(--green2)}
+button.secondary{background:var(--light);color:var(--green)}
+button:disabled{opacity:.6;cursor:wait}
+.status{padding:13px 16px;border-radius:10px;background:#edf5ef;color:var(--green);margin-bottom:20px;font-size:14px}
+.status.error{background:#fff0ed;color:#b13b2b}
+.current{background:linear-gradient(120deg,#155d3d,#278c5a);color:white;padding:30px;border-radius:22px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;box-shadow:var(--shadow);margin-bottom:25px}
+.place{font-size:15px;opacity:.85}
+.temperature{font-family:Outfit,sans-serif;font-size:65px;font-weight:700;margin:8px 0}
+.condition{font-size:19px;font-weight:600}
+.weather-icon{font-size:65px;margin-top:12px}
+.current-right{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.metric{background:rgba(255,255,255,.13);padding:16px;border-radius:13px}
+.metric small{opacity:.8;display:block;margin-bottom:8px}
+.metric strong{font-size:20px}
+.section-title{font-family:Outfit,sans-serif;font-size:23px;margin:30px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:white;border:1px solid var(--border);border-radius:15px;padding:18px;box-shadow:var(--shadow)}
+.card small{color:var(--muted)}
+.card strong{display:block;font-size:23px;margin-top:10px}
+.forecast{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{text-align:center;background:white;border:1px solid var(--border);border-radius:14px;padding:17px 8px}
+.day .icon{font-size:28px;margin:12px 0}
+.day strong{display:block;font-size:16px}
+.day small{color:var(--muted)}
+.hourly{display:flex;gap:12px;overflow-x:auto;padding:5px 0 15px}
+.hour{min-width:105px;text-align:center;background:white;border:1px solid var(--border);border-radius:13px;padding:15px 8px}
+.hour .icon{font-size:25px;margin:10px}
+.hour strong{display:block}
+.note{margin-top:25px;padding:17px;background:#fff8e9;border:1px solid #f5e7c4;border-radius:12px;color:#795b21;font-size:13px;line-height:1.7}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+@media(max-width:750px){
+ .current{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .forecast{grid-template-columns:repeat(4,1fr)}
+ .heading h1{font-size:27px}
+ .temperature{font-size:55px}
+}
+@media(max-width:430px){
+ .forecast{grid-template-columns:repeat(2,1fr)}
+ header{padding:0 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">CROP<span>WISE</span></a>
+    <a href="index.html" class="back">← Home</a>
+</header>
+
+<main>
+    <div class="heading">
+        <h1>🌦️ Live Weather Intelligence</h1>
+        <p>Real-time weather observations and forecasts to help farmers plan irrigation, sowing and agricultural activities.</p>
+    </div>
+
+    <div class="searchbox">
+        <input type="text" id="locationInput" placeholder="Enter city name" value="Mysuru">
+        <button onclick="searchCity()">Search Location</button>
+        <button class="secondary" onclick="useMyLocation()">📍 My Location</button>
+    </div>
+
+    <div class="status" id="status">Connecting to weather service...</div>
+
+    <section class="current">
+        <div>
+            <div class="place" id="place">Mysuru, Karnataka</div>
+            <div class="temperature" id="temperature">--°C</div>
+            <div class="condition" id="condition">Loading weather...</div>
+            <div id="updated" style="margin-top:17px;font-size:13px;opacity:.8">Waiting for weather data</div>
+        </div>
+        <div class="current-right">
+            <div class="metric"><small>💧 Humidity</small><strong id="humidity">--%</strong></div>
+            <div class="metric"><small>💨 Wind Speed</small><strong id="wind">-- km/h</strong></div>
+            <div class="metric"><small>🌧️ Rainfall</small><strong id="rain">-- mm</strong></div>
+            <div class="metric"><small>☀️ UV Index</small><strong id="uv">--</strong></div>
+        </div>
+    </section>
+
+    <h2 class="section-title">Agricultural Weather Indicators</h2>
+    <div class="grid">
+        <div class="card"><small>Feels Like</small><strong id="feels">--°C</strong></div>
+        <div class="card"><small>Cloud Cover</small><strong id="cloud">--%</strong></div>
+        <div class="card"><small>Today's Maximum</small><strong id="maximum">--°C</strong></div>
+        <div class="card"><small>Today's Minimum</small><strong id="minimum">--°C</strong></div>
+    </div>
+
+    <h2 class="section-title">7-Day Weather Forecast</h2>
+    <div class="forecast" id="forecast">
+        <div class="card">Loading forecast...</div>
+    </div>
+
+    <h2 class="section-title">Upcoming Hourly Weather</h2>
+    <div class="hourly" id="hourly">
+        <div class="card">Loading hourly forecast...</div>
+    </div>
+
+    <div class="note">
+        <strong>🌱 Agricultural Advisory:</strong>
+        Weather information can help farmers plan irrigation, field preparation and crop protection.
+        Forecasts are estimates and should be checked regularly before making important farming decisions.
+        Weather information is supplied by Open-Meteo. Current conditions are based on its latest available weather-model data and may not be direct measurements from a local weather station.
+    </div>
+</main>
+
+<footer>
+    CROPWISE — Smart Agriculture & Crop Intelligence Platform<br>
+    Weather data provided by Open-Meteo.
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let currentLocation = {
+    name: "Mysuru",
+    state: "Karnataka",
+    latitude: 12.2958,
+    longitude: 76.6394
+};
+
+function weatherDescription(code) {
+    const descriptions = {
+        0:["Clear Sky","☀️"],
+        1:["Mainly Clear","🌤️"],
+        2:["Partly Cloudy","⛅"],
+        3:["Overcast","☁️"],
+        45:["Foggy","🌫️"],
+        48:["Depositing Rime Fog","🌫️"],
+        51:["Light Drizzle","🌦️"],
+        53:["Moderate Drizzle","🌦️"],
+        55:["Dense Drizzle","🌧️"],
+        61:["Slight Rain","🌧️"],
+        63:["Moderate Rain","🌧️"],
+        65:["Heavy Rain","🌧️"],
+        71:["Slight Snow","🌨️"],
+        73:["Moderate Snow","🌨️"],
+        75:["Heavy Snow","❄️"],
+        80:["Rain Showers","🌦️"],
+        81:["Moderate Rain Showers","🌧️"],
+        82:["Violent Rain Showers","⛈️"],
+        95:["Thunderstorm","⛈️"],
+        96:["Thunderstorm with Hail","⛈️"],
+        99:["Severe Thunderstorm","⛈️"]
+    };
+    return descriptions[code] || ["Weather Conditions","🌤️"];
+}
+
+function showStatus(message, error=false) {
+    $("status").textContent = message;
+    $("status").className = error ? "status error" : "status";
+}
+
+async function searchCity() {
+    const city = $("locationInput").value.trim();
+    if (!city) {
+        showStatus("Please enter a city name.", true);
+        return;
+    }
+
+    showStatus("Finding location...");
+    try {
+        const url = "https://geocoding-api.open-meteo.com/v1/search?name=" +
+            encodeURIComponent(city) + "&count=1&language=en&format=json";
+
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Location service unavailable.");
+
+        const data = await response.json();
+        if (!data.results || !data.results.length) {
+            throw new Error("Location not found. Try another city.");
+        }
+
+        const result = data.results[0];
+
+        currentLocation = {
+            name: result.name,
+            state: result.admin1 || result.country || "",
+            latitude: result.latitude,
+            longitude: result.longitude
+        };
+
+        await loadWeather();
+    } catch (error) {
+        showStatus(error.message, true);
+    }
+}
+
+function useMyLocation() {
+    if (!navigator.geolocation) {
+        showStatus("Geolocation is not supported by this browser.", true);
+        return;
+    }
+
+    showStatus("Requesting your location permission...");
+
+    navigator.geolocation.getCurrentPosition(async position => {
+        currentLocation = {
+            name: "Your Location",
+            state: "",
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude
+        };
+        await loadWeather();
+    }, () => {
+        showStatus("Location permission denied or unavailable. Search for a city instead.", true);
+    }, {
+        enableHighAccuracy: true,
+        timeout: 12000
+    });
+}
+
+async function loadWeather() {
+    showStatus("Fetching real weather data...");
+
+    const button = document.querySelector(".searchbox button");
+    button.disabled = true;
+
+    try {
+        const lat = currentLocation.latitude;
+        const lon = currentLocation.longitude;
+
+        const url = "https://api.open-meteo.com/v1/forecast" +
+            "?latitude=" + lat +
+            "&longitude=" + lon +
+            "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,uv_index" +
+            "&hourly=temperature_2m,precipitation_probability,weather_code" +
+            "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,uv_index_max" +
+            "&timezone=auto&forecast_days=7";
+
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Weather service is temporarily unavailable.");
+
+        const data = await response.json();
+
+        if (!data.current || !data.daily) {
+            throw new Error("Weather data could not be loaded.");
+        }
+
+        displayWeather(data);
+        showStatus("Live weather data loaded successfully from Open-Meteo.");
+    } catch (error) {
+        showStatus(error.message + " Please try again later.", true);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+function displayWeather(data) {
+    const c = data.current;
+    const d = data.daily;
+
+    const description = weatherDescription(c.weather_code);
+
+    $("place").textContent = currentLocation.name +
+        (currentLocation.state ? ", " + currentLocation.state : "");
+
+    $("temperature").textContent = Math.round(c.temperature_2m) + "°C";
+    $("condition").textContent = description[1] + " " + description[0];
+    $("humidity").textContent = c.relative_humidity_2m + "%";
+    $("wind").textContent = c.wind_speed_10m + " km/h";
+    $("rain").textContent = c.precipitation + " mm";
+    $("uv").textContent = c.uv_index;
+    $("feels").textContent = Math.round(c.apparent_temperature) + "°C";
+    $("cloud").textContent = c.cloud_cover + "%";
+    $("maximum").textContent = Math.round(d.temperature_2m_max[0]) + "°C";
+    $("minimum").textContent = Math.round(d.temperature_2m_min[0]) + "°C";
+
+    $("updated").textContent = "Weather data time: " +
+        c.time.replace("T", " ") + " (" + data.timezone + ")";
+
+    displayForecast(d);
+    displayHourly(data.hourly, c.time);
+}
+
+function displayForecast(data) {
+    const container = $("forecast");
+    container.innerHTML = "";
+
+    data.time.forEach((date, index) => {
+        const weather = weatherDescription(data.weather_code[index]);
+        const dayName = new Date(date + "T12:00:00").toLocaleDateString(
+            "en-IN", {weekday:"short"}
+        );
+
+        const item = document.createElement("div");
+        item.className = "day";
+
+        item.innerHTML = `
+            <small>${dayName}</small>
+            <div class="icon">${weather[1]}</div>
+            <strong>${Math.round(data.temperature_2m_max[index])}°</strong>
+            <small>${Math.round(data.temperature_2m_min[index])}° min</small>
+            <div style="font-size:12px;margin-top:9px;color:#718579">
+                Rain: ${data.precipitation_sum[index]} mm
+            </div>
+        `;
+
+        container.appendChild(item);
+    });
+}
+
+function displayHourly(data, currentTime) {
+    const container = $("hourly");
+    container.innerHTML = "";
+
+    const currentIndex = data.time.findIndex(time => time >= currentTime);
+    const start = Math.max(0, currentIndex);
+
+    for (let i = start; i < Math.min(start + 12, data.time.length); i++) {
+        const weather = weatherDescription(data.weather_code[i]);
+        const time = new Date(data.time[i]).toLocaleTimeString(
+            "en-IN", {hour:"2-digit", minute:"2-digit"}
+        );
+
+        const item = document.createElement("div");
+        item.className = "hour";
+
+        item.innerHTML = `
+            <small>${time}</small>
+            <div class="icon">${weather[1]}</div>
+            <strong>${Math.round(data.temperature_2m[i])}°C</strong>
+            <small>Rain: ${data.precipitation_probability[i] ?? "--"}%</small>
+        `;
+
+        container.appendChild(item);
+    }
+}
+
+loadWeather();
+</script>
+</body>
+</html>
