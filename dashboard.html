@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer Dashboard | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root{
+  --green:#166534;
+  --emerald:#16a34a;
+  --light:#f0fdf4;
+  --bg:#f5f8f5;
+  --white:#fff;
+  --text:#183326;
+  --muted:#718477;
+  --border:#e2ebe4;
+  --shadow:0 8px 25px rgba(20,83,45,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{
+  background:white;border-bottom:1px solid var(--border);
+  padding:16px 5%;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+  position:sticky;top:0;z-index:10
+}
+.logo{font-family:'Outfit';font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:var(--emerald)}
+.header-right{display:flex;gap:10px;align-items:center}
+.header-right a{
+  text-decoration:none;background:var(--light);color:var(--green);
+  padding:10px 15px;border-radius:9px;font-size:13px;font-weight:700
+}
+.container{max-width:1250px;margin:auto;padding:28px 20px 60px}
+.welcome{
+  background:linear-gradient(115deg,#14532d,#16a34a);
+  color:white;border-radius:20px;padding:32px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  margin-bottom:23px
+}
+.welcome small{color:#bbf7d0;letter-spacing:2px;font-weight:700}
+.welcome h1{font-family:'Outfit';font-size:32px;margin:10px 0}
+.welcome p{color:#e0f2e7;line-height:1.7;font-size:14px}
+.welcome-icon{font-size:75px;opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:25px}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:20px;box-shadow:var(--shadow)
+}
+.stat-icon{font-size:24px}
+.stat-label{font-size:12px;color:var(--muted);font-weight:600;margin-top:10px}
+.stat-value{font-family:'Outfit';font-size:29px;font-weight:800;color:var(--green);margin-top:5px}
+.section-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin:29px 0 15px
+}
+.section-heading h2{font-family:'Outfit';font-size:23px}
+.section-heading a{font-size:12px;color:var(--green);font-weight:700;text-decoration:none}
+.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.module{
+  display:block;text-decoration:none;color:var(--text);
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:19px;transition:.2s
+}
+.module:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#86c99a}
+.module-icon{font-size:29px;margin-bottom:12px}
+.module h3{font-family:'Outfit';font-size:16px;margin-bottom:6px}
+.module p{font-size:12px;color:var(--muted);line-height:1.6}
+.content-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:17px}
+.activity-list{display:grid;gap:12px}
+.activity{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:13px 0;border-bottom:1px solid var(--border)
+}
+.activity:last-child{border-bottom:0}
+.activity-name{font-weight:700;font-size:14px}
+.activity-date{font-size:11px;color:var(--muted);margin-top:5px}
+.activity-tag{background:var(--light);color:var(--green);padding:6px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.empty a{display:inline-block;margin-top:12px;background:var(--green);color:white;padding:10px 15px;border-radius:9px;text-decoration:none;font-weight:700}
+.chart-wrap{height:260px;position:relative}
+.quick-links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick-links a{
+  background:var(--light);color:var(--green);padding:13px;
+  border-radius:10px;text-decoration:none;font-size:12px;font-weight:700
+}
+.weather-card{
+  background:linear-gradient(135deg,#e8f7ec,#f4fbf5);
+  border:1px solid #d2ead8;border-radius:15px;padding:20px
+}
+.weather-card h3{font-family:'Outfit';color:var(--green);font-size:19px}
+.weather-card p{font-size:13px;color:var(--muted);margin:9px 0;line-height:1.6}
+.weather-card a{display:inline-block;margin-top:9px;background:var(--green);color:white;text-decoration:none;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .modules{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .welcome{padding:25px}
+  .welcome h1{font-size:26px}
+  .welcome-icon{font-size:45px}
+  .content-grid{grid-template-columns:1fr}
+  .section-heading h2{font-size:20px}
+}
+@media(max-width:400px){
+  .stats{grid-template-columns:1fr 1fr;gap:9px}
+  .card{padding:14px}
+  .stat-value{font-size:24px}
+  .modules{grid-template-columns:1fr}
+  .welcome-icon{display:none}
+  .header-right a{font-size:11px;padding:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">CROP<span>WISE</span> 🌱</a>
+  <div class="header-right">
+    <a href="index.html">Home</a>
+    <a href="recommendation.html">+ New Recommendation</a>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <div>
+    <small>FARMER CONTROL CENTRE</small>
+    <h1>Welcome to Your Dashboard 🌾</h1>
+    <p>Monitor your crop recommendations, explore agricultural insights and manage your farming decisions with CROPWISE.</p>
+  </div>
+  <div class="welcome-icon">🌱</div>
+</section>
+
+<section class="stats">
+  <div class="card">
+    <div class="stat-icon">📋</div>
+    <div class="stat-label">Total Recommendations</div>
+    <div class="stat-value" id="total">0</div>
+  </div>
+  <div class="card">
+    <div class="stat-icon">🌾</div>
+    <div class="stat-label">Different Crops</div>
+    <div class="stat-value" id="cropCount">0</div>
+  </div>
+  <div class="card">
+    <div class="stat-icon">📅</div>
+    <div class="stat-label">Latest Activity</div>
+    <div class="stat-value" id="latest" style="font-size:19px">--</div>
+  </div>
+  <div class="card">
+    <div class="stat-icon">💾</div>
+    <div class="stat-label">Saved Records</div>
+    <div class="stat-value" id="saved">0</div>
+  </div>
+</section>
+
+<div class="section-heading">
+  <h2>Agriculture Modules</h2>
+  <a href="index.html">Explore CROPWISE →</a>
+</div>
+
+<section class="modules">
+  <a class="module" href="recommendation.html">
+    <div class="module-icon">🌱</div>
+    <h3>Crop Recommendation</h3>
+    <p>Find suitable crops based on soil, season, rainfall and water.</p>
+  </a>
+
+  <a class="module" href="weather.html">
+    <div class="module-icon">🌤️</div>
+    <h3>Live Weather</h3>
+    <p>Explore current weather conditions and forecasts.</p>
+  </a>
+
+  <a class="module" href="soil-analysis.html">
+    <div class="module-icon">🧪</div>
+    <h3>Soil Analysis</h3>
+    <p>Explore soil properties and preliminary soil health information.</p>
+  </a>
+
+  <a class="module" href="crop-comparison.html">
+    <div class="module-icon">⚖️</div>
+    <h3>Crop Comparison</h3>
+    <p>Compare crops by duration, water and growing conditions.</p>
+  </a>
+
+  <a class="module" href="seasonal-calendar.html">
+    <div class="module-icon">🗓️</div>
+    <h3>Seasonal Calendar</h3>
+    <p>Explore planting and harvesting periods.</p>
+  </a>
+
+  <a class="module" href="water-analysis.html">
+    <div class="module-icon">💧</div>
+    <h3>Water Analysis</h3>
+    <p>Estimate irrigation and crop water requirements.</p>
+  </a>
+
+  <a class="module" href="fertilizer-guide.html">
+    <div class="module-icon">🌿</div>
+    <h3>Fertilizer Guide</h3>
+    <p>Understand NPK, nutrients and fertilizer awareness.</p>
+  </a>
+
+  <a class="module" href="crop-history.html">
+    <div class="module-icon">📚</div>
+    <h3>Crop History</h3>
+    <p>Review and manage previously saved recommendations.</p>
+  </a>
+
+  <a class="module" href="reports.html">
+    <div class="module-icon">📄</div>
+    <h3>PDF Reports</h3>
+    <p>Create and download crop recommendation reports.</p>
+  </a>
+
+  <a class="module" href="admin.html">
+    <div class="module-icon">⚙️</div>
+    <h3>Admin Dashboard</h3>
+    <p>Explore local demo administration and crop information.</p>
+  </a>
+</section>
+
+<div class="section-heading">
+  <h2>Farming Activity Overview</h2>
+  <a href="crop-history.html">View Full History →</a>
+</div>
+
+<section class="content-grid">
+
+  <div class="card">
+    <h3 style="font-family:Outfit;margin-bottom:18px">Recommended Crop Frequency</h3>
+    <div class="chart-wrap">
+      <canvas id="cropChart"></canvas>
+    </div>
+    <div id="chartMessage" class="empty" style="display:none">Generate crop recommendations to view your activity chart.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:Outfit;margin-bottom:15px">Recent Activity</h3>
+    <div id="activityList" class="activity-list"></div>
+  </div>
+
+</section>
+
+<div class="section-heading">
+  <h2>Quick Access</h2>
+</div>
+
+<section class="content-grid">
+
+  <div class="weather-card">
+    <h3>🌤️ Weather Intelligence</h3>
+    <p>Check current weather information and the seven-day forecast before making farming decisions.</p>
+    <a href="weather.html">Explore Live Weather →</a>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:Outfit;margin-bottom:15px">Quick Actions</h3>
+    <div class="quick-links">
+      <a href="recommendation.html">＋ New Recommendation</a>
+      <a href="soil-analysis.html">🧪 Analyze Soil</a>
+      <a href="water-analysis.html">💧 Water Calculator</a>
+      <a href="reports.html">📄 Generate PDF</a>
+      <a href="crop-history.html">📚 View History</a>
+      <a href="crop-comparison.html">⚖️ Compare Crops</a>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  CROPWISE — Smart Agriculture & Crop Intelligence Platform<br>
+  Empowering Farmers with Data-Driven Decisions
+</footer>
+
+<script>
+const STORAGE_KEY="cropwise-history";
+
+function readHistory(){
+  try{
+    const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+    return Array.isArray(data)?data:[];
+  }catch(error){
+    return [];
+  }
+}
+
+function getValue(obj,keys,fallback="Not specified"){
+  for(const key of keys){
+    if(obj && obj[key]!==undefined && obj[key]!==null && obj[key]!==""){
+      return obj[key];
+    }
+  }
+  return fallback;
+}
+
+function getInputs(record){
+  return record.inputs||record.formData||record.conditions||record.details||record;
+}
+
+function getRecommendations(record){
+  const list=record.recommendations||record.results||
+    record.crops||record.recommendedCrops||[];
+
+  if(Array.isArray(list))return list;
+  if(list && typeof list==="object")return Object.values(list);
+  return [];
+}
+
+function cropName(crop){
+  if(typeof crop==="string")return crop;
+  return getValue(crop,["name","crop","cropName","title"],"Unnamed crop");
+}
+
+function getDate(record){
+  const raw=getValue(record,["date","timestamp","createdAt","savedAt"],"");
+  if(!raw)return null;
+  const date=new Date(raw);
+  return Number.isNaN(date.getTime())?null:date;
+}
+
+function safe(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+let chart=null;
+
+function renderDashboard(){
+  const history=readHistory();
+  const uniqueCrops=new Set();
+
+  history.forEach(record=>{
+    getRecommendations(record).forEach(crop=>{
+      uniqueCrops.add(cropName(crop).toLowerCase());
+    });
+  });
+
+  document.getElementById("total").textContent=history.length;
+  document.getElementById("cropCount").textContent=uniqueCrops.size;
+  document.getElementById("saved").textContent=history.length;
+
+  const dates=history.map(getDate).filter(Boolean).sort((a,b)=>b-a);
+
+  document.getElementById("latest").textContent=
+    dates.length
+    ? dates[0].toLocaleDateString("en-IN",{day:"2-digit",month:"short"})
+    : "--";
+
+  renderActivities(history);
+  renderChart(history);
+}
+
+function renderActivities(history){
+  const container=document.getElementById("activityList");
+
+  if(!history.length){
+    container.innerHTML=`
+      <div class="empty">
+        No farming activity recorded yet.
+        <br>
+        <a href="recommendation.html">Start a Recommendation</a>
+      </div>`;
+    return;
+  }
+
+  const recent=history.slice(0,5);
+
+  container.innerHTML=recent.map((record,index)=>{
+    const inputs=getInputs(record);
+    const crops=getRecommendations(record);
+    const firstCrop=crops.length?cropName(crops[0]):"Crop recommendation";
+    const date=getDate(record);
+    const dateText=date
+      ? date.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})
+      : "Date unavailable";
+
+    return `
+      <div class="activity">
+        <div>
+          <div class="activity-name">🌱 ${safe(firstCrop)}</div>
+          <div class="activity-date">${safe(dateText)} • ${safe(getValue(inputs,["season"]))}</div>
+        </div>
+        <span class="activity-tag">Saved</span>
+      </div>`;
+  }).join("");
+}
+
+function renderChart(history){
+  const counts={};
+
+  history.forEach(record=>{
+    getRecommendations(record).forEach(crop=>{
+      const name=cropName(crop);
+      counts[name]=(counts[name]||0)+1;
+    });
+  });
+
+  const labels=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,7);
+  const values=labels.map(name=>counts[name]);
+
+  const canvas=document.getElementById("cropChart");
+  const message=document.getElementById("chartMessage");
+
+  if(chart){
+    chart.destroy();
+    chart=null;
+  }
+
+  if(!labels.length || !window.Chart){
+    canvas.style.display="none";
+    message.style.display="block";
+    return;
+  }
+
+  canvas.style.display="block";
+  message.style.display="none";
+
+  chart=new Chart(canvas,{
+    type:"bar",
+    data:{
+      labels,
+      datasets:[{
+        label:"Recommendation appearances",
+        data:values,
+        backgroundColor:"#16a34a",
+        borderRadius:7,
+        maxBarThickness:38
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false}
+      },
+      scales:{
+        y:{
+          beginAtZero:true,
+          ticks:{precision:0},
+          grid:{color:"#edf2ed"}
+        },
+        x:{
+          grid:{display:false}
+        }
+      }
+    }
+  });
+}
+
+window.addEventListener("storage",event=>{
+  if(event.key===STORAGE_KEY)renderDashboard();
+});
+
+renderDashboard();
+</script>
+
+</body>
+</html>
