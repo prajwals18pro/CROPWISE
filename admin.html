@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#166534;
+  --emerald:#16a34a;
+  --light:#f0fdf4;
+  --bg:#f5f8f5;
+  --white:#fff;
+  --text:#183326;
+  --muted:#718477;
+  --border:#e2ebe4;
+  --shadow:0 8px 25px rgba(20,83,45,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{
+  background:white;border-bottom:1px solid var(--border);
+  padding:16px 5%;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+  position:sticky;top:0;z-index:10
+}
+.logo{font-family:'Outfit';font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:var(--emerald)}
+.header-actions{display:flex;gap:10px}
+.header-actions a{
+  text-decoration:none;background:var(--light);color:var(--green);
+  padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700
+}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+.sidebar{
+  width:235px;background:#fff;border-right:1px solid var(--border);
+  padding:25px 15px;flex-shrink:0
+}
+.sidebar-title{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:1px;padding:8px 12px}
+.side-link{
+  display:block;text-decoration:none;color:#52665a;
+  padding:13px;border-radius:10px;margin:5px 0;font-size:13px;font-weight:700
+}
+.side-link.active,.side-link:hover{background:var(--light);color:var(--green)}
+.main{flex:1;min-width:0;padding:28px}
+.page-title{font-family:'Outfit';font-size:29px}
+.subtitle{font-size:13px;color:var(--muted);margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:20px;box-shadow:var(--shadow)
+}
+.stat-icon{font-size:24px}
+.stat-label{font-size:12px;color:var(--muted);margin-top:9px;font-weight:600}
+.stat-number{font-family:'Outfit';font-size:28px;font-weight:800;color:var(--green);margin-top:5px}
+.section{margin-top:24px}
+.section-heading{font-family:'Outfit';font-size:21px;margin-bottom:15px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+input,select{
+  padding:12px;border:1px solid var(--border);border-radius:9px;
+  font:inherit;background:white;color:var(--text);min-width:0
+}
+.toolbar input{flex:1;min-width:180px}
+button{
+  border:0;border-radius:9px;padding:11px 15px;
+  font:inherit;font-size:12px;font-weight:700;cursor:pointer
+}
+.primary{background:var(--green);color:white}
+.secondary{background:var(--light);color:var(--green)}
+.danger{background:#fff0f0;color:#b42318}
+button:hover{opacity:.85}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid var(--border);font-size:12px}
+th{background:#f4faf5;color:var(--green);font-weight:800}
+td{color:#52665a}
+.actions{display:flex;gap:6px}
+.actions button{padding:7px 9px}
+.status{background:var(--light);color:var(--green);padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.form-group input,.form-group select{width:100%}
+.modal{
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);
+  z-index:50;align-items:center;justify-content:center;padding:15px
+}
+.modal-box{
+  background:white;border-radius:17px;padding:25px;
+  width:100%;max-width:550px;max-height:90vh;overflow:auto
+}
+.modal-box h2{font-family:'Outfit';margin-bottom:20px}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.activity{padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.activity:last-child{border:0}
+.activity small{display:block;color:var(--muted);margin-top:5px}
+.empty{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+.notice{
+  background:#fff7e6;border:1px solid #f5d58a;padding:15px;
+  border-radius:12px;color:#79520b;font-size:12px;line-height:1.7;margin-top:20px
+}
+.mobile-menu{display:none}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:1000px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sidebar{width:190px}
+}
+@media(max-width:700px){
+  .layout{display:block}
+  .sidebar{width:100%;display:flex;overflow-x:auto;padding:9px;gap:5px;border-right:0;border-bottom:1px solid var(--border)}
+  .sidebar-title{display:none}
+  .side-link{white-space:nowrap;margin:0;padding:10px}
+  .main{padding:19px 13px}
+  .form-grid{grid-template-columns:1fr}
+  .header-actions a{font-size:10px;padding:9px}
+}
+@media(max-width:400px){
+  .stats{gap:8px}
+  .card{padding:13px}
+  .stat-number{font-size:23px}
+  .page-title{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">CROP<span>WISE</span> 🌱</a>
+  <div class="header-actions">
+    <a href="dashboard.html">Farmer Dashboard</a>
+    <a href="index.html">Home</a>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="sidebar-title">ADMINISTRATION</div>
+  <a href="#overview" class="side-link active">📊 Overview</a>
+  <a href="#crops" class="side-link">🌾 Crop Management</a>
+  <a href="#soils" class="side-link">🌱 Soil Categories</a>
+  <a href="#activity" class="side-link">📋 Activity Log</a>
+</aside>
+
+<main class="main">
+
+<section id="overview">
+  <h1 class="page-title">Admin Dashboard</h1>
+  <p class="subtitle">Manage crop information and monitor your CROPWISE demonstration platform.</p>
+
+  <div class="stats">
+    <div class="card">
+      <div class="stat-icon">🌾</div>
+      <div class="stat-label">Crop Records</div>
+      <div class="stat-number" id="cropTotal">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">🌱</div>
+      <div class="stat-label">Soil Categories</div>
+      <div class="stat-number" id="soilTotal">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-label">Saved Recommendations</div>
+      <div class="stat-number" id="historyTotal">0</div>
+    </div>
+    <div class="card">
+      <div class="stat-icon">⚙️</div>
+      <div class="stat-label">Admin Actions</div>
+      <div class="stat-number" id="activityTotal">0</div>
+    </div>
+  </div>
+</section>
+
+<section class="section card" id="crops">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px">
+    <h2 class="section-heading" style="margin:0">Crop Database Management</h2>
+    <button class="primary" onclick="openAddModal()">＋ Add New Crop</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="cropSearch" placeholder="Search crop name...">
+    <select id="seasonFilter">
+      <option value="">All Seasons</option>
+      <option>Kharif</option>
+      <option>Rabi</option>
+      <option>Zaid</option>
+    </select>
+    <button class="secondary" onclick="exportCSV()">↓ Export CSV</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Crop Name</th>
+          <th>Soil Type</th>
+          <th>Season</th>
+          <th>Duration</th>
+          <th>Water Need</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="cropTable"></tbody>
+    </table>
+  </div>
+  <div id="cropEmpty" class="empty" style="display:none">No crops found.</div>
+</section>
+
+<section class="section card" id="soils">
+  <h2 class="section-heading">Soil Category Management</h2>
+  <div class="toolbar">
+    <input id="newSoil" type="text" placeholder="Enter a new soil category">
+    <button class="primary" onclick="addSoil()">＋ Add Soil</button>
+  </div>
+  <div id="soilList" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+</section>
+
+<section class="section card" id="activity">
+  <h2 class="section-heading">Recent Admin Activity</h2>
+  <div id="activityList"></div>
+</section>
+
+<div class="notice">
+  <strong>Important platform information:</strong> This is a local demonstration administration panel. Crop records and soil categories are stored in the current browser's LocalStorage. Changes are not published to a central database and are not shared with other users. This page does not provide secure administrator authentication.
+</div>
+
+</main>
+</div>
+
+<footer>CROPWISE — Smart Agriculture & Crop Intelligence Platform</footer>
+
+<div class="modal" id="cropModal">
+  <div class="modal-box">
+    <h2 id="modalTitle">Add New Crop</h2>
+
+    <form id="cropForm">
+      <input type="hidden" id="editId">
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="cropName">Crop Name</label>
+          <input id="cropName" required maxlength="40" placeholder="Example: Ragi">
+        </div>
+
+        <div class="form-group">
+          <label for="cropSoil">Suitable Soil</label>
+          <select id="cropSoil" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="cropSeason">Growing Season</label>
+          <select id="cropSeason" required>
+            <option value="">Select season</option>
+            <option>Kharif</option>
+            <option>Rabi</option>
+            <option>Zaid</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cropDuration">Growing Duration (days)</label>
+          <input id="cropDuration" type="number" min="1" max="1000" required>
+        </div>
+
+        <div class="form-group">
+          <label for="cropWater">Water Requirement</label>
+          <select id="cropWater" required>
+            <option value="">Select requirement</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cropYield">Indicative Yield (optional)</label>
+          <input id="cropYield" maxlength="40" placeholder="Example: 2-3 tonnes/ha">
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="primary">Save Crop</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const CROP_KEY="cropwise-admin-crops";
+const SOIL_KEY="cropwise-admin-soils";
+const LOG_KEY="cropwise-admin-activity";
+const HISTORY_KEY="cropwise-history";
+
+const defaultCrops=[
+  {id:1,name:"Rice",soil:"Clay Soil",season:"Kharif",duration:120,water:"High",yield:"3-5 tonnes/ha"},
+  {id:2,name:"Ragi",soil:"Red Soil",season:"Kharif",duration:110,water:"Low",yield:"1-2 tonnes/ha"},
+  {id:3,name:"Maize",soil:"Loamy Soil",season:"Kharif",duration:100,water:"Medium",yield:"3-5 tonnes/ha"},
+  {id:4,name:"Groundnut",soil:"Sandy Soil",season:"Kharif",duration:120,water:"Medium",yield:"1-2 tonnes/ha"},
+  {id:5,name:"Cotton",soil:"Black Soil",season:"Kharif",duration:160,water:"Medium",yield:"1-2 tonnes/ha"},
+  {id:6,name:"Tur Dal",soil:"Red Soil",season:"Kharif",duration:150,water:"Low",yield:"1-2 tonnes/ha"},
+  {id:7,name:"Tomato",soil:"Loamy Soil",season:"Zaid",duration:90,water:"Medium",yield:"20-30 tonnes/ha"},
+  {id:8,name:"Sugarcane",soil:"Alluvial Soil",season:"Kharif",duration:300,water:"High",yield:"60-100 tonnes/ha"},
+  {id:9,name:"Green Gram",soil:"Sandy Soil",season:"Zaid",duration:70,water:"Low",yield:"0.5-1 tonnes/ha"}
+];
+
+const defaultSoils=[
+  "Red Soil","Black Soil","Alluvial Soil",
+  "Laterite Soil","Sandy Soil","Clay Soil","Loamy Soil"
+];
+
+let crops=[];
+let soils=[];
+let activities=[];
+
+function loadData(){
+  try{
+    const c=JSON.parse(localStorage.getItem(CROP_KEY));
+    crops=Array.isArray(c)?c:defaultCrops.map(x=>({...x}));
+
+    const s=JSON.parse(localStorage.getItem(SOIL_KEY));
+    soils=Array.isArray(s)?s:[...defaultSoils];
+
+    const a=JSON.parse(localStorage.getItem(LOG_KEY));
+    activities=Array.isArray(a)?a:[];
+  }catch(error){
+    crops=defaultCrops.map(x=>({...x}));
+    soils=[...defaultSoils];
+    activities=[];
+  }
+}
+
+function saveData(){
+  localStorage.setItem(CROP_KEY,JSON.stringify(crops));
+  localStorage.setItem(SOIL_KEY,JSON.stringify(soils));
+  localStorage.setItem(LOG_KEY,JSON.stringify(activities));
+}
+
+function logActivity(message){
+  activities.unshift({
+    message,
+    date:new Date().toLocaleString("en-IN")
+  });
+
+  activities=activities.slice(0,30);
+  saveData();
+}
+
+function updateStats(){
+  let historyCount=0;
+
+  try{
+    const history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+    historyCount=Array.isArray(history)?history.length:0;
+  }catch(e){}
+
+  document.getElementById("cropTotal").textContent=crops.length;
+  document.getElementById("soilTotal").textContent=soils.length;
+  document.getElementById("historyTotal").textContent=historyCount;
+  document.getElementById("activityTotal").textContent=activities.length;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+function renderCrops(){
+  const search=document.getElementById("cropSearch").value.toLowerCase();
+  const season=document.getElementById("seasonFilter").value;
+
+  const filtered=crops.filter(c=>
+    c.name.toLowerCase().includes(search)&&
+    (!season||c.season===season)
+  );
+
+  const tbody=document.getElementById("cropTable");
+  document.getElementById("cropEmpty").style.display=filtered.length?"none":"block";
+
+  tbody.innerHTML=filtered.map(c=>`
+    <tr>
+      <td><strong>${escapeHTML(c.name)}</strong></td>
+      <td>${escapeHTML(c.soil)}</td>
+      <td><span class="status">${escapeHTML(c.season)}</span></td>
+      <td>${Number(c.duration)} days</td>
+      <td>${escapeHTML(c.water)}</td>
+      <td>
+        <div class="actions">
+          <button class="secondary" onclick="editCrop(${Number(c.id)})">Edit</button>
+          <button class="danger" onclick="deleteCrop(${Number(c.id)})">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+
+  updateStats();
+}
+
+function renderSoils(){
+  const container=document.getElementById("soilList");
+
+  container.innerHTML=soils.map((soil,index)=>`
+    <div style="display:flex;align-items:center;gap:8px;background:#f0fdf4;padding:9px 12px;border-radius:9px;color:#166534;font-size:12px;font-weight:700">
+      🌱 ${escapeHTML(soil)}
+      <button class="danger" style="padding:5px 7px" onclick="deleteSoil(${index})">×</button>
+    </div>
+  `).join("");
+
+  const select=document.getElementById("cropSoil");
+  const previous=select.value;
+
+  select.innerHTML='<option value="">Select soil</option>'+
+    soils.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+
+  if(soils.includes(previous))select.value=previous;
+
+  updateStats();
+}
+
+function renderActivities(){
+  const container=document.getElementById("activityList");
+
+  if(!activities.length){
+    container.innerHTML='<div class="empty">No administration activities recorded yet.</div>';
+    return;
+  }
+
+  container.innerHTML=activities.slice(0,10).map(a=>`
+    <div class="activity">
+      ✓ ${escapeHTML(a.message)}
+      <small>${escapeHTML(a.date)}</small>
+    </div>
+  `).join("");
+}
+
+function openAddModal(){
+  document.getElementById("cropForm").reset();
+  document.getElementById("editId").value="";
+  document.getElementById("modalTitle").textContent="Add New Crop";
+  document.getElementById("cropModal").style.display="flex";
+}
+
+function closeModal(){
+  document.getElementById("cropModal").style.display="none";
+}
+
+function editCrop(id){
+  const crop=crops.find(c=>c.id===id);
+  if(!crop)return;
+
+  document.getElementById("editId").value=crop.id;
+  document.getElementById("cropName").value=crop.name;
+  document.getElementById("cropSoil").value=crop.soil;
+  document.getElementById("cropSeason").value=crop.season;
+  document.getElementById("cropDuration").value=crop.duration;
+  document.getElementById("cropWater").value=crop.water;
+  document.getElementById("cropYield").value=crop.yield||"";
+
+  document.getElementById("modalTitle").textContent="Edit Crop Information";
+  document.getElementById("cropModal").style.display="flex";
+}
+
+document.getElementById("cropForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const idValue=document.getElementById("editId").value;
+
+  const crop={
+    id:idValue?Number(idValue):Date.now(),
+    name:document.getElementById("cropName").value.trim(),
+    soil:document.getElementById("cropSoil").value,
+    season:document.getElementById("cropSeason").value,
+    duration:Number(document.getElementById("cropDuration").value),
+    water:document.getElementById("cropWater").value,
+    yield:document.getElementById("cropYield").value.trim()
+  };
+
+  if(!crop.name||!crop.soil||!crop.season||!crop.duration||crop.duration<1){
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  const duplicate=crops.some(c=>
+    c.name.toLowerCase()===crop.name.toLowerCase()&&c.id!==crop.id
+  );
+
+  if(duplicate){
+    alert("A crop with this name already exists.");
+    return;
+  }
+
+  if(idValue){
+    crops=crops.map(c=>c.id===crop.id?crop:c);
+    logActivity("Updated crop: "+crop.name);
+  }else{
+    crops.push(crop);
+    logActivity("Added crop: "+crop.name);
+  }
+
+  saveData();
+  renderCrops();
+  renderActivities();
+  closeModal();
+});
+
+function deleteCrop(id){
+  const crop=crops.find(c=>c.id===id);
+  if(!crop)return;
+
+  if(!confirm("Delete "+crop.name+" from the local admin database?"))return;
+
+  crops=crops.filter(c=>c.id!==id);
+  logActivity("Deleted crop: "+crop.name);
+
+  saveData();
+  renderCrops();
+  renderActivities();
+}
+
+function addSoil(){
+  const input=document.getElementById("newSoil");
+  const name=input.value.trim();
+
+  if(!name){
+    alert("Enter a soil category.");
+    return;
+  }
+
+  if(soils.some(s=>s.toLowerCase()===name.toLowerCase())){
+    alert("This soil category already exists.");
+    return;
+  }
+
+  soils.push(name);
+  input.value="";
+
+  logActivity("Added soil category: "+name);
+  saveData();
+  renderSoils();
+  renderActivities();
+}
+
+function deleteSoil(index){
+  const soil=soils[index];
+  if(!soil)return;
+
+  if(!confirm("Delete the soil category "+soil+"? Existing crop records will not be changed."))return;
+
+  soils.splice(index,1);
+  logActivity("Deleted soil category: "+soil);
+
+  saveData();
+  renderSoils();
+  renderActivities();
+}
+
+function exportCSV(){
+  if(!crops.length){
+    alert("No crop records available.");
+    return;
+  }
+
+  const rows=[
+    ["Crop Name","Soil","Season","Duration Days","Water Requirement","Indicative Yield"],
+    ...crops.map(c=>[
+      c.name,c.soil,c.season,c.duration,c.water,c.yield||""
+    ])
+  ];
+
+  const csv=rows.map(row=>
+    row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
+  ).join("\n");
+
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+
+  a.href=url;
+  a.download="CROPWISE_Crop_Database.csv";
+  a.click();
+
+  URL.revokeObjectURL(url);
+  logActivity("Exported crop database as CSV");
+  renderActivities();
+}
+
+document.getElementById("cropSearch").addEventListener("input",renderCrops);
+document.getElementById("seasonFilter").addEventListener("change",renderCrops);
+
+document.querySelectorAll(".side-link").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.querySelectorAll(".side-link").forEach(x=>x.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+document.getElementById("cropModal").addEventListener("click",e=>{
+  if(e.target.id==="cropModal")closeModal();
+});
+
+loadData();
+renderCrops();
+renderSoils();
+renderActivities();
+updateStats();
+</script>
+
+</body>
+</html>
