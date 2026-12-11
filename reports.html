@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Reports | CROPWISE</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+:root{
+  --green:#166534;
+  --emerald:#16a34a;
+  --light:#f0fdf4;
+  --bg:#f7faf7;
+  --white:#fff;
+  --text:#183326;
+  --muted:#718477;
+  --border:#e2ebe4;
+  --shadow:0 10px 30px rgba(20,83,45,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
+header{
+  background:white;border-bottom:1px solid var(--border);
+  padding:17px 5%;display:flex;justify-content:space-between;
+  align-items:center;gap:15px;position:sticky;top:0;z-index:10
+}
+.logo{font-family:'Outfit';font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
+.logo span{color:var(--emerald)}
+.back{background:var(--light);color:var(--green);padding:10px 17px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px}
+.container{max-width:1100px;margin:auto;padding:30px 20px 60px}
+.hero{
+  background:linear-gradient(120deg,#14532d,#16a34a);
+  color:white;border-radius:22px;padding:38px;margin-bottom:25px
+}
+.hero small{font-weight:700;letter-spacing:2px;color:#bbf7d0}
+.hero h1{font-family:'Outfit';font-size:36px;margin:12px 0}
+.hero p{max-width:650px;line-height:1.7;color:#e0f2e7}
+.card{background:white;border:1px solid var(--border);border-radius:17px;padding:25px;box-shadow:var(--shadow);margin-bottom:20px}
+.section-title{font-family:'Outfit';font-size:24px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select,textarea{
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:10px;font:inherit;background:white;color:var(--text)
+}
+textarea{min-height:85px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #86efac;border-color:var(--emerald)}
+button{border:0;border-radius:10px;padding:13px 19px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:white}
+.secondary{background:var(--light);color:var(--green)}
+button:hover{opacity:.87}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.preview{background:#f9fcf9;border:1px solid var(--border);border-radius:14px;padding:22px;line-height:1.8}
+.preview h3{font-family:'Outfit';color:var(--green);margin:12px 0 5px}
+.preview p{font-size:14px;color:var(--muted)}
+.crop-item{background:white;border:1px solid var(--border);padding:12px;border-radius:10px;margin:9px 0;font-size:14px}
+.notice{background:#fff7e6;border:1px solid #f5d58a;padding:15px;border-radius:12px;color:#79520b;font-size:13px;line-height:1.7;margin-top:20px}
+.empty{background:#f7faf7;padding:18px;border-radius:12px;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px){
+  .hero{padding:27px}
+  .hero h1{font-size:29px}
+  .form-grid{grid-template-columns:1fr}
+  .card{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">CROP<span>WISE</span> 🌱</a>
+  <a class="back" href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <small>FARMER SERVICES • DOCUMENTATION</small>
+  <h1>Crop Recommendation Reports</h1>
+  <p>Create downloadable PDF reports containing farm details, soil conditions, crop recommendations and agricultural observations.</p>
+</section>
+
+<section class="card">
+  <h2 class="section-title">1. Select Saved Recommendation</h2>
+
+  <label for="savedRecord">Choose a previously saved recommendation</label>
+  <select id="savedRecord">
+    <option value="">Create a new report manually</option>
+  </select>
+
+  <p style="font-size:12px;color:#718477;margin-top:9px">
+    Saved recommendations are loaded from your browser's CROPWISE crop history.
+  </p>
+</section>
+
+<section class="card">
+  <h2 class="section-title">2. Farm Information</h2>
+
+  <form id="reportForm">
+    <div class="form-grid">
+      <div>
+        <label for="farmer">Farmer Name</label>
+        <input id="farmer" type="text" placeholder="Enter farmer name">
+      </div>
+
+      <div>
+        <label for="location">Farm Location</label>
+        <input id="location" type="text" placeholder="Example: Mysuru, Karnataka">
+      </div>
+
+      <div>
+        <label for="soil">Soil Type</label>
+        <select id="soil">
+          <option value="">Select soil type</option>
+          <option>Red Soil</option>
+          <option>Black Soil</option>
+          <option>Alluvial Soil</option>
+          <option>Laterite Soil</option>
+          <option>Sandy Soil</option>
+          <option>Clay Soil</option>
+          <option>Loamy Soil</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="season">Growing Season</label>
+        <select id="season">
+          <option value="">Select season</option>
+          <option>Kharif</option>
+          <option>Rabi</option>
+          <option>Zaid</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="rainfall">Annual Rainfall (mm)</label>
+        <input id="rainfall" type="number" min="0" placeholder="Example: 800">
+      </div>
+
+      <div>
+        <label for="water">Water Availability</label>
+        <select id="water">
+          <option value="">Select availability</option>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="area">Farm Area (acres)</label>
+        <input id="area" type="number" min="0" step="0.01" placeholder="Example: 2">
+      </div>
+
+      <div>
+        <label for="ph">Soil pH (optional)</label>
+        <input id="ph" type="number" min="0" max="14" step="0.1" placeholder="Example: 6.5">
+      </div>
+    </div>
+
+    <div style="margin-top:17px">
+      <label for="crops">Recommended Crops</label>
+      <textarea id="crops" placeholder="Example: Ragi, Maize, Groundnut"></textarea>
+    </div>
+
+    <div style="margin-top:17px">
+      <label for="notes">Additional Observations</label>
+      <textarea id="notes" placeholder="Enter additional farming observations or recommendations"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" id="previewBtn">Generate Preview</button>
+      <button type="button" class="secondary" id="pdfBtn">↓ Download PDF Report</button>
+      <button type="button" class="secondary" id="printBtn">Print Report</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2 class="section-title">3. Report Preview</h2>
+  <div class="preview" id="preview">
+    <h2 style="color:#166534;font-family:Outfit">🌱 CROPWISE</h2>
+    <p>Your crop recommendation report will appear here.</p>
+  </div>
+</section>
+
+<div class="notice">
+  <strong>Report disclaimer:</strong> This report presents educational crop suitability information and user-entered farm details. Recommendations are indicative and should be verified using local agricultural guidance and soil testing. The report is not a guarantee of crop yield or profitability.
+</div>
+
+</main>
+
+<footer>
+  CROPWISE — Smart Agriculture & Crop Intelligence Platform
+</footer>
+
+<script>
+const STORAGE_KEY="cropwise-history";
+let savedHistory=[];
+
+const fields=[
+  "farmer","location","soil","season",
+  "rainfall","water","area","ph","crops","notes"
+];
+
+function getValue(obj,keys,fallback=""){
+  for(const key of keys){
+    if(obj && obj[key]!==undefined && obj[key]!==null && obj[key]!==""){
+      return obj[key];
+    }
+  }
+  return fallback;
+}
+
+function getInputs(record){
+  return record.inputs || record.formData || record.conditions || record.details || record;
+}
+
+function getRecommendations(record){
+  const list=record.recommendations || record.results ||
+    record.crops || record.recommendedCrops || [];
+
+  if(Array.isArray(list)) return list;
+  if(list && typeof list==="object") return Object.values(list);
+  return [];
+}
+
+function cropName(crop){
+  if(typeof crop==="string") return crop;
+  return getValue(crop,["name","crop","cropName","title"],"Unnamed crop");
+}
+
+function cropText(record){
+  return getRecommendations(record).map(crop=>{
+    const name=cropName(crop);
+    if(typeof crop==="object"){
+      const score=getValue(crop,["score","match","percentage"],"");
+      return name+(score!=="" ? " ("+score+"% suitability)" : "");
+    }
+    return name;
+  }).join(", ");
+}
+
+function loadHistory(){
+  try{
+    const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+    savedHistory=Array.isArray(data)?data:[];
+  }catch(e){
+    savedHistory=[];
+  }
+
+  const select=document.getElementById("savedRecord");
+  select.innerHTML='<option value="">Create a new report manually</option>';
+
+  savedHistory.forEach((record,index)=>{
+    const date=getValue(record,["date","timestamp","createdAt","savedAt"],"Saved record");
+    const option=document.createElement("option");
+    option.value=index;
+    option.textContent="Recommendation "+(index+1)+" — "+date;
+    select.appendChild(option);
+  });
+}
+
+function fillFromHistory(index){
+  if(index==="") return;
+
+  const record=savedHistory[Number(index)];
+  if(!record) return;
+
+  const inputs=getInputs(record);
+
+  document.getElementById("soil").value=
+    getValue(inputs,["soil","soilType"]);
+
+  document.getElementById("season").value=
+    getValue(inputs,["season"]);
+
+  document.getElementById("rainfall").value=
+    getValue(inputs,["rainfall","annualRainfall"]);
+
+  document.getElementById("water").value=
+    getValue(inputs,["water","waterAvailability"]);
+
+  document.getElementById("area").value=
+    getValue(inputs,["area","farmArea"]);
+
+  document.getElementById("ph").value=
+    getValue(inputs,["ph","soilPH"]);
+
+  document.getElementById("location").value=[
+    getValue(inputs,["district"]),
+    getValue(inputs,["state"])
+  ].filter(value=>value).join(", ");
+
+  document.getElementById("crops").value=cropText(record);
+
+  generatePreview();
+}
+
+function getFormData(){
+  const data={};
+
+  fields.forEach(id=>{
+    data[id]=document.getElementById(id).value.trim();
+  });
+
+  return data;
+}
+
+function safe(value){
+  return String(value||"Not provided").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function generatePreview(){
+  const d=getFormData();
+
+  const cropList=d.crops.split(",").map(x=>x.trim()).filter(Boolean);
+
+  const cropHTML=cropList.length
+    ? cropList.map(c=>`<div class="crop-item">🌱 ${safe(c)}</div>`).join("")
+    : '<p>No crop recommendations entered.</p>';
+
+  document.getElementById("preview").innerHTML=`
+    <h2 style="color:#166534;font-family:Outfit">🌱 CROPWISE</h2>
+    <p>Smart Agriculture & Crop Intelligence Platform</p>
+    <hr style="border:0;border-top:1px solid #dce8dd;margin:15px 0">
+
+    <h3>Crop Recommendation Report</h3>
+    <p>Generated on: ${new Date().toLocaleString("en-IN")}</p>
+
+    <h3>Farmer Information</h3>
+    <p>Farmer Name: ${safe(d.farmer)}</p>
+    <p>Farm Location: ${safe(d.location)}</p>
+    <p>Farm Area: ${safe(d.area)} acres</p>
+
+    <h3>Soil and Growing Conditions</h3>
+    <p>Soil Type: ${safe(d.soil)}</p>
+    <p>Soil pH: ${safe(d.ph)}</p>
+    <p>Growing Season: ${safe(d.season)}</p>
+    <p>Annual Rainfall: ${safe(d.rainfall)} mm</p>
+    <p>Water Availability: ${safe(d.water)}</p>
+
+    <h3>Recommended Crops</h3>
+    ${cropHTML}
+
+    <h3>Additional Observations</h3>
+    <p>${safe(d.notes)}</p>
+
+    <hr style="border:0;border-top:1px solid #dce8dd;margin:15px 0">
+    <p style="font-size:12px">This report contains indicative educational information. Verify recommendations with local agricultural experts and soil-test results.</p>
+  `;
+}
+
+function pdfText(doc,text,x,y,maxWidth){
+  const lines=doc.splitTextToSize(String(text||"Not provided"),maxWidth);
+  doc.text(lines,x,y);
+  return y+lines.length*6;
+}
+
+function downloadPDF(){
+  if(!window.jspdf || !window.jspdf.jsPDF){
+    alert("PDF library could not load. Check your internet connection and try again.");
+    return;
+  }
+
+  const d=getFormData();
+
+  if(!d.location && !d.soil && !d.crops){
+    alert("Please enter farm information or select a saved recommendation first.");
+    return;
+  }
+
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF();
+  const pageWidth=doc.internal.pageSize.getWidth();
+  const margin=18;
+  const maxWidth=pageWidth-margin*2;
+  let y=20;
+
+  doc.setFillColor(22,101,52);
+  doc.rect(0,0,pageWidth,39,"F");
+
+  doc.setTextColor(255,255,255);
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(23);
+  doc.text("CROPWISE",margin,18);
+
+  doc.setFontSize(10);
+  doc.setFont("helvetica","normal");
+  doc.text("Smart Agriculture & Crop Intelligence Platform",margin,27);
+
+  doc.setFontSize(15);
+  doc.setTextColor(22,101,52);
+  doc.setFont("helvetica","bold");
+  y=52;
+  doc.text("CROP RECOMMENDATION REPORT",margin,y);
+  y+=10;
+
+  function heading(text){
+    if(y>260){doc.addPage();y=20;}
+    doc.setTextColor(22,101,52);
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(12);
+    doc.text(text,margin,y);
+    y+=8;
+  }
+
+  function line(label,value){
+    if(y>275){doc.addPage();y=20;}
+    doc.setTextColor(50,65,55);
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(10);
+    doc.text(label+":",margin,y);
+    doc.setFont("helvetica","normal");
+    const lines=doc.splitTextToSize(String(value||"Not provided"),maxWidth-43);
+    doc.text(lines,margin+43,y);
+    y+=Math.max(7,lines.length*5);
+  }
+
+  heading("REPORT INFORMATION");
+  line("Generated",new Date().toLocaleString("en-IN"));
+
+  heading("FARMER INFORMATION");
+  line("Farmer Name",d.farmer);
+  line("Location",d.location);
+  line("Farm Area",d.area ? d.area+" acres" : "");
+
+  heading("SOIL AND GROWING CONDITIONS");
+  line("Soil Type",d.soil);
+  line("Soil pH",d.ph);
+  line("Growing Season",d.season);
+  line("Annual Rainfall",d.rainfall ? d.rainfall+" mm" : "");
+  line("Water Availability",d.water);
+
+  heading("RECOMMENDED CROPS");
+
+  const crops=d.crops.split(",").map(x=>x.trim()).filter(Boolean);
+
+  if(crops.length){
+    crops.forEach((crop,index)=>{
+      line((index+1)+". Crop",crop);
+    });
+  }else{
+    line("Crops","No crop recommendations entered");
+  }
+
+  heading("ADDITIONAL OBSERVATIONS");
+  y=pdfText(doc,d.notes||"No additional observations provided.",margin,y,maxWidth);
+
+  if(y>255){doc.addPage();y=20;}
+
+  y+=12;
+  doc.setDrawColor(180,200,185);
+  doc.line(margin,y,pageWidth-margin,y);
+  y+=8;
+
+  doc.setFont("helvetica","italic");
+  doc.setFontSize(8);
+  doc.setTextColor(100,110,100);
+
+  const disclaimer="Disclaimer: This report provides indicative educational information. Actual crop suitability and agricultural practices depend on local conditions, soil testing, weather and expert guidance.";
+  y=pdfText(doc,disclaimer,margin,y,maxWidth);
+
+  doc.setFont("helvetica","normal");
+  doc.text("Generated using CROPWISE",margin,285);
+
+  doc.save("CROPWISE_Crop_Recommendation_Report.pdf");
+}
+
+function printReport(){
+  generatePreview();
+
+  const content=document.getElementById("preview").innerHTML;
+  const printWindow=window.open("","_blank");
+
+  if(!printWindow){
+    alert("Please allow pop-ups to print the report.");
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>CROPWISE Report</title>
+      <style>
+        body{font-family:Arial,sans-serif;padding:35px;color:#183326}
+        h2,h3{color:#166534;margin:16px 0 8px}
+        p{margin:6px 0;line-height:1.6}
+        .crop-item{padding:8px;border:1px solid #ddd;margin:7px 0}
+        @media print{body{padding:10px}}
+      </style>
+    </head>
+    <body>${content}</body>
+    </html>
+  `);
+
+  printWindow.document.close();
+  printWindow.focus();
+  printWindow.print();
+}
+
+document.getElementById("savedRecord").addEventListener("change",function(){
+  fillFromHistory(this.value);
+});
+
+document.getElementById("previewBtn").addEventListener("click",generatePreview);
+document.getElementById("pdfBtn").addEventListener("click",downloadPDF);
+document.getElementById("printBtn").addEventListener("click",printReport);
+
+loadHistory();
+generatePreview();
+</script>
+
+</body>
+</html>
