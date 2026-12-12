@@ -3,77 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crop History | CROPWISE</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>CROPWISE | Crop History</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --green:#166534;
-  --emerald:#16a34a;
-  --light:#f0fdf4;
-  --bg:#f7faf7;
-  --white:#fff;
-  --text:#183326;
-  --muted:#718477;
-  --border:#e2ebe4;
-  --shadow:0 10px 30px rgba(20,83,45,.07);
+ --green:#176b4b;
+ --green2:#229768;
+ --bg:#f3f8f4;
+ --text:#20372e;
+ --muted:#78877f;
+ --border:#e5eee7;
+ --white:#fff;
+ --red:#c64b4b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
 header{
-  background:white;border-bottom:1px solid var(--border);
-  padding:17px 5%;display:flex;justify-content:space-between;
-  align-items:center;gap:15px;position:sticky;top:0;z-index:10
+ background:white;padding:15px 5%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid var(--border)
 }
-.logo{font-family:'Outfit';font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
-.logo span{color:var(--emerald)}
-.back{background:var(--light);color:var(--green);padding:10px 17px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px}
-.container{max-width:1150px;margin:auto;padding:30px 20px 60px}
-.hero{
-  background:linear-gradient(120deg,#14532d,#16a34a);
-  color:white;border-radius:22px;padding:38px;margin-bottom:25px
+.logo{font:800 21px Outfit,sans-serif;color:var(--green);text-decoration:none}
+.header-actions{display:flex;gap:10px;align-items:center}
+.header-actions a,.header-actions select{
+ padding:10px 13px;border-radius:9px;border:1px solid var(--border);
+ background:white;color:var(--green);font-weight:700;text-decoration:none
 }
-.hero small{font-weight:700;letter-spacing:2px;color:#bbf7d0}
-.hero h1{font-family:'Outfit';font-size:36px;margin:12px 0}
-.hero p{max-width:650px;line-height:1.7;color:#e0f2e7}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
-.card{background:white;border:1px solid var(--border);border-radius:16px;padding:21px;box-shadow:var(--shadow)}
-.stat-label{font-size:13px;color:var(--muted);font-weight:600}
-.stat-number{font-family:'Outfit';font-size:30px;font-weight:800;color:var(--green);margin-top:8px}
-.section-title{font-family:'Outfit';font-size:25px;margin:30px 0 15px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.toolbar input,.toolbar select{
-  flex:1;min-width:180px;padding:13px;border:1px solid var(--border);
-  border-radius:10px;font:inherit;background:white;color:var(--text)
+.container{max-width:1150px;margin:auto;padding:30px 18px 55px}
+.heading{margin-bottom:24px}
+.heading h1{font:800 29px Outfit,sans-serif;margin-bottom:9px}
+.heading p{color:var(--muted);line-height:1.7}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-bottom:22px
 }
-button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:var(--green);color:white}
-.secondary{background:var(--light);color:var(--green)}
-.danger{background:#fff0f0;color:#b42318}
-button:hover{opacity:.86}
-.history-list{display:grid;gap:15px}
-.history-card{background:white;border:1px solid var(--border);border-radius:16px;padding:21px;box-shadow:var(--shadow)}
-.history-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.history-date{font-size:12px;color:var(--muted);margin-bottom:8px}
-.history-card h3{font-family:'Outfit';font-size:20px;color:var(--green)}
-.badge{background:var(--light);color:var(--green);padding:6px 11px;border-radius:30px;font-size:11px;font-weight:800;height:max-content}
-.details{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.detail{background:#f7faf7;border:1px solid var(--border);padding:8px 11px;border-radius:8px;font-size:12px;color:#52665a}
-.crop-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.crop-tag{background:#e9f8ed;color:#166534;padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700}
-.empty{text-align:center;padding:50px 20px;background:white;border:1px dashed #b9cbbd;border-radius:16px}
-.empty .icon{font-size:48px;margin-bottom:12px}
-.empty h3{font-family:'Outfit';font-size:22px;margin-bottom:8px}
-.empty p{color:var(--muted);font-size:14px;line-height:1.7}
-.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.notice{background:#fff7e6;border:1px solid #f5d58a;padding:15px;border-radius:12px;color:#79520b;font-size:13px;line-height:1.7;margin-top:20px}
+.stat{
+ background:white;border:1px solid var(--border);
+ border-radius:14px;padding:18px
+}
+.stat-icon{font-size:25px;margin-bottom:8px}
+.stat small{font-size:11px;color:var(--muted);font-weight:700}
+.stat strong{display:block;font:800 25px Outfit,sans-serif;color:var(--green);margin-top:5px}
+.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:16px;padding:21px;margin-bottom:20px;
+ box-shadow:0 7px 24px rgba(20,70,45,.045)
+}
+.panel h2{font:700 19px Outfit,sans-serif;margin-bottom:16px}
+.filters{
+ display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px
+}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input,.field select{
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:9px;background:white;color:var(--text);outline:none
+}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.history-list{display:grid;gap:14px}
+.history-card{
+ background:white;border:1px solid var(--border);
+ border-radius:14px;padding:18px
+}
+.card-top{
+ display:flex;justify-content:space-between;
+ gap:12px;align-items:flex-start;flex-wrap:wrap
+}
+.crop-name{font:700 18px Outfit,sans-serif}
+.date{font-size:11px;color:var(--muted);margin-top:5px}
+.score{
+ background:#eaf5ee;color:var(--green);
+ padding:8px 12px;border-radius:20px;
+ font-size:12px;font-weight:800
+}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.badge{
+ background:#f0f6f1;color:var(--green);
+ border-radius:20px;padding:6px 9px;font-size:11px;font-weight:700
+}
+.details{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0
+}
+.detail{
+ background:#f7faf7;padding:11px;border-radius:9px
+}
+.detail small{display:block;color:var(--muted);font-size:10px;font-weight:700}
+.detail strong{display:block;font-size:12px;margin-top:5px}
+.card-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{
+ border:1px solid var(--border);background:white;color:var(--green);
+ border-radius:8px;padding:9px 12px;font-weight:700;
+ font-size:11px;cursor:pointer
+}
+.btn.danger{color:var(--red);border-color:#f0dada}
+.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.empty{
+ text-align:center;padding:45px 15px;color:var(--muted);
+ line-height:1.8
+}
+.empty .icon{font-size:42px;margin-bottom:10px}
+.empty a{display:inline-block;margin-top:13px;color:var(--green);font-weight:800}
+.modal{
+ display:none;position:fixed;inset:0;background:rgba(15,35,25,.55);
+ z-index:10;padding:20px;overflow:auto
+}
+.modal-content{
+ background:white;max-width:650px;margin:40px auto;
+ padding:23px;border-radius:16px
+}
+.modal-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:18px
+}
+.modal-head h2{font:700 20px Outfit}
+.close{
+ border:0;background:#edf4ef;border-radius:8px;
+ padding:8px 12px;cursor:pointer;color:var(--green)
+}
+.modal-content p{font-size:13px;line-height:1.8;color:var(--muted);margin:8px 0}
+.recommendation{
+ padding:12px;border:1px solid var(--border);
+ border-radius:10px;margin:9px 0
+}
+.recommendation strong{font-size:13px}
+.recommendation p{margin-top:5px}
+.notice{
+ background:#fff8e8;border:1px solid #f0e5c8;color:#79663e;
+ padding:15px;border-radius:12px;font-size:12px;line-height:1.8
+}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:700px){
-  .stats{grid-template-columns:1fr}
-  .hero{padding:27px}
-  .hero h1{font-size:29px}
-  .toolbar{flex-direction:column}
-  .toolbar input,.toolbar select{width:100%}
+@media(max-width:800px){
+ .filters{grid-template-columns:1fr 1fr}
+ .filters .field:first-child{grid-column:1/-1}
+}
+@media(max-width:550px){
+ .container{padding:22px 12px 40px}
+ .heading h1{font-size:24px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat:last-child{grid-column:1/-1}
+ .filters{grid-template-columns:1fr}
+ .filters .field:first-child{grid-column:auto}
+ .details{grid-template-columns:1fr 1fr}
+ .panel{padding:16px}
+ header{padding:12px}
+ .logo{font-size:18px}
+ .header-actions a,.header-actions select{font-size:11px;padding:9px}
 }
 </style>
 </head>
@@ -81,346 +155,465 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <body>
 
 <header>
-  <a class="logo" href="index.html">CROP<span>WISE</span> 🌱</a>
-  <a class="back" href="index.html">← Back to Home</a>
+ <a href="index.html" class="logo">🌱 CROPWISE</a>
+ <div class="header-actions">
+  <select id="language" aria-label="Language">
+   <option value="en">English</option>
+   <option value="kn">ಕನ್ನಡ</option>
+  </select>
+  <a href="index.html" id="home">← Home</a>
+ </div>
 </header>
 
 <main class="container">
 
-<section class="hero">
-  <small>FARMER DASHBOARD • SAVED ACTIVITY</small>
-  <h1>Your Crop Recommendation History</h1>
-  <p>Review your previously generated crop recommendations, check the conditions you entered and keep track of your farming decisions in one place.</p>
+<section class="heading">
+ <h1 id="pageTitle">📚 Crop History & Records</h1>
+ <p id="pageSubtitle">Review your previous crop recommendations, suitability scores and farming decisions.</p>
 </section>
 
 <section class="stats">
-  <div class="card">
-    <div class="stat-label">Total Saved Records</div>
-    <div class="stat-number" id="totalRecords">0</div>
-  </div>
-  <div class="card">
-    <div class="stat-label">Different Crops Recommended</div>
-    <div class="stat-number" id="differentCrops">0</div>
-  </div>
-  <div class="card">
-    <div class="stat-label">Latest Recommendation</div>
-    <div class="stat-number" id="latestDate" style="font-size:19px">--</div>
-  </div>
+ <div class="stat">
+  <div class="stat-icon">📋</div>
+  <small id="totalLabel">Total Records</small>
+  <strong id="totalRecords">0</strong>
+ </div>
+ <div class="stat">
+  <div class="stat-icon">🌾</div>
+  <small id="cropLabel">Different Crops Recommended</small>
+  <strong id="differentCrops">0</strong>
+ </div>
+ <div class="stat">
+  <div class="stat-icon">⭐</div>
+  <small id="averageLabel">Average Recommendation Score</small>
+  <strong id="averageScore">0%</strong>
+ </div>
 </section>
 
-<h2 class="section-title">Saved Recommendations</h2>
+<section class="panel">
+ <h2 id="filterTitle">🔎 Search and Filter Records</h2>
+ <div class="filters">
+  <div class="field">
+   <label id="searchLabel" for="search">Search Crop or Location</label>
+   <input id="search" type="search" placeholder="Search rice, Mysuru...">
+  </div>
+  <div class="field">
+   <label id="sortLabel" for="sort">Sort By</label>
+   <select id="sort">
+    <option value="newest">Newest First</option>
+    <option value="oldest">Oldest First</option>
+    <option value="score">Highest Score</option>
+   </select>
+  </div>
+  <div class="field">
+   <label id="dateLabel" for="dateFilter">Date Filter</label>
+   <select id="dateFilter">
+    <option value="all">All Records</option>
+    <option value="7">Last 7 Days</option>
+    <option value="30">Last 30 Days</option>
+    <option value="365">Last 12 Months</option>
+   </select>
+  </div>
+ </div>
+</section>
 
-<div class="toolbar">
-  <input type="search" id="searchInput" placeholder="Search crop, soil or season...">
-  <select id="seasonFilter">
-    <option value="">All Seasons</option>
-    <option value="Kharif">Kharif</option>
-    <option value="Rabi">Rabi</option>
-    <option value="Zaid">Zaid</option>
-  </select>
-  <button class="secondary" id="exportBtn">↓ Export CSV</button>
-  <button class="danger" id="clearBtn">Clear All History</button>
-</div>
+<section class="panel">
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+  <h2 id="recordsTitle">🌱 Previous Recommendations</h2>
+  <a href="recommendation.html" class="btn primary" id="newRecommendation">+ New Recommendation</a>
+ </div>
 
-<div class="history-list" id="historyList"></div>
+ <div id="historyList" class="history-list"></div>
+</section>
 
-<div class="notice">
-  <strong>Storage information:</strong> Crop history is stored in your browser using LocalStorage. It is available on the same browser and device where the recommendations were saved. Clearing browser storage may remove these records.
+<div class="notice" id="notice">
+ <strong>Note:</strong> This page displays recommendation records saved in this browser using LocalStorage. Clearing browser storage or changing devices may remove or make these records unavailable. Recommendation scores are rule-based estimates, not guarantees of crop performance.
 </div>
 
 </main>
 
-<footer>
-  CROPWISE — Smart Agriculture & Crop Intelligence Platform
-</footer>
+<div class="modal" id="detailModal">
+ <div class="modal-content">
+  <div class="modal-head">
+   <h2 id="modalTitle">Recommendation Details</h2>
+   <button class="close" id="closeModal">✕</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+<footer id="footer">CROPWISE — Smart Agriculture & Crop Intelligence Platform 🌱</footer>
 
 <script>
-const STORAGE_KEY = "cropwise-history";
+const translations={
+ en:{
+  title:"📚 Crop History & Records",
+  subtitle:"Review your previous crop recommendations, suitability scores and farming decisions.",
+  total:"Total Records",different:"Different Crops Recommended",
+  average:"Average Recommendation Score",
+  filter:"🔎 Search and Filter Records",
+  search:"Search Crop or Location",searchHint:"Search rice, Mysuru...",
+  sort:"Sort By",newest:"Newest First",oldest:"Oldest First",highest:"Highest Score",
+  date:"Date Filter",all:"All Records",days7:"Last 7 Days",days30:"Last 30 Days",year:"Last 12 Months",
+  records:"🌱 Previous Recommendations",newRecommendation:"+ New Recommendation",
+  empty:"No crop recommendation records found.",
+  emptySub:"Your saved recommendations will appear here.",
+  start:"Get Your First Recommendation",
+  crop:"Crop",score:"Suitability Score",location:"Location",
+  dateLabel:"Date",soil:"Soil Type",season:"Season",
+  rainfall:"Rainfall",water:"Water Availability",
+  details:"View Details",delete:"Delete Record",
+  modal:"Recommendation Details",close:"Close",
+  input:"Farm Information",recommendations:"Recommended Crops",
+  noInputs:"Farm input details are not available in this record.",
+  noRecommendations:"Recommendation details are not available.",
+  confirm:"Are you sure you want to delete this record?",
+  note:"Note: This page displays recommendation records saved in this browser using LocalStorage. Clearing browser storage or changing devices may remove or make these records unavailable. Recommendation scores are rule-based estimates, not guarantees of crop performance.",
+  footer:"CROPWISE — Smart Agriculture & Crop Intelligence Platform 🌱",
+  home:"← Home",recordsFound:"records found",
+  unknown:"Not available",scoreAverage:"Average score",
+  searchEmpty:"Try changing your search or filters.",
+  labels:{
+   location:"Location",district:"District",state:"State",soilType:"Soil Type",
+   ph:"Soil pH",season:"Season",rainfall:"Rainfall",water:"Water Availability",
+   area:"Farm Area",crop:"Crop",score:"Suitability Score"
+  },
+  noScore:"No score"
+ },
+ kn:{
+  title:"📚 ಬೆಳೆ ಇತಿಹಾಸ ಮತ್ತು ದಾಖಲೆಗಳು",
+  subtitle:"ಹಿಂದಿನ ಬೆಳೆ ಶಿಫಾರಸುಗಳು, ಸೂಕ್ತತೆ ಅಂಕಗಳು ಮತ್ತು ಕೃಷಿ ನಿರ್ಧಾರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",
+  total:"ಒಟ್ಟು ದಾಖಲೆಗಳು",different:"ಶಿಫಾರಸು ಮಾಡಿದ ವಿಭಿನ್ನ ಬೆಳೆಗಳು",
+  average:"ಸರಾಸರಿ ಶಿಫಾರಸು ಅಂಕ",
+  filter:"🔎 ದಾಖಲೆಗಳನ್ನು ಹುಡುಕಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಮಾಡಿ",
+  search:"ಬೆಳೆ ಅಥವಾ ಸ್ಥಳ ಹುಡುಕಿ",searchHint:"ಭತ್ತ, ಮೈಸೂರು ಹುಡುಕಿ...",
+  sort:"ವಿಂಗಡಿಸಿ",newest:"ಹೊಸದು ಮೊದಲು",oldest:"ಹಳೆಯದು ಮೊದಲು",highest:"ಹೆಚ್ಚಿನ ಅಂಕ ಮೊದಲು",
+  date:"ದಿನಾಂಕ ಫಿಲ್ಟರ್",all:"ಎಲ್ಲಾ ದಾಖಲೆಗಳು",days7:"ಕಳೆದ 7 ದಿನಗಳು",
+  days30:"ಕಳೆದ 30 ದಿನಗಳು",year:"ಕಳೆದ 12 ತಿಂಗಳುಗಳು",
+  records:"🌱 ಹಿಂದಿನ ಶಿಫಾರಸುಗಳು",newRecommendation:"+ ಹೊಸ ಶಿಫಾರಸು",
+  empty:"ಯಾವುದೇ ಬೆಳೆ ಶಿಫಾರಸು ದಾಖಲೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+  emptySub:"ನೀವು ಉಳಿಸಿದ ಶಿಫಾರಸುಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  start:"ಮೊದಲ ಶಿಫಾರಸು ಪಡೆಯಿರಿ",
+  crop:"ಬೆಳೆ",score:"ಸೂಕ್ತತೆ ಅಂಕ",location:"ಸ್ಥಳ",
+  dateLabel:"ದಿನಾಂಕ",soil:"ಮಣ್ಣಿನ ವಿಧ",season:"ಹಂಗಾಮು",
+  rainfall:"ಮಳೆ",water:"ನೀರಿನ ಲಭ್ಯತೆ",
+  details:"ವಿವರಗಳನ್ನು ನೋಡಿ",delete:"ದಾಖಲೆ ಅಳಿಸಿ",
+  modal:"ಶಿಫಾರಸಿನ ವಿವರಗಳು",close:"ಮುಚ್ಚಿ",
+  input:"ಕೃಷಿ ಮಾಹಿತಿ",recommendations:"ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳು",
+  noInputs:"ಈ ದಾಖಲೆಯಲ್ಲಿ ಕೃಷಿ ಮಾಹಿತಿಯ ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ.",
+  noRecommendations:"ಶಿಫಾರಸು ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ.",
+  confirm:"ಈ ದಾಖಲೆಯನ್ನು ಅಳಿಸಲು ಖಚಿತವೇ?",
+  note:"ಸೂಚನೆ: ಈ ಪುಟವು LocalStorage ಬಳಸಿ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಶಿಫಾರಸು ದಾಖಲೆಗಳನ್ನು ತೋರಿಸುತ್ತದೆ. ಬ್ರೌಸರ್ ಸಂಗ್ರಹಣೆಯನ್ನು ತೆರವುಗೊಳಿಸಿದರೆ ಅಥವಾ ಸಾಧನ ಬದಲಾಯಿಸಿದರೆ ದಾಖಲೆಗಳು ಕಳೆದುಹೋಗಬಹುದು ಅಥವಾ ಲಭ್ಯವಿರದಿರಬಹುದು. ಶಿಫಾರಸು ಅಂಕಗಳು ನಿಯಮಾಧಾರಿತ ಅಂದಾಜುಗಳಾಗಿವೆ; ಬೆಳೆ ಫಲಿತಾಂಶದ ಖಾತರಿಯಲ್ಲ.",
+  footer:"CROPWISE — ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಮತ್ತು ಬೆಳೆ ಮಾಹಿತಿ ವೇದಿಕೆ 🌱",
+  home:"← ಮುಖಪುಟ",recordsFound:"ದಾಖಲೆಗಳು ಕಂಡುಬಂದಿವೆ",
+  unknown:"ಲಭ್ಯವಿಲ್ಲ",scoreAverage:"ಸರಾಸರಿ ಅಂಕ",
+  searchEmpty:"ಹುಡುಕಾಟ ಅಥವಾ ಫಿಲ್ಟರ್ ಬದಲಾಯಿಸಿ.",
+  labels:{
+   location:"ಸ್ಥಳ",district:"ಜಿಲ್ಲೆ",state:"ರಾಜ್ಯ",soilType:"ಮಣ್ಣಿನ ವಿಧ",
+   ph:"ಮಣ್ಣಿನ pH",season:"ಹಂಗಾಮು",rainfall:"ಮಳೆ",water:"ನೀರಿನ ಲಭ್ಯತೆ",
+   area:"ಕೃಷಿ ಭೂಮಿ",crop:"ಬೆಳೆ",score:"ಸೂಕ್ತತೆ ಅಂಕ"
+  },
+  noScore:"ಅಂಕವಿಲ್ಲ"
+ }
+};
 
-let historyData = [];
+const cropNames={
+ Rice:"ಭತ್ತ",Ragi:"ರಾಗಿ",Maize:"ಮೆಕ್ಕೆಜೋಳ",
+ Groundnut:"ನೆಲಗಡಲೆ",Cotton:"ಹತ್ತಿ","Tur Dal":"ತೊಗರಿ",
+ Tomato:"ಟೊಮೇಟೊ",Chilli:"ಮೆಣಸಿನಕಾಯಿ",
+ "Green Gram":"ಹೆಸರುಕಾಳು",Sugarcane:"ಕಬ್ಬು",
+ Wheat:"ಗೋಧಿ",Chickpea:"ಕಡಲೆ"
+};
 
-function loadHistory(){
-  try{
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const parsed = saved ? JSON.parse(saved) : [];
-    historyData = Array.isArray(parsed) ? parsed : [];
-  }catch(error){
-    historyData = [];
-    console.error("Could not read crop history:",error);
-  }
+let language=localStorage.getItem("cropwise-language")||"en";
+if(!["en","kn"].includes(language))language="en";
+
+const $=id=>document.getElementById(id);
+const t=()=>translations[language];
+
+function readHistory(){
+ try{
+  const data=JSON.parse(localStorage.getItem("cropwise-history")||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
 }
 
-function getValue(obj,keys,fallback="Not specified"){
-  for(const key of keys){
-    if(obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== ""){
-      return obj[key];
-    }
-  }
-  return fallback;
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
 }
 
-function getInputs(record){
-  return record.inputs || record.formData || record.conditions || record.details || record;
+function cropName(name){
+ if(language==="kn")return cropNames[name]||name;
+ return name;
 }
 
-function getRecommendations(record){
-  const possible =
-    record.recommendations ||
-    record.results ||
-    record.crops ||
-    record.recommendedCrops ||
-    [];
-
-  if(Array.isArray(possible)) return possible;
-
-  if(possible && typeof possible === "object"){
-    return Object.values(possible);
-  }
-
-  return [];
+function dateValue(date){
+ const d=new Date(date);
+ return isNaN(d.getTime())?null:d;
 }
 
-function getCropName(crop){
-  if(typeof crop === "string") return crop;
-
-  return getValue(
-    crop,
-    ["name","crop","cropName","title"],
-    "Unnamed crop"
-  );
+function formatDate(date){
+ const d=dateValue(date);
+ if(!d)return t().unknown;
+ return d.toLocaleDateString(language==="kn"?"kn-IN":"en-IN",{
+  day:"2-digit",month:"short",year:"numeric"
+ });
 }
 
-function getDate(record){
-  const raw = getValue(
-    record,
-    ["date","timestamp","createdAt","savedAt"],
-    ""
-  );
+function getScore(item){
+ const recommendations=Array.isArray(item.recommendations)?item.recommendations:[];
+ if(!recommendations.length)return null;
+ const values=recommendations.map(r=>Number(r.score)).filter(n=>Number.isFinite(n));
+ if(!values.length)return null;
+ return values.reduce((a,b)=>a+b,0)/values.length;
+}
 
-  if(!raw) return "Date not recorded";
+function getTopCrop(item){
+ const list=Array.isArray(item.recommendations)?item.recommendations:[];
+ if(!list.length)return null;
+ return [...list].sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0))[0];
+}
 
-  const date = new Date(raw);
+function renderStats(history){
+ $("totalRecords").textContent=history.length;
 
-  if(Number.isNaN(date.getTime())) return String(raw);
+ const names=new Set();
+ const scores=[];
 
-  return date.toLocaleString("en-IN",{
-    day:"2-digit",
-    month:"short",
-    year:"numeric",
-    hour:"2-digit",
-    minute:"2-digit"
+ history.forEach(item=>{
+  (item.recommendations||[]).forEach(r=>{
+   if(r.crop)names.add(r.crop);
   });
+  const score=getScore(item);
+  if(score!==null)scores.push(score);
+ });
+
+ $("differentCrops").textContent=names.size;
+ const avg=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:0;
+ $("averageScore").textContent=scores.length?Math.round(avg)+"%":"0%";
 }
 
-function updateStats(){
-  const cropNames = new Set();
+function filteredHistory(){
+ const search=$("search").value.trim().toLowerCase();
+ const sort=$("sort").value;
+ const dateFilter=$("dateFilter").value;
+ let history=readHistory();
 
-  historyData.forEach(record=>{
-    getRecommendations(record).forEach(crop=>{
-      cropNames.add(getCropName(crop).toLowerCase());
-    });
-  });
+ history=history.filter(item=>{
+  const top=getTopCrop(item);
+  const input=item.inputs||{};
 
-  document.getElementById("totalRecords").textContent=historyData.length;
-  document.getElementById("differentCrops").textContent=cropNames.size;
+  const searchable=[
+   ...((item.recommendations||[]).map(r=>r.crop)),
+   input.location,input.district,input.state,
+   input.soil,input.season
+  ].join(" ").toLowerCase();
 
-  if(historyData.length){
-    const raw=getValue(
-      historyData[0],
-      ["date","timestamp","createdAt","savedAt"],
-      ""
-    );
-    const date=raw ? new Date(raw) : null;
+  if(search&&!searchable.includes(search))return false;
 
-    document.getElementById("latestDate").textContent=
-      date && !Number.isNaN(date.getTime())
-      ? date.toLocaleDateString("en-IN",{day:"2-digit",month:"short"})
-      : "Available";
-  }else{
-    document.getElementById("latestDate").textContent="--";
+  if(dateFilter!=="all"){
+   const d=dateValue(item.date);
+   if(!d)return false;
+   const cutoff=Date.now()-Number(dateFilter)*86400000;
+   if(d.getTime()<cutoff)return false;
   }
+
+  return true;
+ });
+
+ history.sort((a,b)=>{
+  if(sort==="score")return (getScore(b)||0)-(getScore(a)||0);
+  const da=dateValue(a.date)?.getTime()||0;
+  const db=dateValue(b.date)?.getTime()||0;
+  return sort==="oldest"?da-db:db-da;
+ });
+
+ return history;
 }
 
 function renderHistory(){
-  const list=document.getElementById("historyList");
-  const search=document.getElementById("searchInput").value.toLowerCase();
-  const season=document.getElementById("seasonFilter").value;
+ const history=filteredHistory();
+ const all=readHistory();
+ const x=t();
 
-  updateStats();
+ renderStats(all);
 
-  const filtered=historyData.filter(record=>{
-    const inputs=getInputs(record);
+ if(!history.length){
+  $("historyList").innerHTML=`
+   <div class="empty">
+    <div class="icon">🌱</div>
+    <strong>${x.empty}</strong>
+    <p>${all.length?x.searchEmpty:x.emptySub}</p>
+    ${all.length?"":`<a href="recommendation.html">${x.start} →</a>`}
+   </div>`;
+  return;
+ }
 
-    const soil=getValue(inputs,["soil","soilType"]);
-    const selectedSeason=getValue(inputs,["season"]);
-    const crops=getRecommendations(record).map(getCropName).join(" ");
+ $("historyList").innerHTML=history.map(item=>{
+  const top=getTopCrop(item);
+  const score=getScore(item);
+  const input=item.inputs||{};
+  const recommendations=Array.isArray(item.recommendations)?item.recommendations:[];
+  const id=String(item.id??"");
 
-    const searchable=[
-      soil,
-      selectedSeason,
-      crops,
-      getValue(inputs,["district"]),
-      getValue(inputs,["state"])
-    ].join(" ").toLowerCase();
+  const date=formatDate(item.date);
+  const location=input.location||input.district||x.unknown;
+  const soil=input.soil||x.unknown;
+  const season=input.season||x.unknown;
 
-    const matchesSearch=searchable.includes(search);
-    const matchesSeason=!season || String(selectedSeason).toLowerCase()===season.toLowerCase();
+  return `
+   <article class="history-card">
+    <div class="card-top">
+     <div>
+      <div class="crop-name">🌾 ${top?safe(cropName(top.crop)):x.unknown}</div>
+      <div class="date">📅 ${safe(date)}</div>
+     </div>
+     <div class="score">⭐ ${score===null?x.noScore:Math.round(score)+"% "+x.score}</div>
+    </div>
 
-    return matchesSearch && matchesSeason;
-  });
+    <div class="badges">
+     <span class="badge">📍 ${safe(location)}</span>
+     <span class="badge">🌱 ${safe(soil)}</span>
+     <span class="badge">☀️ ${safe(season)}</span>
+    </div>
 
-  if(!filtered.length){
-    list.innerHTML=`
-      <div class="empty">
-        <div class="icon">📋</div>
-        <h3>${historyData.length ? "No matching records" : "No Crop History Yet"}</h3>
-        <p>${historyData.length
-          ? "Try changing your search or season filter."
-          : "Generate a crop recommendation using the Smart Crop Recommendation page. Save it there, and it will appear here."}</p>
-        <a href="recommendation.html" style="display:inline-block;margin-top:18px;background:#166534;color:white;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700">Generate Recommendation →</a>
-      </div>`;
-    return;
-  }
+    <div class="details">
+     <div class="detail">
+      <small>${x.crop}</small>
+      <strong>${recommendations.length}</strong>
+     </div>
+     <div class="detail">
+      <small>${x.score}</small>
+      <strong>${score===null?x.noScore:Math.round(score)+"%"}</strong>
+     </div>
+     <div class="detail">
+      <small>${x.dateLabel}</small>
+      <strong>${safe(date)}</strong>
+     </div>
+    </div>
 
-  list.innerHTML=filtered.map(record=>{
-    const originalIndex=historyData.indexOf(record);
-    const inputs=getInputs(record);
-    const crops=getRecommendations(record);
-
-    const state=getValue(inputs,["state"]);
-    const district=getValue(inputs,["district"]);
-    const soil=getValue(inputs,["soil","soilType"]);
-    const seasonName=getValue(inputs,["season"]);
-    const rainfall=getValue(inputs,["rainfall","annualRainfall"]);
-    const water=getValue(inputs,["water","waterAvailability"]);
-    const area=getValue(inputs,["area","farmArea"]);
-
-    const cropTags=crops.length
-      ? crops.map(crop=>{
-          const name=getCropName(crop);
-          const score=typeof crop==="object"
-            ? getValue(crop,["score","match","percentage"],"")
-            : "";
-
-          return `<span class="crop-tag">${escapeHTML(name)}${score!=="" ? " • "+escapeHTML(String(score))+"%" : ""}</span>`;
-        }).join("")
-      : `<span class="crop-tag">Recommendation details unavailable</span>`;
-
-    return `
-      <article class="history-card">
-        <div class="history-top">
-          <div>
-            <div class="history-date">📅 ${escapeHTML(getDate(record))}</div>
-            <h3>Crop Recommendation #${originalIndex+1}</h3>
-          </div>
-          <span class="badge">${escapeHTML(String(seasonName))}</span>
-        </div>
-
-        <div class="details">
-          <span class="detail">📍 ${escapeHTML(String(district))}, ${escapeHTML(String(state))}</span>
-          <span class="detail">🌱 Soil: ${escapeHTML(String(soil))}</span>
-          <span class="detail">🌧 Rainfall: ${escapeHTML(String(rainfall))}</span>
-          <span class="detail">💧 Water: ${escapeHTML(String(water))}</span>
-          <span class="detail">📐 Area: ${escapeHTML(String(area))}</span>
-        </div>
-
-        <strong style="font-size:13px;color:#52665a">Recommended Crops</strong>
-        <div class="crop-tags">${cropTags}</div>
-
-        <div class="card-actions">
-          <button class="danger" onclick="deleteRecord(${originalIndex})">Delete Record</button>
-        </div>
-      </article>`;
-  }).join("");
+    <div class="card-actions">
+     <button class="btn primary" onclick="showDetails('${safe(id)}')">${x.details}</button>
+     <button class="btn danger" onclick="deleteRecord('${safe(id)}')">🗑 ${x.delete}</button>
+    </div>
+   </article>
+  `;
+ }).join("");
 }
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+function showDetails(id){
+ const item=readHistory().find(record=>String(record.id??"")===id);
+ if(!item)return;
+
+ const x=t();
+ const input=item.inputs||{};
+ const recommendations=Array.isArray(item.recommendations)?item.recommendations:[];
+ const labels=x.labels;
+
+ let inputHTML=Object.entries({
+  location:input.location,
+  district:input.district,
+  state:input.state,
+  soilType:input.soil,
+  ph:input.ph,
+  season:input.season,
+  rainfall:input.rainfall,
+  water:input.water,
+  area:input.area
+ }).filter(([key,value])=>value!==undefined&&value!==null&&value!=="")
+ .map(([key,value])=>`
+  <div class="recommendation">
+   <strong>${labels[key]||key}</strong>
+   <p>${safe(value)}</p>
+  </div>
+ `).join("");
+
+ const recommendationsHTML=recommendations.length?
+ recommendations.map((r,index)=>`
+  <div class="recommendation">
+   <strong>${index+1}. ${safe(cropName(r.crop||x.unknown))}</strong>
+   <p>⭐ ${x.score}: ${Number.isFinite(Number(r.score))?safe(r.score)+"%":x.noScore}</p>
+  </div>
+ `).join(""):`<p>${x.noRecommendations}</p>`;
+
+ $("modalTitle").textContent=x.modal;
+ $("modalBody").innerHTML=`
+  <h3 style="font:700 16px Outfit;margin:12px 0">${x.input}</h3>
+  ${inputHTML||`<p>${x.noInputs}</p>`}
+  <h3 style="font:700 16px Outfit;margin:18px 0 10px">${x.recommendations}</h3>
+  ${recommendationsHTML}
+ `;
+ $("detailModal").style.display="block";
 }
 
-function deleteRecord(index){
-  if(!confirm("Delete this crop history record?")) return;
+function deleteRecord(id){
+ if(!confirm(t().confirm))return;
 
-  historyData.splice(index,1);
-  saveHistory();
+ const history=readHistory();
+ const updated=history.filter(item=>String(item.id??"")!==id);
+
+ localStorage.setItem("cropwise-history",JSON.stringify(updated));
+ renderHistory();
 }
 
-function saveHistory(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(historyData));
-  renderHistory();
+function applyLanguage(){
+ const x=t();
+ const map={
+  pageTitle:"title",pageSubtitle:"subtitle",
+  totalLabel:"total",cropLabel:"different",
+  averageLabel:"average",filterTitle:"filter",
+  searchLabel:"search",sortLabel:"sort",
+  dateLabel:"date",recordsTitle:"records",
+  newRecommendation:"newRecommendation",
+  modalTitle:"modal",home:"home",footer:"footer"
+ };
+
+ Object.entries(map).forEach(([id,key])=>{
+  $(id).textContent=x[key];
+ });
+
+ $("search").placeholder=x.searchHint;
+
+ $("sort").innerHTML=`
+  <option value="newest">${x.newest}</option>
+  <option value="oldest">${x.oldest}</option>
+  <option value="score">${x.highest}</option>`;
+
+ $("dateFilter").innerHTML=`
+  <option value="all">${x.all}</option>
+  <option value="7">${x.days7}</option>
+  <option value="30">${x.days30}</option>
+  <option value="365">${x.year}</option>`;
+
+ $("notice").innerHTML="<strong>"+x.note.split(":")[0]+":</strong>"+x.note.substring(x.note.indexOf(":")+1);
+
+ renderHistory();
 }
 
-document.getElementById("searchInput").addEventListener("input",renderHistory);
-document.getElementById("seasonFilter").addEventListener("change",renderHistory);
+$("search").addEventListener("input",renderHistory);
+$("sort").addEventListener("change",renderHistory);
+$("dateFilter").addEventListener("change",renderHistory);
 
-document.getElementById("clearBtn").addEventListener("click",()=>{
-  if(!historyData.length){
-    alert("There are no records to clear.");
-    return;
-  }
-
-  if(confirm("Are you sure you want to permanently clear all crop history records?")){
-    historyData=[];
-    saveHistory();
-  }
+$("language").value=language;
+$("language").addEventListener("change",event=>{
+ language=event.target.value;
+ localStorage.setItem("cropwise-language",language);
+ applyLanguage();
 });
 
-document.getElementById("exportBtn").addEventListener("click",()=>{
-  if(!historyData.length){
-    alert("No crop history available to export.");
-    return;
-  }
-
-  const rows=[
-    ["Date","State","District","Soil","Season","Rainfall","Water","Farm Area","Recommended Crops"]
-  ];
-
-  historyData.forEach(record=>{
-    const inputs=getInputs(record);
-
-    rows.push([
-      getDate(record),
-      getValue(inputs,["state"]),
-      getValue(inputs,["district"]),
-      getValue(inputs,["soil","soilType"]),
-      getValue(inputs,["season"]),
-      getValue(inputs,["rainfall","annualRainfall"]),
-      getValue(inputs,["water","waterAvailability"]),
-      getValue(inputs,["area","farmArea"]),
-      getRecommendations(record).map(getCropName).join("; ")
-    ]);
-  });
-
-  const csv=rows.map(row=>
-    row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(",")
-  ).join("\n");
-
-  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
-
-  link.href=url;
-  link.download="CROPWISE_Crop_History.csv";
-  link.click();
-
-  URL.revokeObjectURL(url);
+$("closeModal").addEventListener("click",()=>{
+ $("detailModal").style.display="none";
 });
 
-window.addEventListener("storage",event=>{
-  if(event.key===STORAGE_KEY){
-    loadHistory();
-    renderHistory();
-  }
+$("detailModal").addEventListener("click",event=>{
+ if(event.target===$("detailModal")){
+  $("detailModal").style.display="none";
+ }
 });
 
-loadHistory();
-renderHistory();
+applyLanguage();
 </script>
 
 </body>
