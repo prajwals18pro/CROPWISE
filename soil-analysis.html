@@ -3,322 +3,545 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Soil Analysis | CROPWISE</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>CROPWISE | Smart Soil Analysis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--green:#176b45;--green2:#238653;--light:#eaf6ee;--bg:#f5f8f5;--card:#fff;--text:#183629;--muted:#718579;--border:#e4eee7;--shadow:0 8px 30px rgba(24,65,43,.07)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
-header{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 7%}
-.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
-.logo span{color:#e49b38}
-.back{padding:10px 17px;border-radius:10px;background:var(--light);color:var(--green);text-decoration:none;font-weight:700}
-main{max-width:1100px;margin:35px auto;padding:0 20px}
-.heading{margin-bottom:25px}
-.heading h1{font-family:Outfit,sans-serif;font-size:34px;margin-bottom:8px}
-.heading p{color:var(--muted);line-height:1.7}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.panel{background:white;padding:25px;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
-.panel h2{font-family:Outfit,sans-serif;font-size:21px;margin-bottom:18px}
-label{font-weight:700;font-size:13px;display:block;margin-bottom:7px}
-input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white;color:var(--text);outline:none;margin-bottom:16px}
+:root{
+ --green:#176b4b;
+ --dark:#153c2d;
+ --bg:#f3f7f3;
+ --card:#ffffff;
+ --text:#233b30;
+ --muted:#84928a;
+ --border:#e7eee8;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+}
+header{
+ background:white;
+ padding:16px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--border);
+}
+.logo{
+ font-family:Outfit,sans-serif;
+ font-size:21px;
+ font-weight:800;
+ color:var(--green);
+ text-decoration:none;
+}
+.header-actions{display:flex;gap:10px;align-items:center}
+button,select,input{font:inherit}
+.home{
+ text-decoration:none;
+ color:var(--green);
+ background:#edf7ef;
+ padding:10px 15px;
+ border-radius:9px;
+ font-weight:700;
+ font-size:13px;
+}
+#language{
+ padding:9px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:white;
+}
+.container{
+ max-width:1150px;
+ margin:30px auto;
+ padding:0 18px;
+}
+.heading{margin-bottom:22px}
+.heading h1{
+ font-family:Outfit,sans-serif;
+ font-size:27px;
+ margin:0 0 7px;
+}
+.heading p{color:var(--muted);font-size:14px}
+.layout{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+ align-items:start;
+}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:20px;
+ box-shadow:0 7px 25px rgba(25,65,42,.045);
+}
+.card h2{
+ font-family:Outfit,sans-serif;
+ font-size:18px;
+ margin:0 0 15px;
+}
+label{
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:7px;
+}
+input,select{
+ width:100%;
+ padding:11px;
+ border:1px solid var(--border);
+ border-radius:9px;
+ background:#fff;
+ color:var(--text);
+ outline:none;
+}
 input:focus,select:focus{border-color:var(--green)}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{width:100%;border:0;border-radius:10px;padding:14px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer}
-button:hover{background:var(--green2)}
+.field{margin-bottom:15px}
+.row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.analyze{
+ width:100%;
+ border:0;
+ background:var(--green);
+ color:white;
+ padding:14px;
+ border-radius:9px;
+ font-weight:800;
+ cursor:pointer;
+}
+.analyze:hover{background:#10543a}
+.placeholder{
+ text-align:center;
+ padding:35px 10px;
+ color:var(--muted);
+}
+.placeholder .icon{font-size:40px}
+.placeholder h3{color:var(--text)}
 .result{display:none}
-.result.show{display:block}
-.badge{display:inline-block;background:var(--light);color:var(--green);padding:7px 12px;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:14px}
-.score{font-family:Outfit,sans-serif;font-size:46px;color:var(--green);font-weight:800;margin:8px 0}
-.bar{height:10px;background:#edf2ee;border-radius:20px;overflow:hidden;margin:10px 0 18px}
-.bar div{height:100%;background:linear-gradient(90deg,#8bcf91,#176b45);border-radius:20px}
-.result p{color:var(--muted);line-height:1.7;font-size:14px}
-.result h3{margin:20px 0 10px;font-family:Outfit}
-.crop{background:#f6faf7;border:1px solid var(--border);padding:13px;border-radius:10px;margin-bottom:9px}
-.crop strong{display:block;margin-bottom:5px}
-.crop small{color:var(--muted)}
-.nutrients{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.nutrient{background:#f6faf7;padding:14px 8px;text-align:center;border-radius:12px}
-.nutrient strong{display:block;font-size:21px;color:var(--green)}
-.nutrient small{font-size:11px;color:var(--muted)}
-.note{margin-top:22px;background:#fff8e9;border:1px solid #f5e7c4;color:#795b21;padding:17px;border-radius:12px;font-size:13px;line-height:1.7}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
-@media(max-width:750px){.layout{grid-template-columns:1fr}.heading h1{font-size:28px}}
-@media(max-width:430px){.field-grid{grid-template-columns:1fr 1fr}header{padding:0 5%}}
+.score-box{
+ background:#eaf6ed;
+ border-radius:13px;
+ padding:17px;
+ margin-bottom:15px;
+}
+.score{
+ font-size:35px;
+ font-weight:800;
+ color:var(--green);
+}
+.badge{
+ display:inline-block;
+ padding:5px 10px;
+ background:#d8f0df;
+ color:#176b4b;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:700;
+}
+.metric{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+ gap:10px;
+}
+.metric:last-child{border:0}
+.metric strong{font-size:13px}
+.status{font-size:12px;font-weight:700}
+.good{color:#16804e}
+.medium{color:#b7791f}
+.low{color:#d34b42}
+.advice{
+ background:#f4f8f4;
+ padding:13px;
+ border-radius:10px;
+ margin-top:10px;
+ font-size:13px;
+ line-height:1.6;
+}
+.crop-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:10px;
+}
+.crop{
+ background:#eaf6ed;
+ color:#176b4b;
+ padding:8px 12px;
+ border-radius:20px;
+ font-size:12px;
+ font-weight:700;
+}
+.notice{
+ margin-top:18px;
+ padding:15px;
+ border-radius:12px;
+ background:#fff8e9;
+ border:1px solid #f5ebd0;
+ color:#79653e;
+ font-size:12px;
+ line-height:1.7;
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ padding:35px 10px;
+}
+@media(max-width:750px){
+ .layout{grid-template-columns:1fr}
+ .heading h1{font-size:23px}
+ header{padding:13px 16px}
+ .container{margin:22px auto}
+}
+@media(max-width:380px){
+ .row{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="index.html" class="logo">CROP<span>WISE</span></a>
-<a href="index.html" class="back">← Home</a>
+ <a class="logo" href="index.html">🌱 CROPWISE</a>
+ <div class="header-actions">
+  <select id="language" aria-label="Language">
+   <option value="en">English</option>
+   <option value="kn">ಕನ್ನಡ</option>
+  </select>
+  <a class="home" href="index.html" data-en="← Home" data-kn="← ಮುಖಪುಟ">← Home</a>
+ </div>
 </header>
 
-<main>
-<div class="heading">
-<h1>🌱 Smart Soil Analysis</h1>
-<p>Understand your soil characteristics, assess nutrient levels and explore crops that may be suitable for your agricultural land.</p>
-</div>
+<main class="container">
 
-<div class="layout">
+ <div class="heading">
+  <h1 data-en="🌱 Smart Soil Analysis" data-kn="🌱 ಸ್ಮಾರ್ಟ್ ಮಣ್ಣಿನ ವಿಶ್ಲೇಷಣೆ">🌱 Smart Soil Analysis</h1>
+  <p data-en="Understand your soil characteristics, assess nutrient levels and explore suitable crops."
+     data-kn="ನಿಮ್ಮ ಮಣ್ಣಿನ ಗುಣಲಕ್ಷಣಗಳು, ಪೋಷಕಾಂಶಗಳ ಮಟ್ಟ ಮತ್ತು ಸೂಕ್ತ ಬೆಳೆಗಳನ್ನು ತಿಳಿಯಿರಿ.">
+   Understand your soil characteristics, assess nutrient levels and explore suitable crops.
+  </p>
+ </div>
 
-<section class="panel">
-<h2>Enter Soil Information</h2>
+ <div class="layout">
 
-<form id="soilForm">
+  <section class="card">
+   <h2 data-en="Enter Soil Information" data-kn="ಮಣ್ಣಿನ ಮಾಹಿತಿಯನ್ನು ನಮೂದಿಸಿ">Enter Soil Information</h2>
 
-<label for="location">Farm Location</label>
-<input id="location" type="text" value="Mysuru, Karnataka" required>
+   <form id="soilForm">
 
-<label for="soilType">Soil Type</label>
-<select id="soilType" required>
-<option value="red">Red Soil</option>
-<option value="black">Black Soil</option>
-<option value="alluvial">Alluvial Soil</option>
-<option value="laterite">Laterite Soil</option>
-<option value="sandy">Sandy Soil</option>
-<option value="clay">Clay Soil</option>
-<option value="loamy">Loamy Soil</option>
-</select>
+    <div class="field">
+     <label data-en="Farm Location" data-kn="ಕೃಷಿ ಸ್ಥಳ">Farm Location</label>
+     <input id="location" value="Mysuru, Karnataka" required>
+    </div>
 
-<div class="field-grid">
-<div>
-<label for="ph">Soil pH (0–14)</label>
-<input id="ph" type="number" min="0" max="14" step="0.1" value="6.5" required>
-</div>
-<div>
-<label for="organic">Organic Carbon (%)</label>
-<input id="organic" type="number" min="0" max="10" step="0.1" value="0.6" required>
-</div>
-<div>
-<label for="nitrogen">Nitrogen (kg/ha)</label>
-<input id="nitrogen" type="number" min="0" max="1000" value="250" required>
-</div>
-<div>
-<label for="phosphorus">Phosphorus (kg/ha)</label>
-<input id="phosphorus" type="number" min="0" max="1000" value="25" required>
-</div>
-<div>
-<label for="potassium">Potassium (kg/ha)</label>
-<input id="potassium" type="number" min="0" max="2000" value="180" required>
-</div>
-<div>
-<label for="water">Drainage / Water Retention</label>
-<select id="water">
-<option value="medium">Medium</option>
-<option value="high">High water retention</option>
-<option value="low">Low water retention</option>
-</select>
-</div>
-</div>
+    <div class="field">
+     <label data-en="Soil Type" data-kn="ಮಣ್ಣಿನ ವಿಧ">Soil Type</label>
+     <select id="soilType">
+      <option value="Red Soil">Red Soil</option>
+      <option value="Black Soil">Black Soil</option>
+      <option value="Alluvial Soil">Alluvial Soil</option>
+      <option value="Laterite Soil">Laterite Soil</option>
+      <option value="Sandy Soil">Sandy Soil</option>
+      <option value="Clay Soil">Clay Soil</option>
+      <option value="Loamy Soil">Loamy Soil</option>
+     </select>
+    </div>
 
-<button type="submit">Analyze My Soil →</button>
-</form>
-</section>
+    <div class="row">
+     <div class="field">
+      <label>Soil pH (0–14)</label>
+      <input type="number" id="ph" min="0" max="14" step="0.1" value="6.5" required>
+     </div>
+     <div class="field">
+      <label>Organic Carbon (%)</label>
+      <input type="number" id="carbon" min="0" max="10" step="0.1" value="0.6" required>
+     </div>
+    </div>
 
-<section class="panel">
-<h2>Soil Analysis Report</h2>
+    <div class="row">
+     <div class="field">
+      <label>Nitrogen (kg/ha)</label>
+      <input type="number" id="nitrogen" min="0" value="250" required>
+     </div>
+     <div class="field">
+      <label>Phosphorus (kg/ha)</label>
+      <input type="number" id="phosphorus" min="0" value="25" required>
+     </div>
+    </div>
 
-<div id="empty">
-<div style="font-size:55px;margin:20px 0">🧪</div>
-<h3>Ready to Analyze</h3>
-<p style="color:var(--muted);line-height:1.7;margin-top:10px">Enter your soil details and click Analyze My Soil to generate your soil health report.</p>
-</div>
+    <div class="row">
+     <div class="field">
+      <label>Potassium (kg/ha)</label>
+      <input type="number" id="potassium" min="0" value="180" required>
+     </div>
+     <div class="field">
+      <label data-en="Drainage / Water Retention" data-kn="ನೀರಿನ ಒಳಚರಂಡಿ / ಹಿಡಿದಿಡುವಿಕೆ">Drainage / Water Retention</label>
+      <select id="drainage">
+       <option value="Low">Low</option>
+       <option value="Medium" selected>Medium</option>
+       <option value="High">High</option>
+      </select>
+     </div>
+    </div>
 
-<div class="result" id="result">
-<span class="badge">SOIL HEALTH ASSESSMENT</span>
-<h3 id="soilHeading">Your Soil Report</h3>
-<div class="score" id="score">--%</div>
-<div class="bar"><div id="scoreBar" style="width:0%"></div></div>
-<p id="summary"></p>
+    <button class="analyze" type="submit"
+      data-en="Analyze My Soil →"
+      data-kn="ನನ್ನ ಮಣ್ಣನ್ನು ವಿಶ್ಲೇಷಿಸಿ →">
+      Analyze My Soil →
+    </button>
 
-<h3>Nutrient Status</h3>
-<div class="nutrients">
-<div class="nutrient"><strong id="nStatus">--</strong><small>Nitrogen</small></div>
-<div class="nutrient"><strong id="pStatus">--</strong><small>Phosphorus</small></div>
-<div class="nutrient"><strong id="kStatus">--</strong><small>Potassium</small></div>
-</div>
+   </form>
+  </section>
 
-<h3>Soil pH Status</h3>
-<p id="phStatus"></p>
+  <section class="card">
+   <h2 data-en="Soil Analysis Report" data-kn="ಮಣ್ಣಿನ ವಿಶ್ಲೇಷಣೆ ವರದಿ">Soil Analysis Report</h2>
 
-<h3>Potentially Suitable Crops</h3>
-<div id="cropList"></div>
+   <div id="placeholder" class="placeholder">
+    <div class="icon">🧪</div>
+    <h3 data-en="Ready to Analyze" data-kn="ವಿಶ್ಲೇಷಣೆಗೆ ಸಿದ್ಧವಾಗಿದೆ">Ready to Analyze</h3>
+    <p data-en="Enter your soil details and click Analyze My Soil to generate your soil health report."
+       data-kn="ನಿಮ್ಮ ಮಣ್ಣಿನ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ ಮತ್ತು ವರದಿ ಪಡೆಯಲು ವಿಶ್ಲೇಷಿಸಿ ಬಟನ್ ಒತ್ತಿರಿ.">
+     Enter your soil details and click Analyze My Soil to generate your soil health report.
+    </p>
+   </div>
 
-<h3>General Recommendations</h3>
-<div id="advice"></div>
+   <div id="result" class="result">
+    <div class="score-box">
+     <div data-en="Estimated Soil Health Score" data-kn="ಅಂದಾಜು ಮಣ್ಣಿನ ಆರೋಗ್ಯ ಅಂಕ">Estimated Soil Health Score</div>
+     <div class="score"><span id="score">0</span>/100</div>
+     <span class="badge" id="grade">Analysis Complete</span>
+    </div>
 
-<button style="margin-top:18px" onclick="window.print()">Print Soil Report</button>
-</div>
-</section>
+    <h3 data-en="Nutrient Assessment" data-kn="ಪೋಷಕಾಂಶಗಳ ಮೌಲ್ಯಮಾಪನ">Nutrient Assessment</h3>
+    <div id="metrics"></div>
 
-</div>
+    <h3 data-en="Recommendations" data-kn="ಶಿಫಾರಸುಗಳು">Recommendations</h3>
+    <div id="advice"></div>
 
-<div class="note">
-<strong>Important:</strong> This tool provides an educational preliminary assessment using general soil reference ranges. Nutrient ratings are approximate and depend on the soil testing method. Enter laboratory-tested values for better interpretation. It is not a substitute for an official Soil Health Card or laboratory analysis. Consult a soil testing laboratory or local Krishi Vigyan Kendra before applying fertilizers.
-</div>
+    <h3 data-en="Potentially Suitable Crops" data-kn="ಸಂಭಾವ್ಯ ಸೂಕ್ತ ಬೆಳೆಗಳು">Potentially Suitable Crops</h3>
+    <div class="crop-list" id="crops"></div>
+   </div>
+
+  </section>
+
+ </div>
+
+ <div class="notice">
+  <strong>Important:</strong>
+  This tool provides an educational preliminary assessment using simplified reference ranges. Nutrient ratings are approximate and depend on soil type and testing method. It is not a substitute for an official Soil Health Card or laboratory analysis. Consult a soil testing laboratory or local Krishi Vigyan Kendra before applying fertilizers.
+ </div>
+
 </main>
 
-<footer>CROPWISE — Smart Agriculture & Crop Intelligence Platform</footer>
+<footer>
+ CROPWISE — Smart Agriculture & Crop Intelligence Platform.
+</footer>
 
 <script>
-const soilProfiles = {
-red:{
-name:"Red Soil",
-crops:["Ragi","Groundnut","Pulses","Maize"],
-advice:"Red soils may benefit from organic matter improvement. Soil moisture conservation and balanced nutrient management are important."
-},
-black:{
-name:"Black Soil",
-crops:["Cotton","Tur Dal","Sorghum","Wheat"],
-advice:"Black soils often retain moisture well. Avoid working very wet clayey soil and maintain suitable drainage."
-},
-alluvial:{
-name:"Alluvial Soil",
-crops:["Rice","Wheat","Maize","Sugarcane"],
-advice:"Alluvial soils can support diverse crops. Select fertilizers based on soil test results and crop nutrient requirements."
-},
-laterite:{
-name:"Laterite Soil",
-crops:["Cashew","Coffee","Tea","Ragi"],
-advice:"Laterite soils may be acidic and low in some nutrients. Organic matter management and soil-test-based amendments can help."
-},
-sandy:{
-name:"Sandy Soil",
-crops:["Groundnut","Millets","Watermelon","Green Gram"],
-advice:"Sandy soils drain quickly. Smaller, more frequent irrigation and organic matter improvement may help."
-},
-clay:{
-name:"Clay Soil",
-crops:["Rice","Wheat","Sugarcane","Cotton"],
-advice:"Clay soils hold water and nutrients. Good drainage and careful irrigation management are important."
-},
-loamy:{
-name:"Loamy Soil",
-crops:["Maize","Vegetables","Pulses","Rice"],
-advice:"Loamy soils generally provide a useful balance of drainage and moisture retention. Maintain organic matter."
-}
+const translations = {
+ en: {
+  good:"Good", medium:"Moderate", low:"Low",
+  excellent:"Excellent", healthy:"Healthy", needs:"Needs Improvement",
+  ph:"Soil pH", carbon:"Organic Carbon",
+  nitrogen:"Nitrogen", phosphorus:"Phosphorus",
+  potassium:"Potassium", drainage:"Drainage",
+  acidic:"Acidic soil: consider a soil-test-based liming recommendation.",
+  alkaline:"Alkaline soil: check micronutrients and soil-test recommendations.",
+  phgood:"The pH is within a generally suitable range for many crops.",
+  carbonlow:"Organic carbon is low. Consider compost, farmyard manure and cover crops.",
+  carbongood:"Organic carbon is at a reasonable level.",
+  nlow:"Nitrogen appears low. Use a soil-test-based nutrient plan.",
+  ngood:"Nitrogen is within the illustrative reference range.",
+  plow:"Phosphorus appears low. Confirm with a laboratory soil test.",
+  pgood:"Phosphorus is within the illustrative reference range.",
+  klow:"Potassium appears low. Consider a balanced nutrient plan based on testing.",
+  kgood:"Potassium is within the illustrative reference range.",
+  drainageLow:"Low drainage may cause waterlogging. Improve drainage where appropriate.",
+  drainageHigh:"High drainage may cause faster water loss. Consider suitable moisture conservation.",
+  drainageMedium:"Medium drainage generally provides balanced water movement.",
+  crops:"Rice, Ragi, Maize, Groundnut, Green Gram",
+  score:"Estimated Soil Health Score"
+ },
+ kn: {
+  good:"ಉತ್ತಮ", medium:"ಮಧ್ಯಮ", low:"ಕಡಿಮೆ",
+  excellent:"ಅತ್ಯುತ್ತಮ", healthy:"ಆರೋಗ್ಯಕರ", needs:"ಸುಧಾರಣೆ ಅಗತ್ಯ",
+  ph:"ಮಣ್ಣಿನ pH", carbon:"ಸಾವಯವ ಇಂಗಾಲ",
+  nitrogen:"ಸಾರಜನಕ", phosphorus:"ರಂಜಕ",
+  potassium:"ಪೊಟ್ಯಾಸಿಯಮ್", drainage:"ನೀರಿನ ಒಳಚರಂಡಿ",
+  acidic:"ಮಣ್ಣು ಆಮ್ಲೀಯವಾಗಿದೆ. ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯ ಆಧಾರದ ಮೇಲೆ ಸುಣ್ಣದ ಬಳಕೆಯನ್ನು ಪರಿಶೀಲಿಸಿ.",
+  alkaline:"ಕ್ಷಾರೀಯ ಮಣ್ಣು. ಸೂಕ್ಷ್ಮ ಪೋಷಕಾಂಶಗಳ ಬಗ್ಗೆ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ.",
+  phgood:"pH ಮಟ್ಟವು ಅನೇಕ ಬೆಳೆಗಳಿಗೆ ಸಾಮಾನ್ಯವಾಗಿ ಸೂಕ್ತವಾಗಿದೆ.",
+  carbonlow:"ಸಾವಯವ ಇಂಗಾಲ ಕಡಿಮೆ ಇದೆ. ಕಾಂಪೋಸ್ಟ್ ಮತ್ತು ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ ಬಳಕೆಯನ್ನು ಪರಿಗಣಿಸಿ.",
+  carbongood:"ಸಾವಯವ ಇಂಗಾಲದ ಮಟ್ಟ ಸಮಂಜಸವಾಗಿದೆ.",
+  nlow:"ಸಾರಜನಕ ಕಡಿಮೆ ಇರಬಹುದು. ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯ ಆಧಾರದ ಮೇಲೆ ಪೋಷಕಾಂಶ ಯೋಜನೆ ರೂಪಿಸಿ.",
+  ngood:"ಸಾರಜನಕದ ಮಟ್ಟ ಸೂಚಕ ವ್ಯಾಪ್ತಿಯಲ್ಲಿದೆ.",
+  plow:"ರಂಜಕ ಕಡಿಮೆ ಇರಬಹುದು. ಪ್ರಯೋಗಾಲಯ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ.",
+  pgood:"ರಂಜಕದ ಮಟ್ಟ ಸೂಚಕ ವ್ಯಾಪ್ತಿಯಲ್ಲಿದೆ.",
+  klow:"ಪೊಟ್ಯಾಸಿಯಮ್ ಕಡಿಮೆ ಇರಬಹುದು. ಪರೀಕ್ಷೆಯ ಆಧಾರದ ಮೇಲೆ ಗೊಬ್ಬರ ಬಳಸಿ.",
+  kgood:"ಪೊಟ್ಯಾಸಿಯಮ್ ಮಟ್ಟ ಸೂಚಕ ವ್ಯಾಪ್ತಿಯಲ್ಲಿದೆ.",
+  drainageLow:"ನೀರಿನ ಹರಿವು ಕಡಿಮೆಯಿದ್ದರೆ ನೀರು ನಿಲ್ಲಬಹುದು. ಒಳಚರಂಡಿ ಸುಧಾರಿಸಿ.",
+  drainageHigh:"ನೀರು ಬೇಗ ಹರಿದುಹೋಗಬಹುದು. ತೇವಾಂಶ ಸಂರಕ್ಷಣಾ ಕ್ರಮಗಳನ್ನು ಪರಿಗಣಿಸಿ.",
+  drainageMedium:"ಮಧ್ಯಮ ಒಳಚರಂಡಿ ಸಾಮಾನ್ಯವಾಗಿ ಸಮತೋಲನದ ನೀರಿನ ಹರಿವನ್ನು ಒದಗಿಸುತ್ತದೆ.",
+  crops:"ಭತ್ತ, ರಾಗಿ, ಮೆಕ್ಕೆಜೋಳ, ಕಡಲೆಕಾಯಿ, ಹೆಸರುಕಾಳು",
+  score:"ಅಂದಾಜು ಮಣ್ಣಿನ ಆರೋಗ್ಯ ಅಂಕ"
+ }
 };
 
-function nutrientStatus(value,type){
-const ranges={
-nitrogen:[280,560],
-phosphorus:[22,56],
-potassium:[140,336]
-};
-const range=ranges[type];
-if(value<range[0])return "Low";
-if(value<=range[1])return "Medium";
-return "High";
+let language = localStorage.getItem("cropwise-language") || "en";
+const languageSelect = document.getElementById("language");
+languageSelect.value = language;
+
+function setLanguage(lang){
+ language = lang;
+ localStorage.setItem("cropwise-language",lang);
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent = el.getAttribute("data-"+lang);
+ });
 }
 
-function phDescription(ph){
-if(ph<4.5)return "Very strongly acidic";
-if(ph<5.5)return "Strongly acidic";
-if(ph<6.5)return "Moderately acidic";
-if(ph<=7.5)return "Near neutral";
-if(ph<=8.5)return "Moderately alkaline";
-return "Strongly alkaline";
-}
+languageSelect.addEventListener("change",()=>setLanguage(languageSelect.value));
+setLanguage(language);
 
-function nutrientScore(value,type){
-const ranges={
-nitrogen:[280,560],
-phosphorus:[22,56],
-potassium:[140,336]
-};
-const [low,high]=ranges[type];
-if(value>=low&&value<=high)return 100;
-if(value<low)return Math.max(0,(value/low)*100);
-return Math.max(0,100-((value-high)/high)*50);
-}
+const form = document.getElementById("soilForm");
 
-$("soilForm").addEventListener("submit",function(event){
-event.preventDefault();
+form.addEventListener("submit",function(event){
+ event.preventDefault();
 
-const ph=Number($("ph").value);
-const organic=Number($("organic").value);
-const nitrogen=Number($("nitrogen").value);
-const phosphorus=Number($("phosphorus").value);
-const potassium=Number($("potassium").value);
-const type=$("soilType").value;
-const water=$("water").value;
-const location=$("location").value.trim();
+ const ph = Number(document.getElementById("ph").value);
+ const carbon = Number(document.getElementById("carbon").value);
+ const n = Number(document.getElementById("nitrogen").value);
+ const p = Number(document.getElementById("phosphorus").value);
+ const k = Number(document.getElementById("potassium").value);
+ const drainage = document.getElementById("drainage").value;
+ const location = document.getElementById("location").value.trim();
 
-if(!location){
-alert("Please enter the farm location.");
-return;
-}
+ if(!location){
+  alert("Please enter the farm location.");
+  return;
+ }
 
-if(![ph,organic,nitrogen,phosphorus,potassium].every(Number.isFinite)){
-alert("Please enter valid numerical values.");
-return;
-}
+ if(!Number.isFinite(ph)||ph<0||ph>14||
+    !Number.isFinite(carbon)||carbon<0||
+    !Number.isFinite(n)||n<0||
+    !Number.isFinite(p)||p<0||
+    !Number.isFinite(k)||k<0){
+  alert("Please enter valid soil values.");
+  return;
+ }
 
-if(ph<0||ph>14||organic<0||organic>10||nitrogen<0||phosphorus<0||potassium<0){
-alert("Please check the entered soil values.");
-return;
-}
+ const t = translations[language];
+ let points = 0;
+ let total = 5;
+ let metrics = [];
+ let advice = [];
 
-const profile=soilProfiles[type];
+ function addMetric(name,status,isGood){
+  metrics.push(`
+   <div class="metric">
+    <strong>${name}</strong>
+    <span class="status ${isGood?'good':status==='medium'?'medium':'low'}">${status}</span>
+   </div>`);
+  if(isGood) points++;
+ }
 
-const phScore=Math.max(0,100-Math.abs(ph-6.5)*18);
-const carbonScore=Math.min(100,(organic/1)*100);
-const nScore=nutrientScore(nitrogen,"nitrogen");
-const pScore=nutrientScore(phosphorus,"phosphorus");
-const kScore=nutrientScore(potassium,"potassium");
+ // pH assessment
+ if(ph>=5.5 && ph<=7.5){
+  addMetric(t.ph,t.good,true);
+  advice.push(t.phgood);
+ }else if(ph<5.5){
+  addMetric(t.ph,t.low,false);
+  advice.push(t.acidic);
+ }else{
+  addMetric(t.ph,t.medium,false);
+  advice.push(t.alkaline);
+ }
 
-const total=Math.round(
-phScore*.25+
-carbonScore*.15+
-nScore*.25+
-pScore*.15+
-kScore*.20
-);
+ // Organic carbon: simplified educational threshold
+ if(carbon>=0.5){
+  addMetric(t.carbon,t.good,true);
+  advice.push(t.carbongood);
+ }else{
+  addMetric(t.carbon,t.low,false);
+  advice.push(t.carbonlow);
+ }
 
-$("empty").style.display="none";
-$("result").classList.add("show");
+ // Illustrative nutrient thresholds only
+ if(n>=280){
+  addMetric(t.nitrogen,t.good,true);
+  advice.push(t.ngood);
+ }else{
+  addMetric(t.nitrogen,t.low,false);
+  advice.push(t.nlow);
+ }
 
-$("soilHeading").textContent=profile.name+" — "+location;
-$("score").textContent=total+"/100";
-$("scoreBar").style.width=total+"%";
+ if(p>=22){
+  addMetric(t.phosphorus,t.good,true);
+  advice.push(t.pgood);
+ }else{
+  addMetric(t.phosphorus,t.low,false);
+  advice.push(t.plow);
+ }
 
-let quality=total>=80?"Good preliminary indicator":total>=60?"Moderate preliminary indicator":"Needs further investigation";
+ if(k>=150){
+  addMetric(t.potassium,t.good,true);
+  advice.push(t.kgood);
+ }else{
+  addMetric(t.potassium,t.low,false);
+  advice.push(t.klow);
+ }
 
-$("summary").textContent="Your soil assessment score is "+total+"/100. "+quality+". This is an educational score calculated from the values entered, not an official soil fertility rating.";
+ const score = Math.round((points/total)*100);
+ document.getElementById("score").textContent=score;
 
-$("nStatus").textContent=nutrientStatus(nitrogen,"nitrogen");
-$("pStatus").textContent=nutrientStatus(phosphorus,"phosphorus");
-$("kStatus").textContent=nutrientStatus(potassium,"potassium");
+ let grade = score>=80?t.excellent:score>=60?t.healthy:t.needs;
+ document.getElementById("grade").textContent=grade;
 
-$("phStatus").textContent="Measured pH: "+ph+". Classification: "+phDescription(ph)+".";
+ document.getElementById("metrics").innerHTML=metrics.join("");
 
-$("cropList").innerHTML="";
-profile.crops.forEach((crop,index)=>{
-const div=document.createElement("div");
-div.className="crop";
-div.innerHTML="<strong>🌾 "+crop+"</strong><small>Potential crop for "+profile.name.toLowerCase()+". Confirm local suitability, season and water availability before cultivation.</small>";
-$("cropList").appendChild(div);
-});
+ if(drainage==="Low") advice.push(t.drainageLow);
+ else if(drainage==="High") advice.push(t.drainageHigh);
+ else advice.push(t.drainageMedium);
 
-let advice=[profile.advice];
+ document.getElementById("advice").innerHTML=
+  advice.map(item=>`<div class="advice">🌱 ${item}</div>`).join("");
 
-if(ph<5.5)advice.push("The soil is acidic. Ask a soil testing laboratory whether liming is appropriate for your crop.");
-if(ph>7.5)advice.push("The soil is alkaline. Check nutrient availability and obtain professional advice before applying amendments.");
-if(nitrogen<280)advice.push("Nitrogen is below the illustrative reference range. Consider crop-specific nutrient planning based on laboratory recommendations.");
-if(phosphorus<22)advice.push("Phosphorus is below the illustrative reference range. Check soil test recommendations before applying phosphorus fertilizer.");
-if(potassium<140)advice.push("Potassium is below the illustrative reference range. Consider a balanced nutrient plan based on your soil test.");
-if(organic<0.5)advice.push("Organic carbon is low in this assessment. Compost, green manure and suitable residue management may help.");
-if(water==="low")advice.push("Water retention is low. Mulching and efficient irrigation may reduce moisture loss.");
-if(water==="high")advice.push("High water retention is selected. Monitor drainage and avoid prolonged waterlogging for sensitive crops.");
+ const cropNames = language==="kn"
+  ? ["ಭತ್ತ","ರಾಗಿ","ಮೆಕ್ಕೆಜೋಳ","ಕಡಲೆಕಾಯಿ","ಹೆಸರುಕಾಳು"]
+  : ["Rice","Ragi","Maize","Groundnut","Green Gram"];
 
-$("advice").innerHTML="";
-advice.forEach(item=>{
-const p=document.createElement("p");
-p.textContent="• "+item;
-p.style.marginBottom="10px";
-$("advice").appendChild(p);
-});
+ document.getElementById("crops").innerHTML=
+  cropNames.map(crop=>`<span class="crop">${crop}</span>`).join("");
+
+ document.getElementById("placeholder").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("result").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+
+ // Save analysis locally
+ const history = JSON.parse(localStorage.getItem("cropwise-soil-history")||"[]");
+ history.unshift({
+  date:new Date().toISOString(),
+  location,
+  soilType:document.getElementById("soilType").value,
+  ph,carbon,nitrogen:n,phosphorus:p,potassium:k,
+  drainage,score
+ });
+ localStorage.setItem("cropwise-soil-history",JSON.stringify(history.slice(0,30)));
 });
 </script>
 
