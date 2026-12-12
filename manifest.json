@@ -1,0 +1,16 @@
+{
+  "name": "CROPWISE - Smart Agriculture Platform",
+  "short_name": "CROPWISE",
+  "description": "Empowering Farmers with Data-Driven Decisions.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4fff4",
+  "theme_color": "#16834a",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ]
+}
