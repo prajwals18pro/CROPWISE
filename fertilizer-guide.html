@@ -3,475 +3,961 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CROPWISE | Fertilizer Awareness & Guide</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>CROPWISE | Fertilizer Guide</title>
 
-<!-- PDF GENERATION LIBRARY -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <style>
-:root{
- --green:#176b4b;--green2:#229768;--bg:#f3f8f4;
- --text:#20372e;--muted:#78877f;--border:#e5eee7;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3f8f3;
+color:#183b2a;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
-header{background:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
-.logo{font:800 21px Outfit,sans-serif;color:var(--green);text-decoration:none}
-.header-actions{display:flex;gap:10px;align-items:center}
-.header-actions a,.header-actions select{padding:10px 13px;border-radius:9px;border:1px solid var(--border);background:white;color:var(--green);font-weight:700;text-decoration:none}
-.container{max-width:1150px;margin:auto;padding:30px 18px 55px}
-.heading{margin-bottom:25px}
-.heading h1{font:800 29px Outfit,sans-serif;margin-bottom:9px}
-.heading p{color:var(--muted);line-height:1.7}
-.hero{background:linear-gradient(120deg,#145b40,#249767);color:white;border-radius:18px;padding:25px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.hero h2{font:700 23px Outfit,sans-serif;margin-bottom:9px}
-.hero p{font-size:13px;line-height:1.7;max-width:680px;color:#e0f3e7}
-.hero-icon{font-size:65px}
-.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:21px;margin-bottom:20px;box-shadow:0 7px 24px rgba(20,70,45,.045)}
-.panel h2{font:700 20px Outfit,sans-serif;margin-bottom:17px}
-.nutrient-grid,.fertilizer-grid,.symptom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.info-card{border:1px solid var(--border);border-radius:13px;padding:17px;background:#fff}
-.info-card .icon{font-size:28px;margin-bottom:10px}
-.info-card h3{font:700 16px Outfit,sans-serif;margin-bottom:7px}
-.info-card p{font-size:12px;line-height:1.7;color:var(--muted)}
-.tag{display:inline-block;background:#eaf5ee;color:var(--green);border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800;margin-top:10px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
-.field input,.field select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:white;color:var(--text);outline:none}
-.field input:focus,.field select:focus{border-color:var(--green)}
-.primary,.secondary{padding:12px 16px;border-radius:9px;font-weight:800;cursor:pointer}
-.primary{border:0;background:var(--green);color:white}
-.secondary{border:1px solid var(--border);background:white;color:var(--green)}
-.primary:hover{background:var(--green2)}
-.full{grid-column:1/-1}
-.result{display:none;margin-top:18px}
-.result-box{background:#eaf5ee;padding:18px;border-radius:12px;margin-bottom:13px}
-.result-box h3{font:700 19px Outfit,sans-serif;color:var(--green);margin-bottom:8px}
-.result-box p{font-size:13px;line-height:1.7}
-.result-list{padding-left:19px;font-size:13px;line-height:1.9}
-.report-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
-.download-btn{background:#176b4b;color:white;border:0;padding:13px 17px;border-radius:9px;font-weight:800;cursor:pointer}
-.download-btn:hover{background:#229768}
-.download-btn:disabled{opacity:.6;cursor:wait}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:580px}
-th,td{padding:13px;text-align:left;border-bottom:1px solid var(--border);font-size:12px}
-th{background:#edf6ef;color:var(--green)}
-td{line-height:1.6}
-.search-row{display:flex;gap:10px;margin-bottom:16px}
-.search-row input{flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:9px;outline:none}
-.crop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.crop-card{border:1px solid var(--border);padding:16px;border-radius:12px;background:white}
-.crop-card h3{font:700 16px Outfit,sans-serif;margin-bottom:9px}
-.crop-card p{font-size:12px;color:var(--muted);line-height:1.7}
-.crop-card .icon{font-size:26px;margin-bottom:8px}
-.notice{background:#fff8e8;border:1px solid #f0e5c8;color:#79663e;padding:16px;border-radius:12px;font-size:12px;line-height:1.8}
-.history-item{padding:13px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;font-size:12px;line-height:1.8}
-.history-item strong{font-size:14px}
-.empty{color:var(--muted);font-size:13px;padding:12px 0}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-#pdfReport{position:fixed;left:-10000px;top:0;width:750px;background:white;color:#20372e;padding:38px;font-family:Arial,sans-serif}
-#pdfReport h1{font-size:25px;color:#176b4b;margin-bottom:8px}
-#pdfReport h2{font-size:17px;color:#176b4b;margin:23px 0 10px}
-#pdfReport p,#pdfReport li{font-size:12px;line-height:1.8}
-#pdfReport ul{padding-left:22px}
-.pdf-brand{font-size:13px;color:#229768;font-weight:bold;margin-bottom:25px}
-.pdf-footer{border-top:1px solid #ddd;margin-top:30px;padding-top:12px;font-size:10px;color:#777}
-@media(max-width:800px){.nutrient-grid,.fertilizer-grid,.symptom-grid,.crop-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:550px){
- .container{padding:22px 12px 40px}
- .heading h1{font-size:24px}
- .hero{padding:19px}
- .hero h2{font-size:19px}
- .hero-icon{font-size:42px}
- .nutrient-grid,.fertilizer-grid,.symptom-grid,.crop-grid,.form-grid{grid-template-columns:1fr}
- .full{grid-column:auto}
- .panel{padding:16px}
- header{padding:12px}
- .logo{font-size:18px}
- .header-actions a,.header-actions select{font-size:11px;padding:9px}
+
+header{
+background:#14532d;
+color:white;
+padding:22px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+header h1{font-size:25px}
+header p{font-size:13px;margin-top:5px;color:#d8f3dc}
+
+select,input,button{
+font:inherit;
+}
+
+.language{
+padding:10px;
+border-radius:8px;
+border:none;
+}
+
+.container{
+max-width:1050px;
+margin:35px auto;
+padding:0 18px;
+}
+
+.hero{
+background:linear-gradient(120deg,#14532d,#218c55);
+color:white;
+padding:30px;
+border-radius:18px;
+margin-bottom:25px;
+}
+
+.hero h2{font-size:27px;margin-bottom:10px}
+.hero p{line-height:1.6;color:#e3f6e8}
+
+.card{
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 5px 22px rgba(0,0,0,.06);
+margin-bottom:23px;
+}
+
+.card h2{
+font-size:21px;
+margin-bottom:18px;
+color:#14532d;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+label{
+display:block;
+font-weight:bold;
+margin-bottom:8px;
+font-size:14px;
+}
+
+input,select{
+width:100%;
+padding:13px;
+border:1px solid #cbd8ce;
+border-radius:9px;
+background:white;
+color:#183b2a;
+}
+
+button{
+border:0;
+padding:13px 20px;
+border-radius:9px;
+cursor:pointer;
+font-weight:bold;
+transition:.2s;
+}
+
+button:hover{transform:translateY(-2px)}
+
+.primary{
+background:#15803d;
+color:white;
+margin-top:20px;
+}
+
+.download{
+background:#166534;
+color:white;
+}
+
+.save{
+background:#e5f5e9;
+color:#14532d;
+border:1px solid #b7dfc2;
+}
+
+.result{
+display:none;
+}
+
+.report-heading{
+border-bottom:2px solid #d9eadf;
+padding-bottom:15px;
+margin-bottom:18px;
+}
+
+.report-heading h2{margin-bottom:7px}
+
+.report-meta{
+background:#f0f8f1;
+padding:15px;
+border-radius:10px;
+margin-bottom:18px;
+line-height:1.9;
+}
+
+.recommendation-list{
+padding-left:23px;
+line-height:1.8;
+}
+
+.recommendation-list li{
+margin-bottom:9px;
+}
+
+.report-note{
+background:#fff8e7;
+border-left:4px solid #e0a52b;
+padding:14px;
+border-radius:7px;
+margin-top:20px;
+line-height:1.6;
+font-size:13px;
+}
+
+.actions{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:22px;
+}
+
+.status{
+margin-top:15px;
+font-weight:bold;
+color:#166534;
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.info-box{
+background:#f0f8f1;
+padding:17px;
+border-radius:12px;
+line-height:1.6;
+}
+
+.info-box h3{
+font-size:16px;
+margin-bottom:8px;
+color:#166534;
+}
+
+.history-item{
+padding:15px;
+border:1px solid #dce8df;
+border-radius:10px;
+margin-top:12px;
+line-height:1.7;
+}
+
+.history-item button{
+margin-top:8px;
+background:#fee2e2;
+color:#991b1b;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#64756a;
+font-size:13px;
+}
+
+@media(max-width:650px){
+.form-grid,.info-grid{grid-template-columns:1fr}
+.hero h2{font-size:23px}
+.card{padding:18px}
+header{padding:18px}
+.actions button{width:100%}
+}
+
+@media print{
+body{background:white}
 }
 </style>
 </head>
 
 <body>
+
 <header>
- <a href="index.html" class="logo">🌱 CROPWISE</a>
- <div class="header-actions">
-  <select id="language" aria-label="Language">
-   <option value="en">English</option>
-   <option value="kn">ಕನ್ನಡ</option>
-  </select>
-  <a href="index.html" id="home">← Home</a>
- </div>
+<div>
+<h1>🌱 CROPWISE</h1>
+<p>Smart Agriculture & Crop Intelligence Platform</p>
+</div>
+
+<select class="language" id="language">
+<option value="en">English</option>
+<option value="kn">ಕನ್ನಡ</option>
+</select>
 </header>
 
 <main class="container">
 
-<section class="heading">
- <h1 id="pageTitle">🌿 Fertilizer Awareness & Guide</h1>
- <p id="pageSubtitle">Understand plant nutrients, fertilizer types and responsible nutrient management.</p>
-</section>
-
 <section class="hero">
- <div>
-  <h2 id="heroTitle">Healthy Soil. Balanced Nutrition. Better Farming.</h2>
-  <p id="heroText">Learn how essential nutrients support crop growth and how soil testing can help farmers make informed fertilizer decisions.</p>
- </div>
- <div class="hero-icon">🌾</div>
+<h2 id="heroTitle">Fertilizer Awareness & Nutrient Guide</h2>
+<p id="heroDescription">
+Understand essential crop nutrients, identify possible deficiencies
+and generate crop-specific fertilizer awareness reports.
+</p>
 </section>
 
-<section class="panel">
- <h2 id="nutrientTitle">🧪 Understand the NPK Nutrients</h2>
- <div class="nutrient-grid">
-  <article class="info-card"><div class="icon">🌱</div><h3 id="nitrogenTitle">Nitrogen (N)</h3><p id="nitrogenText">Supports leafy growth, chlorophyll formation and vegetative development.</p><span class="tag" id="nitrogenTag">Leaf Growth</span></article>
-  <article class="info-card"><div class="icon">🌼</div><h3 id="phosphorusTitle">Phosphorus (P)</h3><p id="phosphorusText">Supports root development, energy transfer and reproductive growth.</p><span class="tag" id="phosphorusTag">Root Development</span></article>
-  <article class="info-card"><div class="icon">💪</div><h3 id="potassiumTitle">Potassium (K)</h3><p id="potassiumText">Supports water regulation, plant strength and stress tolerance.</p><span class="tag" id="potassiumTag">Plant Strength</span></article>
- </div>
+<section class="card">
+<h2 id="formTitle">Generate Fertilizer Awareness Report</h2>
+
+<form id="guideForm">
+
+<div class="form-grid">
+
+<div>
+<label id="cropLabel" for="crop">Select Crop</label>
+<select id="crop" required>
+<option value="">Choose crop</option>
+<option value="Rice">Rice</option>
+<option value="Ragi">Ragi</option>
+<option value="Maize">Maize</option>
+<option value="Groundnut">Groundnut</option>
+<option value="Cotton">Cotton</option>
+<option value="Tur Dal">Tur Dal</option>
+<option value="Tomato">Tomato</option>
+<option value="Chilli">Chilli</option>
+<option value="Green Gram">Green Gram</option>
+<option value="Sugarcane">Sugarcane</option>
+</select>
+</div>
+
+<div>
+<label id="soilLabel" for="soil">Soil Type</label>
+<select id="soil" required>
+<option value="">Choose soil type</option>
+<option value="Red Soil">Red Soil</option>
+<option value="Black Soil">Black Soil</option>
+<option value="Alluvial Soil">Alluvial Soil</option>
+<option value="Laterite Soil">Laterite Soil</option>
+<option value="Sandy Soil">Sandy Soil</option>
+<option value="Clay Soil">Clay Soil</option>
+</select>
+</div>
+
+<div>
+<label id="stageLabel" for="stage">Crop Growth Stage</label>
+<select id="stage" required>
+<option value="">Choose growth stage</option>
+<option value="Seedling">Seedling / Early Growth</option>
+<option value="Vegetative">Vegetative Growth</option>
+<option value="Flowering">Flowering</option>
+<option value="Fruiting">Fruiting / Grain Formation</option>
+<option value="Maturity">Maturity</option>
+</select>
+</div>
+
+<div>
+<label id="farmLabel" for="farm">Farm Location</label>
+<input id="farm" type="text" placeholder="Enter village / district">
+</div>
+
+</div>
+
+<button class="primary" type="submit" id="generateButton">
+Generate My Report
+</button>
+
+</form>
 </section>
 
-<section class="panel">
- <h2 id="typeTitle">🌿 Types of Fertilizers</h2>
- <div class="fertilizer-grid">
-  <article class="info-card"><div class="icon">🍂</div><h3 id="organicTitle">Organic Fertilizers</h3><p id="organicText">Compost, farmyard manure, vermicompost and green manure can add organic matter and nutrients to soil.</p></article>
-  <article class="info-card"><div class="icon">🧪</div><h3 id="inorganicTitle">Inorganic Fertilizers</h3><p id="inorganicText">Manufactured nutrient products can supply specific nutrients. Use only according to soil-test recommendations.</p></article>
-  <article class="info-card"><div class="icon">🌾</div><h3 id="bioTitle">Biofertilizers</h3><p id="bioText">Beneficial microorganisms can support nutrient availability and plant nutrition in suitable conditions.</p></article>
- </div>
+<section class="card result" id="result">
+
+<div id="reportContent">
+
+<div class="report-heading">
+<h2 id="reportTitle">Your Fertilizer Awareness Report</h2>
+<p id="reportDate"></p>
+</div>
+
+<div class="report-meta">
+<p><strong id="cropMeta">Crop:</strong> <span id="reportCrop"></span></p>
+<p><strong id="soilMeta">Soil:</strong> <span id="reportSoil"></span></p>
+<p><strong id="stageMeta">Growth Stage:</strong> <span id="reportStage"></span></p>
+<p><strong id="farmMeta">Location:</strong> <span id="reportFarm"></span></p>
+</div>
+
+<h3 id="introHeading">Crop Nutrient Assessment</h3>
+<p id="resultIntro" style="line-height:1.7;margin:12px 0 20px"></p>
+
+<h3 id="recommendationHeading">General Recommendations</h3>
+<ol class="recommendation-list" id="recommendationList"></ol>
+
+<div class="report-note">
+<strong id="disclaimerTitle">Important Note</strong>
+<p id="disclaimerText">
+This report provides general educational awareness only.
+Actual fertilizer requirements depend on soil testing,
+crop variety, local conditions and agricultural recommendations.
+Consult a qualified agricultural officer before applying fertilizers.
+</p>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="download" type="button" id="downloadButton">
+⬇ Download PDF Report
+</button>
+
+<button class="save" type="button" id="saveButton">
+💾 Save Guidance
+</button>
+</div>
+
+<p class="status" id="statusMessage" role="status"></p>
+
 </section>
 
-<section class="panel">
- <h2 id="calculatorTitle">🔎 Crop Nutrient Awareness Tool</h2>
- <p id="calculatorDescription" style="font-size:12px;color:#78877f;line-height:1.7;margin-bottom:16px">Select a crop and soil type to view general nutrient-management guidance.</p>
- <form id="guideForm">
-  <div class="form-grid">
-   <div class="field"><label id="cropLabel" for="crop">Select Crop</label><select id="crop"></select></div>
-   <div class="field"><label id="soilLabel" for="soil">Soil Type</label><select id="soil"></select></div>
-   <div class="field full"><label id="stageLabel" for="stage">Crop Growth Stage</label><select id="stage"></select></div>
-   <div class="full"><button type="submit" class="primary" id="generate">Generate Guidance →</button></div>
-  </div>
- </form>
+<section class="card">
+<h2 id="nutrientTitle">Understanding Essential Nutrients</h2>
 
- <div class="result" id="result">
-  <div class="result-box">
-   <h3 id="resultHeading">Your Fertilizer Awareness Report</h3>
-   <p id="resultIntro"></p>
-  </div>
-  <h3 id="recommendationHeading" style="font:700 16px Outfit;margin-bottom:10px">General Recommendations</h3>
-  <ul class="result-list" id="recommendationList"></ul>
-  <div class="report-actions">
-   <button class="secondary" id="saveResult" type="button">💾 Save Guidance</button>
-   <button class="download-btn" id="downloadReport" type="button">📄 Download PDF Report</button>
-  </div>
-  <p id="pdfStatus" role="status" style="font-size:12px;margin-top:10px;color:#176b4b"></p>
- </div>
+<div class="info-grid">
+
+<div class="info-box">
+<h3>Nitrogen (N)</h3>
+<p>Supports leaf development, green colour and vegetative growth.</p>
+</div>
+
+<div class="info-box">
+<h3>Phosphorus (P)</h3>
+<p>Supports root development, energy transfer and early plant growth.</p>
+</div>
+
+<div class="info-box">
+<h3>Potassium (K)</h3>
+<p>Supports water regulation, plant strength and crop quality.</p>
+</div>
+
+</div>
 </section>
 
-<section class="panel">
- <h2 id="cropGuideTitle">🌾 Crop-wise Nutrient Awareness</h2>
- <div class="search-row"><input id="cropSearch" type="search" placeholder="Search crops..."></div>
- <div class="crop-grid" id="cropGrid"></div>
+<section class="card">
+<h2 id="historyTitle">Saved Fertilizer Guidance</h2>
+<div id="historyList">
+<p>No saved guidance yet.</p>
+</div>
 </section>
 
-<section class="panel">
- <h2 id="deficiencyTitle">⚠️ Common Nutrient Deficiency Signs</h2>
- <div class="symptom-grid">
-  <article class="info-card"><div class="icon">🍃</div><h3 id="nDefTitle">Possible Nitrogen Deficiency</h3><p id="nDefText">Older leaves may become pale or yellow, and plant growth may appear weak.</p></article>
-  <article class="info-card"><div class="icon">🌿</div><h3 id="pDefTitle">Possible Phosphorus Deficiency</h3><p id="pDefText">Plants may show slow growth, poor root development or unusual dark-green or purplish leaves.</p></article>
-  <article class="info-card"><div class="icon">🍂</div><h3 id="kDefTitle">Possible Potassium Deficiency</h3><p id="kDefText">Older leaves may develop yellowing or browning along the edges.</p></article>
- </div>
- <p id="deficiencyWarning" style="font-size:12px;color:#78877f;line-height:1.7;margin-top:14px">These symptoms can have other causes. Confirm suspected deficiencies through soil or plant testing before applying fertilizer.</p>
-</section>
-
-<section class="panel">
- <h2 id="tableTitle">📋 Fertilizer Management Practices</h2>
- <div class="table-wrap">
-  <table><thead><tr><th id="thPractice">Practice</th><th id="thPurpose">Purpose</th><th id="thBenefit">Benefit</th></tr></thead><tbody id="practiceTable"></tbody></table>
- </div>
-</section>
-
-<section class="panel">
- <h2 id="historyTitle">📁 Saved Fertilizer Guidance</h2>
- <div id="historyList"></div>
-</section>
-
-<div class="notice" id="notice"><strong>Important:</strong> This guide provides general educational information, not a crop-specific fertilizer prescription. Fertilizer quantities must be based on soil testing, crop variety, yield target, local recommendations and nutrient availability. Do not apply fertilizer solely based on visual symptoms. Contact your local Krishi Vigyan Kendra or Raitha Samparka Kendra for field-specific advice.</div>
 </main>
 
-<footer id="footer">CROPWISE — Smart Agriculture & Crop Intelligence Platform 🌱</footer>
-
-<!-- Hidden content used to create the PDF -->
-<div id="pdfReport"></div>
+<footer>
+© 2026 CROPWISE | Smart Agriculture & Crop Intelligence Platform
+</footer>
 
 <script>
-const cropData={
- rice:{en:"Rice",kn:"ಭತ್ತ",enNote:"Rice nutrient management should consider soil fertility, water management and crop stage.",knNote:"ಭತ್ತದ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಯಲ್ಲಿ ಮಣ್ಣಿನ ಫಲವತ್ತತೆ, ನೀರಿನ ನಿರ್ವಹಣೆ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ಹಂತವನ್ನು ಪರಿಗಣಿಸಬೇಕು."},
- ragi:{en:"Ragi",kn:"ರಾಗಿ",enNote:"Ragi nutrition should be planned according to soil testing and local recommendations.",knNote:"ರಾಗಿಯ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಯನ್ನು ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ಸ್ಥಳೀಯ ಶಿಫಾರಸುಗಳ ಆಧಾರದ ಮೇಲೆ ಯೋಜಿಸಬೇಕು."},
- maize:{en:"Maize",kn:"ಮೆಕ್ಕೆಜೋಳ",enNote:"Maize needs balanced nutrition throughout its growth, especially during active vegetative and reproductive stages.",knNote:"ಮೆಕ್ಕೆಜೋಳದ ಬೆಳವಣಿಗೆಯ ವಿವಿಧ ಹಂತಗಳಲ್ಲಿ ಸಮತೋಲಿತ ಪೋಷಕಾಂಶ ಅಗತ್ಯವಿದೆ."},
- groundnut:{en:"Groundnut",kn:"ನೆಲಗಡಲೆ",enNote:"Groundnut nutrient management should consider soil conditions and crop-specific calcium and other nutrient needs.",knNote:"ನೆಲಗಡಲೆಗೆ ಮಣ್ಣಿನ ಸ್ಥಿತಿ ಮತ್ತು ಕ್ಯಾಲ್ಸಿಯಂ ಸೇರಿದಂತೆ ಪೋಷಕಾಂಶಗಳ ಅಗತ್ಯವನ್ನು ಪರಿಗಣಿಸಬೇಕು."},
- cotton:{en:"Cotton",kn:"ಹತ್ತಿ",enNote:"Cotton requires balanced nutrition, with attention to vegetative growth and boll development.",knNote:"ಹತ್ತಿಗೆ ಸಮತೋಲಿತ ಪೋಷಕಾಂಶ ಅಗತ್ಯವಿದ್ದು, ಸಸ್ಯ ಬೆಳವಣಿಗೆ ಮತ್ತು ಕಾಯಿಗಳ ಬೆಳವಣಿಗೆಯ ಬಗ್ಗೆ ಗಮನಹರಿಸಬೇಕು."},
- tur:{en:"Tur Dal",kn:"ತೊಗರಿ",enNote:"Tur is a legume. Appropriate inoculation and soil-test-based nutrient management may support crop nutrition.",knNote:"ತೊಗರಿ ಒಂದು ದ್ವಿದಳ ಧಾನ್ಯ. ಸೂಕ್ತ ಬೀಜೋಪಚಾರ ಮತ್ತು ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಆಧಾರಿತ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆ ಸಹಾಯಕವಾಗಬಹುದು."},
- tomato:{en:"Tomato",kn:"ಟೊಮೇಟೊ",enNote:"Tomato nutrition should be balanced across vegetative growth, flowering and fruit development.",knNote:"ಟೊಮೇಟೊಗೆ ಸಸ್ಯ ಬೆಳವಣಿಗೆ, ಹೂ ಬಿಡುವಿಕೆ ಮತ್ತು ಹಣ್ಣಿನ ಬೆಳವಣಿಗೆಯ ಹಂತಗಳಲ್ಲಿ ಸಮತೋಲಿತ ಪೋಷಕಾಂಶ ಅಗತ್ಯವಿದೆ."},
- chilli:{en:"Chilli",kn:"ಮೆಣಸಿನಕಾಯಿ",enNote:"Chilli nutrition should support branching, flowering and fruit development while avoiding excess nutrient application.",knNote:"ಮೆಣಸಿನಕಾಯಿಯ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಯಲ್ಲಿ ಕವಲೊಡೆಯುವಿಕೆ, ಹೂ ಬಿಡುವಿಕೆ ಮತ್ತು ಹಣ್ಣಿನ ಬೆಳವಣಿಗೆಗೆ ಗಮನ ನೀಡಿ."},
- greengram:{en:"Green Gram",kn:"ಹೆಸರುಕಾಳು",enNote:"Green gram is a legume. Balanced nutrition and suitable biological inoculants may support crop development.",knNote:"ಹೆಸರುಕಾಳು ಒಂದು ದ್ವಿದಳ ಧಾನ್ಯ. ಸಮತೋಲಿತ ಪೋಷಕಾಂಶ ಮತ್ತು ಸೂಕ್ತ ಜೈವಿಕ ಬೀಜೋಪಚಾರ ಸಹಾಯಕವಾಗಬಹುದು."},
- sugarcane:{en:"Sugarcane",kn:"ಕಬ್ಬು",enNote:"Sugarcane has a long growing period and requires nutrient planning across establishment, tillering and stalk development.",knNote:"ಕಬ್ಬಿಗೆ ದೀರ್ಘ ಬೆಳವಣಿಗೆಯ ಅವಧಿಯಿದ್ದು ವಿವಿಧ ಹಂತಗಳಲ್ಲಿ ಪೋಷಕಾಂಶ ಯೋಜನೆ ಅಗತ್ಯ."}
-};
-
-const translations={
-en:{
-title:"🌿 Fertilizer Awareness & Guide",subtitle:"Understand plant nutrients, fertilizer types and responsible nutrient management.",
-heroTitle:"Healthy Soil. Balanced Nutrition. Better Farming.",heroText:"Learn how essential nutrients support crop growth and how soil testing can help farmers make informed fertilizer decisions.",
-nutrient:"🧪 Understand the NPK Nutrients",n:"Nitrogen (N)",p:"Phosphorus (P)",k:"Potassium (K)",
-nText:"Supports leafy growth, chlorophyll formation and vegetative development.",pText:"Supports root development, energy transfer and reproductive growth.",kText:"Supports water regulation, plant strength and stress tolerance.",
-nTag:"Leaf Growth",pTag:"Root Development",kTag:"Plant Strength",types:"🌿 Types of Fertilizers",
-organic:"Organic Fertilizers",inorganic:"Inorganic Fertilizers",bio:"Biofertilizers",
-organicText:"Compost, farmyard manure, vermicompost and green manure can add organic matter and nutrients to soil.",
-inorganicText:"Manufactured nutrient products can supply specific nutrients. Use only according to soil-test recommendations.",
-bioText:"Beneficial microorganisms can support nutrient availability and plant nutrition in suitable conditions.",
-calculator:"🔎 Crop Nutrient Awareness Tool",description:"Select a crop and soil type to view general nutrient-management guidance.",
-crop:"Select Crop",soil:"Soil Type",stage:"Crop Growth Stage",generate:"Generate Guidance →",
-result:"Your Fertilizer Awareness Report",recommendation:"General Recommendations",save:"💾 Save Guidance",
-download:"📄 Download PDF Report",cropGuide:"🌾 Crop-wise Nutrient Awareness",search:"Search crops...",
-deficiency:"⚠️ Common Nutrient Deficiency Signs",nDef:"Possible Nitrogen Deficiency",
-pDef:"Possible Phosphorus Deficiency",kDef:"Possible Potassium Deficiency",
-nDefText:"Older leaves may become pale or yellow, and plant growth may appear weak.",
-pDefText:"Plants may show slow growth, poor root development or unusual dark-green or purplish leaves.",
-kDefText:"Older leaves may develop yellowing or browning along the edges.",
-warning:"These symptoms can have other causes. Confirm suspected deficiencies through soil or plant testing before applying fertilizer.",
-table:"📋 Fertilizer Management Practices",practice:"Practice",purpose:"Purpose",benefit:"Benefit",
-history:"📁 Saved Fertilizer Guidance",empty:"No saved guidance yet.",
-notice:"Important: This guide provides general educational information, not a crop-specific fertilizer prescription. Fertilizer quantities must be based on soil testing, crop variety, yield target, local recommendations and nutrient availability. Do not apply fertilizer solely based on visual symptoms. Contact your local Krishi Vigyan Kendra or Raitha Samparka Kendra for field-specific advice.",
-footer:"CROPWISE — Smart Agriculture & Crop Intelligence Platform 🌱",home:"← Home",
-saved:"Guidance saved successfully!",delete:"Delete",
-stages:{initial:"Initial Stage",development:"Development Stage",mid:"Flowering / Reproductive Stage",late:"Maturity Stage"},
-soils:{loamy:"Loamy Soil",clay:"Clay Soil",sandy:"Sandy Soil",black:"Black Soil",red:"Red Soil"},
-advice:["Obtain a soil test before selecting fertilizer products or quantities.","Use well-decomposed farmyard manure or compost where suitable.","Apply nutrients at the recommended crop stage and avoid unnecessary excess.","Follow the product label and local agricultural recommendations.","Store fertilizers safely, away from children, animals, food and water sources."],
-tableRows:[["Soil testing","Identify soil nutrient status and pH","Supports informed fertilizer decisions"],["Organic matter","Improve soil structure and biological activity","Supports soil health"],["Balanced nutrition","Supply nutrients according to crop needs","Avoids nutrient imbalance"],["Split application","Apply nutrients in recommended stages","Can reduce nutrient losses"],["Safe storage","Keep products dry and securely stored","Reduces contamination and accidents"]],
-intro:"General educational guidance for",
-stageLabel:"Selected growth stage",soilLabel:"Selected soil type",cropLabel:"Crop",
-emptySearch:"No matching crops found.",validation:"Please select a crop, soil type and growth stage.",
-stagesAdvice:{initial:"Focus on healthy establishment and root development. Follow locally recommended basal nutrient practices.",development:"Monitor plant growth and soil moisture. Apply any recommended nutrients at the appropriate stage.",mid:"Maintain balanced nutrition during flowering and reproductive development. Avoid excessive application.",late:"Avoid unnecessary late fertilizer application. Follow crop-specific maturity and harvest guidance."},
-pdfError:"PDF library could not load. Check your internet connection and try again.",
-pdfSuccess:"Your PDF report has been downloaded successfully.",
-pdfWorking:"Generating your PDF report..."
+const translations = {
+en: {
+heroTitle:"Fertilizer Awareness & Nutrient Guide",
+heroDescription:"Understand essential crop nutrients, identify possible deficiencies and generate crop-specific fertilizer awareness reports.",
+formTitle:"Generate Fertilizer Awareness Report",
+cropLabel:"Select Crop",
+soilLabel:"Soil Type",
+stageLabel:"Crop Growth Stage",
+farmLabel:"Farm Location",
+generate:"Generate My Report",
+reportTitle:"Your Fertilizer Awareness Report",
+cropMeta:"Crop:",
+soilMeta:"Soil:",
+stageMeta:"Growth Stage:",
+farmMeta:"Location:",
+introHeading:"Crop Nutrient Assessment",
+recommendationHeading:"General Recommendations",
+disclaimerTitle:"Important Note",
+disclaimerText:"This report provides general educational awareness only. Actual fertilizer requirements depend on soil testing, crop variety, local conditions and agricultural recommendations. Consult a qualified agricultural officer before applying fertilizers.",
+download:"⬇ Download PDF Report",
+save:"💾 Save Guidance",
+nutrientTitle:"Understanding Essential Nutrients",
+historyTitle:"Saved Fertilizer Guidance",
+noHistory:"No saved guidance yet.",
+success:"Your fertilizer report has been generated successfully.",
+saved:"Guidance saved successfully.",
+downloadStart:"Preparing your PDF report...",
+downloadError:"PDF download failed. Please allow downloads and try again.",
+missing:"Please select crop, soil type and growth stage.",
+location:"Not provided",
+soil:"Soil",
+stage:"Growth stage",
+date:"Report date",
+disclaimer:"Educational guidance only. Not a laboratory soil report or a fertilizer prescription."
 },
-kn:{
-title:"🌿 ರಸಗೊಬ್ಬರ ಅರಿವು ಮತ್ತು ಮಾರ್ಗದರ್ಶಿ",subtitle:"ಸಸ್ಯ ಪೋಷಕಾಂಶಗಳು, ರಸಗೊಬ್ಬರಗಳ ವಿಧಗಳು ಮತ್ತು ಜವಾಬ್ದಾರಿಯುತ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಯನ್ನು ತಿಳಿಯಿರಿ.",
-heroTitle:"ಆರೋಗ್ಯಕರ ಮಣ್ಣು. ಸಮತೋಲಿತ ಪೋಷಣೆ. ಉತ್ತಮ ಕೃಷಿ.",heroText:"ಅಗತ್ಯ ಪೋಷಕಾಂಶಗಳು ಬೆಳೆ ಬೆಳವಣಿಗೆಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡುತ್ತವೆ ಮತ್ತು ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಸರಿಯಾದ ನಿರ್ಧಾರಕ್ಕೆ ಹೇಗೆ ನೆರವಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ತಿಳಿಯಿರಿ.",
-nutrient:"🧪 NPK ಪೋಷಕಾಂಶಗಳನ್ನು ತಿಳಿಯಿರಿ",n:"ಸಾರಜನಕ (N)",p:"ರಂಜಕ (P)",k:"ಪೊಟ್ಯಾಸಿಯಂ (K)",
-nText:"ಎಲೆಗಳ ಬೆಳವಣಿಗೆ, ಕ್ಲೋರೊಫಿಲ್ ನಿರ್ಮಾಣ ಮತ್ತು ಸಸ್ಯ ಬೆಳವಣಿಗೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",pText:"ಬೇರುಗಳ ಬೆಳವಣಿಗೆ, ಶಕ್ತಿ ವರ್ಗಾವಣೆ ಮತ್ತು ಸಂತಾನೋತ್ಪತ್ತಿ ಬೆಳವಣಿಗೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",kText:"ನೀರಿನ ನಿಯಂತ್ರಣ, ಸಸ್ಯದ ಬಲ ಮತ್ತು ಒತ್ತಡ ಸಹಿಷ್ಣುತೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
-nTag:"ಎಲೆಗಳ ಬೆಳವಣಿಗೆ",pTag:"ಬೇರುಗಳ ಬೆಳವಣಿಗೆ",kTag:"ಸಸ್ಯದ ಬಲ",types:"🌿 ರಸಗೊಬ್ಬರಗಳ ವಿಧಗಳು",
-organic:"ಸಾವಯವ ಗೊಬ್ಬರಗಳು",inorganic:"ಅಜೈವಿಕ ಗೊಬ್ಬರಗಳು",bio:"ಜೈವಿಕ ಗೊಬ್ಬರಗಳು",
-organicText:"ಕಂಪೋಸ್ಟ್, ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ, ಎರೆಹುಳು ಗೊಬ್ಬರ ಮತ್ತು ಹಸಿರೆಲೆ ಗೊಬ್ಬರ ಮಣ್ಣಿಗೆ ಸಾವಯವ ಪದಾರ್ಥ ಮತ್ತು ಪೋಷಕಾಂಶಗಳನ್ನು ಸೇರಿಸಬಹುದು.",
-inorganicText:"ತಯಾರಿಸಿದ ಗೊಬ್ಬರಗಳು ನಿರ್ದಿಷ್ಟ ಪೋಷಕಾಂಶಗಳನ್ನು ಒದಗಿಸಬಹುದು. ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯ ಶಿಫಾರಸಿನಂತೆ ಮಾತ್ರ ಬಳಸಿ.",
-bioText:"ಉಪಯುಕ್ತ ಸೂಕ್ಷ್ಮಜೀವಿಗಳು ಸೂಕ್ತ ಪರಿಸ್ಥಿತಿಗಳಲ್ಲಿ ಪೋಷಕಾಂಶಗಳ ಲಭ್ಯತೆಗೆ ಸಹಾಯ ಮಾಡಬಹುದು.",
-calculator:"🔎 ಬೆಳೆ ಪೋಷಕಾಂಶ ಅರಿವು ಸಾಧನ",description:"ಸಾಮಾನ್ಯ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಯ ಮಾರ್ಗದರ್ಶನಕ್ಕಾಗಿ ಬೆಳೆ ಮತ್ತು ಮಣ್ಣಿನ ವಿಧವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-crop:"ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ",soil:"ಮಣ್ಣಿನ ವಿಧ",stage:"ಬೆಳೆಯ ಬೆಳವಣಿಗೆಯ ಹಂತ",generate:"ಮಾರ್ಗದರ್ಶನ ರಚಿಸಿ →",
-result:"ನಿಮ್ಮ ರಸಗೊಬ್ಬರ ಅರಿವು ವರದಿ",recommendation:"ಸಾಮಾನ್ಯ ಶಿಫಾರಸುಗಳು",save:"💾 ಮಾರ್ಗದರ್ಶನ ಉಳಿಸಿ",
-download:"📄 PDF ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",cropGuide:"🌾 ಬೆಳೆವಾರು ಪೋಷಕಾಂಶ ಅರಿವು",search:"ಬೆಳೆ ಹುಡುಕಿ...",
-deficiency:"⚠️ ಸಾಮಾನ್ಯ ಪೋಷಕಾಂಶ ಕೊರತೆಯ ಲಕ್ಷಣಗಳು",nDef:"ಸಾರಜನಕದ ಕೊರತೆಯ ಸಾಧ್ಯತೆ",
-pDef:"ರಂಜಕದ ಕೊರತೆಯ ಸಾಧ್ಯತೆ",kDef:"ಪೊಟ್ಯಾಸಿಯಂ ಕೊರತೆಯ ಸಾಧ್ಯತೆ",
-nDefText:"ಹಳೆಯ ಎಲೆಗಳು ಬಿಳಿಚಿಕೊಳ್ಳಬಹುದು ಅಥವಾ ಹಳದಿಯಾಗಬಹುದು ಮತ್ತು ಸಸ್ಯದ ಬೆಳವಣಿಗೆ ದುರ್ಬಲವಾಗಿರಬಹುದು.",
-pDefText:"ಸಸ್ಯದ ಬೆಳವಣಿಗೆ ನಿಧಾನವಾಗಬಹುದು, ಬೇರುಗಳ ಬೆಳವಣಿಗೆ ಕಡಿಮೆಯಾಗಬಹುದು ಅಥವಾ ಎಲೆಗಳು ಗಾಢ ಹಸಿರು ಅಥವಾ ನೇರಳೆ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಬಹುದು.",
-kDefText:"ಹಳೆಯ ಎಲೆಗಳ ಅಂಚುಗಳಲ್ಲಿ ಹಳದಿ ಅಥವಾ ಕಂದು ಬಣ್ಣ ಕಾಣಿಸಬಹುದು.",
-warning:"ಈ ಲಕ್ಷಣಗಳಿಗೆ ಇತರ ಕಾರಣಗಳೂ ಇರಬಹುದು. ಗೊಬ್ಬರ ಹಾಕುವ ಮೊದಲು ಮಣ್ಣು ಅಥವಾ ಸಸ್ಯ ಪರೀಕ್ಷೆಯ ಮೂಲಕ ಕೊರತೆಯನ್ನು ದೃಢಪಡಿಸಿ.",
-table:"📋 ಗೊಬ್ಬರ ನಿರ್ವಹಣಾ ವಿಧಾನಗಳು",practice:"ವಿಧಾನ",purpose:"ಉದ್ದೇಶ",benefit:"ಪ್ರಯೋಜನ",
-history:"📁 ಉಳಿಸಿದ ಗೊಬ್ಬರ ಮಾರ್ಗದರ್ಶನ",empty:"ಇನ್ನೂ ಯಾವುದೇ ಮಾರ್ಗದರ್ಶನ ಉಳಿಸಿಲ್ಲ.",
-notice:"ಮುಖ್ಯ: ಈ ಮಾರ್ಗದರ್ಶಿ ಸಾಮಾನ್ಯ ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿಯನ್ನು ನೀಡುತ್ತದೆ; ಇದು ಬೆಳೆ-ನಿರ್ದಿಷ್ಟ ಗೊಬ್ಬರ ಪ್ರಮಾಣದ ಸಲಹೆಯಲ್ಲ. ಗೊಬ್ಬರದ ಪ್ರಮಾಣವು ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ, ಬೆಳೆ ತಳಿ, ಇಳುವರಿ ಗುರಿ, ಸ್ಥಳೀಯ ಶಿಫಾರಸು ಮತ್ತು ಪೋಷಕಾಂಶಗಳ ಲಭ್ಯತೆಯನ್ನು ಆಧರಿಸಿರಬೇಕು. ಎಲೆಗಳ ಲಕ್ಷಣಗಳನ್ನು ಮಾತ್ರ ಆಧರಿಸಿ ಗೊಬ್ಬರ ಹಾಕಬೇಡಿ. ಹೊಲದ ನಿರ್ದಿಷ್ಟ ಸಲಹೆಗಾಗಿ ಸ್ಥಳೀಯ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರವನ್ನು ಸಂಪರ್ಕಿಸಿ.",
-footer:"CROPWISE — ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಮತ್ತು ಬೆಳೆ ಮಾಹಿತಿ ವೇದಿಕೆ 🌱",home:"← ಮುಖಪುಟ",
-saved:"ಮಾರ್ಗದರ್ಶನ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!",delete:"ಅಳಿಸಿ",
-stages:{initial:"ಆರಂಭಿಕ ಹಂತ",development:"ಬೆಳವಣಿಗೆಯ ಹಂತ",mid:"ಹೂ ಬಿಡುವ / ಸಂತಾನೋತ್ಪತ್ತಿ ಹಂತ",late:"ಪಕ್ವತೆಯ ಹಂತ"},
-soils:{loamy:"ಗೋಡು ಮಣ್ಣು",clay:"ಜೇಡಿ ಮಣ್ಣು",sandy:"ಮರಳು ಮಣ್ಣು",black:"ಕಪ್ಪು ಮಣ್ಣು",red:"ಕೆಂಪು ಮಣ್ಣು"},
-advice:["ಗೊಬ್ಬರದ ವಿಧ ಅಥವಾ ಪ್ರಮಾಣವನ್ನು ಆಯ್ಕೆಮಾಡುವ ಮೊದಲು ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ.","ಸೂಕ್ತವಾದಲ್ಲಿ ಚೆನ್ನಾಗಿ ಕೊಳೆತ ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ ಅಥವಾ ಕಂಪೋಸ್ಟ್ ಬಳಸಿ.","ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳವಣಿಗೆಯ ಹಂತದಲ್ಲಿ ಪೋಷಕಾಂಶ ನೀಡಿ; ಅನಗತ್ಯ ಅಧಿಕ ಬಳಕೆಯನ್ನು ತಪ್ಪಿಸಿ.","ಉತ್ಪನ್ನದ ಲೇಬಲ್ ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ಶಿಫಾರಸುಗಳನ್ನು ಪಾಲಿಸಿ.","ಗೊಬ್ಬರಗಳನ್ನು ಮಕ್ಕಳು, ಪ್ರಾಣಿಗಳು, ಆಹಾರ ಮತ್ತು ನೀರಿನ ಮೂಲಗಳಿಂದ ದೂರ ಸುರಕ್ಷಿತವಾಗಿ ಸಂಗ್ರಹಿಸಿ."],
-tableRows:[["ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ","ಮಣ್ಣಿನ ಪೋಷಕಾಂಶ ಮತ್ತು pH ಸ್ಥಿತಿಯನ್ನು ತಿಳಿಯುವುದು","ಸರಿಯಾದ ಗೊಬ್ಬರ ನಿರ್ಧಾರಕ್ಕೆ ಸಹಾಯ"],["ಸಾವಯವ ಪದಾರ್ಥ","ಮಣ್ಣಿನ ರಚನೆ ಮತ್ತು ಜೈವಿಕ ಚಟುವಟಿಕೆಯನ್ನು ಸುಧಾರಿಸುವುದು","ಮಣ್ಣಿನ ಆರೋಗ್ಯಕ್ಕೆ ಸಹಾಯ"],["ಸಮತೋಲಿತ ಪೋಷಣೆ","ಬೆಳೆಯ ಅಗತ್ಯಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಪೋಷಕಾಂಶ ಒದಗಿಸುವುದು","ಪೋಷಕಾಂಶ ಅಸಮತೋಲನ ತಪ್ಪಿಸುತ್ತದೆ"],["ಹಂತ ಹಂತವಾಗಿ ಬಳಕೆ","ಶಿಫಾರಸು ಮಾಡಿದ ಹಂತಗಳಲ್ಲಿ ಪೋಷಕಾಂಶ ನೀಡುವುದು","ಪೋಷಕಾಂಶ ನಷ್ಟ ಕಡಿಮೆ ಮಾಡಬಹುದು"],["ಸುರಕ್ಷಿತ ಸಂಗ್ರಹಣೆ","ಗೊಬ್ಬರವನ್ನು ಒಣ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿ ಇಡುವುದು","ಮಾಲಿನ್ಯ ಮತ್ತು ಅಪಘಾತಗಳನ್ನು ತಡೆಯುತ್ತದೆ"]],
-intro:"ಇದಕ್ಕಾಗಿ ಸಾಮಾನ್ಯ ಶೈಕ್ಷಣಿಕ ಮಾರ್ಗದರ್ಶನ:",stageLabel:"ಆಯ್ಕೆ ಮಾಡಿದ ಬೆಳವಣಿಗೆಯ ಹಂತ",soilLabel:"ಆಯ್ಕೆ ಮಾಡಿದ ಮಣ್ಣಿನ ವಿಧ",cropLabel:"ಬೆಳೆ",
-emptySearch:"ಹೊಂದಾಣಿಕೆಯ ಬೆಳೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",validation:"ಬೆಳೆ, ಮಣ್ಣಿನ ವಿಧ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ಹಂತವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-stagesAdvice:{initial:"ಆರೋಗ್ಯಕರ ಸ್ಥಾಪನೆ ಮತ್ತು ಬೇರುಗಳ ಬೆಳವಣಿಗೆಗೆ ಗಮನ ನೀಡಿ. ಸ್ಥಳೀಯವಾಗಿ ಶಿಫಾರಸು ಮಾಡಿದ ಆರಂಭಿಕ ಪೋಷಕಾಂಶ ವಿಧಾನಗಳನ್ನು ಅನುಸರಿಸಿ.",development:"ಸಸ್ಯದ ಬೆಳವಣಿಗೆ ಮತ್ತು ಮಣ್ಣಿನ ತೇವಾಂಶವನ್ನು ಗಮನಿಸಿ. ಶಿಫಾರಸು ಮಾಡಿದ ಪೋಷಕಾಂಶಗಳನ್ನು ಸರಿಯಾದ ಹಂತದಲ್ಲಿ ನೀಡಿ.",mid:"ಹೂ ಬಿಡುವಿಕೆ ಮತ್ತು ಸಂತಾನೋತ್ಪತ್ತಿ ಬೆಳವಣಿಗೆಯ ಸಮಯದಲ್ಲಿ ಸಮತೋಲಿತ ಪೋಷಣೆಯನ್ನು ಕಾಪಾಡಿ. ಅತಿಯಾದ ಬಳಕೆಯನ್ನು ತಪ್ಪಿಸಿ.",late:"ಅನಗತ್ಯ ಕೊನೆಯ ಹಂತದ ಗೊಬ್ಬರ ಬಳಕೆಯನ್ನು ತಪ್ಪಿಸಿ. ಬೆಳೆ ಪಕ್ವತೆ ಮತ್ತು ಕೊಯ್ಲಿನ ಮಾರ್ಗದರ್ಶನವನ್ನು ಅನುಸರಿಸಿ."},
-pdfError:"PDF ಲೈಬ್ರರಿ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-pdfSuccess:"ನಿಮ್ಮ PDF ವರದಿ ಯಶಸ್ವಿಯಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ.",
-pdfWorking:"ನಿಮ್ಮ PDF ವರದಿಯನ್ನು ರಚಿಸಲಾಗುತ್ತಿದೆ..."
+kn: {
+heroTitle:"ರಸಗೊಬ್ಬರ ಜಾಗೃತಿ ಮತ್ತು ಪೋಷಕಾಂಶ ಮಾರ್ಗದರ್ಶಿ",
+heroDescription:"ಬೆಳೆ ಪೋಷಕಾಂಶಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ ಮತ್ತು ನಿಮ್ಮ ಬೆಳೆಗೆ ಸಂಬಂಧಿಸಿದ ರಸಗೊಬ್ಬರ ಜಾಗೃತಿ ವರದಿಯನ್ನು ರಚಿಸಿ.",
+formTitle:"ರಸಗೊಬ್ಬರ ಜಾಗೃತಿ ವರದಿ ರಚಿಸಿ",
+cropLabel:"ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ",
+soilLabel:"ಮಣ್ಣಿನ ವಿಧ",
+stageLabel:"ಬೆಳೆಯ ಹಂತ",
+farmLabel:"ಕೃಷಿ ಸ್ಥಳ",
+generate:"ವರದಿ ರಚಿಸಿ",
+reportTitle:"ನಿಮ್ಮ ರಸಗೊಬ್ಬರ ಜಾಗೃತಿ ವರದಿ",
+cropMeta:"ಬೆಳೆ:",
+soilMeta:"ಮಣ್ಣು:",
+stageMeta:"ಬೆಳೆಯ ಹಂತ:",
+farmMeta:"ಸ್ಥಳ:",
+introHeading:"ಬೆಳೆ ಪೋಷಕಾಂಶ ಮೌಲ್ಯಮಾಪನ",
+recommendationHeading:"ಸಾಮಾನ್ಯ ಸಲಹೆಗಳು",
+disclaimerTitle:"ಮುಖ್ಯ ಸೂಚನೆ",
+disclaimerText:"ಈ ವರದಿಯು ಸಾಮಾನ್ಯ ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ಒದಗಿಸುತ್ತದೆ. ನಿಜವಾದ ರಸಗೊಬ್ಬರ ಅಗತ್ಯವು ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ, ಬೆಳೆಯ ತಳಿ ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ಶಿಫಾರಸುಗಳನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ರಸಗೊಬ್ಬರ ಬಳಸುವ ಮೊದಲು ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+download:"⬇ PDF ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+save:"💾 ಸಲಹೆ ಉಳಿಸಿ",
+nutrientTitle:"ಅಗತ್ಯ ಪೋಷಕಾಂಶಗಳ ಪರಿಚಯ",
+historyTitle:"ಉಳಿಸಿದ ರಸಗೊಬ್ಬರ ಸಲಹೆಗಳು",
+noHistory:"ಇನ್ನೂ ಯಾವುದೇ ಸಲಹೆ ಉಳಿಸಿಲ್ಲ.",
+success:"ನಿಮ್ಮ ರಸಗೊಬ್ಬರ ವರದಿ ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ.",
+saved:"ಸಲಹೆ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ.",
+downloadStart:"PDF ವರದಿ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...",
+downloadError:"PDF ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+missing:"ದಯವಿಟ್ಟು ಬೆಳೆ, ಮಣ್ಣು ಮತ್ತು ಬೆಳೆಯ ಹಂತವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+location:"ನಮೂದಿಸಿಲ್ಲ",
+soil:"ಮಣ್ಣು",
+stage:"ಬೆಳೆಯ ಹಂತ",
+date:"ವರದಿ ದಿನಾಂಕ",
+disclaimer:"ಇದು ಶೈಕ್ಷಣಿಕ ಮಾರ್ಗದರ್ಶನ ಮಾತ್ರ. ಪ್ರಯೋಗಾಲಯದ ಮಣ್ಣಿನ ವರದಿ ಅಥವಾ ನಿಖರ ರಸಗೊಬ್ಬರ ಪ್ರಮಾಣವಲ್ಲ."
 }
 };
 
-let language=localStorage.getItem("cropwise-language")||"en";
-if(!["en","kn"].includes(language))language="en";
-let latest=null;
+const cropNames = {
+"Rice":"ಭತ್ತ",
+"Ragi":"ರಾಗಿ",
+"Maize":"ಮೆಕ್ಕೆಜೋಳ",
+"Groundnut":"ಶೇಂಗಾ",
+"Cotton":"ಹತ್ತಿ",
+"Tur Dal":"ತೊಗರಿ",
+"Tomato":"ಟೊಮೇಟೊ",
+"Chilli":"ಮೆಣಸಿನಕಾಯಿ",
+"Green Gram":"ಹೆಸರುಕಾಳು",
+"Sugarcane":"ಕಬ್ಬು"
+};
 
-const $=id=>document.getElementById(id);
-const tr=()=>translations[language];
+const soilNames = {
+"Red Soil":"ಕೆಂಪು ಮಣ್ಣು",
+"Black Soil":"ಕಪ್ಪು ಮಣ್ಣು",
+"Alluvial Soil":"ಮೆಕ್ಕಲು ಮಣ್ಣು",
+"Laterite Soil":"ಲ್ಯಾಟರೈಟ್ ಮಣ್ಣು",
+"Sandy Soil":"ಮರಳು ಮಣ್ಣು",
+"Clay Soil":"ಜೇಡಿ ಮಣ್ಣು"
+};
 
-function populateSelects(){
- const x=tr();
- $("crop").innerHTML=Object.entries(cropData).map(([id,c])=>`<option value="${id}">${language==="kn"?c.kn:c.en}</option>`).join("");
- $("soil").innerHTML=Object.entries(x.soils).map(([id,name])=>`<option value="${id}">${name}</option>`).join("");
- $("stage").innerHTML=Object.entries(x.stages).map(([id,name])=>`<option value="${id}">${name}</option>`).join("");
+const stageNames = {
+"Seedling":"ಸಸಿ / ಆರಂಭಿಕ ಬೆಳವಣಿಗೆ",
+"Vegetative":"ಸಸ್ಯ ಬೆಳವಣಿಗೆ",
+"Flowering":"ಹೂ ಬಿಡುವ ಹಂತ",
+"Fruiting":"ಹಣ್ಣು / ಧಾನ್ಯ ರಚನೆ",
+"Maturity":"ಪಕ್ವ ಹಂತ"
+};
+
+const cropData = {
+"Rice":"Rice nutrient management should consider soil fertility, water management and crop stage.",
+"Ragi":"Ragi benefits from balanced nutrient management and healthy root development.",
+"Maize":"Maize needs balanced nutrients to support strong vegetative growth and cob development.",
+"Groundnut":"Groundnut nutrient management should consider soil conditions and healthy pod development.",
+"Cotton":"Cotton requires balanced nutrition for vegetative growth, flowering and boll development.",
+"Tur Dal":"Tur Dal benefits from appropriate soil fertility and good root development.",
+"Tomato":"Tomato needs balanced nutrient management for healthy foliage, flowering and fruit development.",
+"Chilli":"Chilli nutrient management should support healthy growth, flowering and fruit development.",
+"Green Gram":"Green Gram benefits from suitable soil conditions and balanced crop nutrition.",
+"Sugarcane":"Sugarcane requires planned nutrient management throughout its long growth period."
+};
+
+const stageAdvice = {
+"Seedling":[
+"Focus on healthy establishment and root development.",
+"Avoid excessive fertilizer application near young roots.",
+"Use well-decomposed organic matter where suitable."
+],
+"Vegetative":[
+"Support healthy leaf and stem development through balanced nutrient management.",
+"Observe leaf colour and overall plant growth regularly.",
+"Maintain suitable soil moisture and avoid unnecessary nutrient losses."
+],
+"Flowering":[
+"Maintain balanced crop nutrition during flowering.",
+"Avoid unnecessary fertilizer application that may disturb crop development.",
+"Monitor plant health and follow locally recommended practices."
+],
+"Fruiting":[
+"Maintain suitable nutrition during fruit or grain development.",
+"Observe crop health and manage water consistently.",
+"Follow crop-specific recommendations from local agricultural experts."
+],
+"Maturity":[
+"Avoid unnecessary late fertilizer applications.",
+"Monitor crop maturity and maintain appropriate field management.",
+"Plan nutrient management for the next cropping cycle."
+]
+};
+
+let latestReport = null;
+
+function currentLanguage(){
+return document.getElementById("language").value;
 }
 
-function renderCrops(){
- const search=$("cropSearch").value.trim().toLowerCase();
- const list=Object.entries(cropData).filter(([id,c])=>c.en.toLowerCase().includes(search)||c.kn.includes(search));
- $("cropGrid").innerHTML=list.length?list.map(([id,c])=>`
- <article class="crop-card">
- <div class="icon">${({rice:"🌾",ragi:"🌿",maize:"🌽",groundnut:"🥜",cotton:"☁️",tur:"🫘",tomato:"🍅",chilli:"🌶️",greengram:"🫛",sugarcane:"🎋"})[id]}</div>
- <h3>${language==="kn"?c.kn:c.en}</h3><p>${language==="kn"?c.knNote:c.enNote}</p>
- </article>`).join(""):`<p class="empty">${tr().emptySearch}</p>`;
-}
-
-function renderTable(){
- $("practiceTable").innerHTML=tr().tableRows.map(row=>`<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td></tr>`).join("");
-}
-
-function renderHistory(){
- let history=[];
- try{history=JSON.parse(localStorage.getItem("cropwise-fertilizer-history")||"[]")}catch(e){}
- if(!history.length){$("historyList").innerHTML=`<p class="empty">${tr().empty}</p>`;return}
- $("historyList").innerHTML=history.map(item=>{
-  const c=cropData[item.crop];if(!c)return "";
-  return `<div class="history-item"><strong>${language==="kn"?c.kn:c.en}</strong><br>${tr().soilLabel}: ${tr().soils[item.soil]}<br>${tr().stageLabel}: ${tr().stages[item.stage]}<br>${new Date(item.date).toLocaleDateString()}<br><button class="secondary" style="margin-top:8px" onclick="deleteHistory(${Number(item.id)})">${tr().delete}</button></div>`;
- }).join("");
-}
-
-function generateGuidance(event){
- event.preventDefault();
- const crop=$("crop").value,soil=$("soil").value,stage=$("stage").value,x=tr(),c=cropData[crop];
- if(!c||!x.soils[soil]||!x.stages[stage]){alert(x.validation);return}
- latest={crop,soil,stage,date:new Date().toISOString()};
- const cropNote=language==="kn"?c.knNote:c.enNote;
- $("resultIntro").textContent=x.intro+" "+(language==="kn"?c.kn:c.en)+". "+cropNote;
- $("recommendationList").innerHTML=`<li>${x.stagesAdvice[stage]}</li>${x.advice.map(item=>`<li>${item}</li>`).join("")}`;
- $("result").style.display="block";
- $("pdfStatus").textContent="";
- $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
-}
-
-function saveGuidance(){
- if(!latest)return;
- let history=[];
- try{history=JSON.parse(localStorage.getItem("cropwise-fertilizer-history")||"[]")}catch(e){}
- history.unshift({...latest,id:Date.now()});
- localStorage.setItem("cropwise-fertilizer-history",JSON.stringify(history.slice(0,30)));
- renderHistory();
- alert(tr().saved);
-}
-
-function deleteHistory(id){
- let history=[];
- try{history=JSON.parse(localStorage.getItem("cropwise-fertilizer-history")||"[]")}catch(e){}
- history=history.filter(item=>item.id!==id);
- localStorage.setItem("cropwise-fertilizer-history",JSON.stringify(history));
- renderHistory();
-}
-
-/* WORKING PDF DOWNLOAD FUNCTION */
-async function downloadPDF(){
- if(!latest){alert(tr().validation);return}
-
- if(typeof html2pdf==="undefined"){
-  $("pdfStatus").textContent=tr().pdfError;
-  alert(tr().pdfError);
-  return;
- }
-
- const x=tr(),c=cropData[latest.crop];
- const crop=language==="kn"?c.kn:c.en;
- const soil=x.soils[latest.soil];
- const stage=x.stages[latest.stage];
- const date=new Date(latest.date).toLocaleDateString(language==="kn"?"kn-IN":"en-IN",{day:"2-digit",month:"long",year:"numeric"});
-
- const report=$("pdfReport");
-
- report.innerHTML=`
-  <div class="pdf-brand">🌱 CROPWISE | SMART AGRICULTURE PLATFORM</div>
-  <h1>${x.result}</h1>
-  <p>Empowering Farmers with Data-Driven Decisions</p>
-  <p><strong>${language==="kn"?"ವರದಿ ದಿನಾಂಕ":"Report Date"}:</strong> ${date}</p>
-  <hr style="margin:20px 0;border:0;border-top:2px solid #176b4b">
-  <h2>${language==="kn"?"ಬೆಳೆ ವಿವರಗಳು":"Crop Details"}</h2>
-  <p><strong>${x.cropLabel}:</strong> ${crop}</p>
-  <p><strong>${x.soilLabel}:</strong> ${soil}</p>
-  <p><strong>${x.stageLabel}:</strong> ${stage}</p>
-  <h2>${language==="kn"?"ಸಾಮಾನ್ಯ ಮಾರ್ಗದರ್ಶನ":"General Guidance"}</h2>
-  <p>${x.intro} ${crop}. ${language==="kn"?c.knNote:c.enNote}</p>
-  <h2>${x.recommendation}</h2>
-  <ul>
-   <li>${x.stagesAdvice[latest.stage]}</li>
-   ${x.advice.map(item=>`<li>${item}</li>`).join("")}
-  </ul>
-  <h2>${language==="kn"?"ಮುಖ್ಯ ಸೂಚನೆ":"Important Disclaimer"}</h2>
-  <p>${x.notice}</p>
-  <div class="pdf-footer">CROPWISE — Smart Agriculture & Crop Intelligence Platform<br>Generated electronically by the CROPWISE Fertilizer Awareness Module.</div>
- `;
-
- const button=$("downloadReport");
- button.disabled=true;
- button.textContent="⏳ "+x.pdfWorking;
- $("pdfStatus").textContent=x.pdfWorking;
-
- const options={
-  margin:[12,12,15,12],
-  filename:"CROPWISE_Fertilizer_Report_"+latest.crop+"_"+Date.now()+".pdf",
-  image:{type:"jpeg",quality:0.98},
-  html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",logging:false},
-  jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
-  pagebreak:{mode:["avoid-all","css","legacy"]}
- };
-
- try{
-  await html2pdf().set(options).from(report).save();
-  $("pdfStatus").textContent=x.pdfSuccess;
- }catch(error){
-  console.error("PDF generation error:",error);
-  $("pdfStatus").textContent=x.pdfError;
-  alert(x.pdfError);
- }finally{
-  button.disabled=false;
-  button.textContent=x.download;
- }
+function t(key){
+return translations[currentLanguage()][key];
 }
 
 function applyLanguage(){
- const x=tr();
- const map={
-  pageTitle:"title",pageSubtitle:"subtitle",heroTitle:"heroTitle",heroText:"heroText",
-  nutrientTitle:"nutrient",nitrogenTitle:"n",phosphorusTitle:"p",potassiumTitle:"k",
-  nitrogenText:"nText",phosphorusText:"pText",potassiumText:"kText",
-  nitrogenTag:"nTag",phosphorusTag:"pTag",potassiumTag:"kTag",
-  typeTitle:"types",organicTitle:"organic",inorganicTitle:"inorganic",bioTitle:"bio",
-  organicText:"organicText",inorganicText:"inorganicText",bioText:"bioText",
-  calculatorTitle:"calculator",calculatorDescription:"description",
-  cropLabel:"crop",soilLabel:"soil",stageLabel:"stage",
-  generate:"generate",resultHeading:"result",recommendationHeading:"recommendation",
-  saveResult:"save",downloadReport:"download",cropGuideTitle:"cropGuide",
-  deficiencyTitle:"deficiency",nDefTitle:"nDef",pDefTitle:"pDef",kDefTitle:"kDef",
-  nDefText:"nDefText",pDefText:"pDefText",kDefText:"kDefText",
-  deficiencyWarning:"warning",tableTitle:"table",thPractice:"practice",
-  thPurpose:"purpose",thBenefit:"benefit",historyTitle:"history",home:"home",footer:"footer"
- };
- Object.entries(map).forEach(([id,key])=>{if($(id))$(id).textContent=x[key]});
- $("notice").innerHTML="<strong>"+x.notice.split(":")[0]+":</strong>"+x.notice.substring(x.notice.indexOf(":")+1);
- $("cropSearch").placeholder=x.search;
- populateSelects();renderCrops();renderTable();renderHistory();
+const lang=currentLanguage();
 
- if(latest){
-  const c=cropData[latest.crop];
-  $("resultIntro").textContent=x.intro+" "+(language==="kn"?c.kn:c.en)+". "+(language==="kn"?c.knNote:c.enNote);
-  $("recommendationList").innerHTML=`<li>${x.stagesAdvice[latest.stage]}</li>${x.advice.map(item=>`<li>${item}</li>`).join("")}`;
- }
+document.documentElement.lang=lang;
+
+const ids=[
+"heroTitle","heroDescription","formTitle",
+"cropLabel","soilLabel","stageLabel","farmLabel",
+"reportTitle","cropMeta","soilMeta","stageMeta","farmMeta",
+"introHeading","recommendationHeading","disclaimerTitle",
+"disclaimerText","nutrientTitle","historyTitle"
+];
+
+ids.forEach(id=>{
+const el=document.getElementById(id);
+if(el) el.textContent=t(id);
+});
+
+document.getElementById("generateButton").textContent=t("generate");
+document.getElementById("downloadButton").textContent=t("download");
+document.getElementById("saveButton").textContent=t("save");
+
+if(latestReport){
+renderReport(latestReport);
+}
+renderHistory();
 }
 
-$("guideForm").addEventListener("submit",generateGuidance);
-$("saveResult").addEventListener("click",saveGuidance);
-$("downloadReport").addEventListener("click",downloadPDF);
-$("cropSearch").addEventListener("input",renderCrops);
+function makeRecommendations(crop,soil,stage){
 
-$("language").value=language;
-$("language").addEventListener("change",e=>{
- language=e.target.value;
- localStorage.setItem("cropwise-language",language);
- applyLanguage();
+const list=[...stageAdvice[stage]];
+
+list.push("Obtain a soil test before selecting fertilizer products or quantities.");
+list.push("Use well-decomposed farmyard manure or compost where suitable.");
+list.push("Follow locally recommended nutrient practices for "+crop+".");
+list.push("Store fertilizers safely, away from children, animals, food and water sources.");
+
+if(soil==="Sandy Soil"){
+list.push("Sandy soils may require careful nutrient and water management because nutrients can leach more easily.");
+}
+
+if(soil==="Black Soil"){
+list.push("Monitor drainage and soil moisture, especially during periods of heavy rainfall.");
+}
+
+if(soil==="Red Soil" || soil==="Laterite Soil"){
+list.push("Check soil organic matter and nutrient status through a laboratory soil test.");
+}
+
+return list;
+}
+
+function generateGuidance(event){
+event.preventDefault();
+
+const crop=document.getElementById("crop").value;
+const soil=document.getElementById("soil").value;
+const stage=document.getElementById("stage").value;
+const farm=document.getElementById("farm").value.trim();
+
+if(!crop || !soil || !stage){
+alert(t("missing"));
+return;
+}
+
+latestReport={
+crop,
+soil,
+stage,
+farm,
+date:new Date().toLocaleDateString(),
+intro:cropData[crop],
+recommendations:makeRecommendations(crop,soil,stage)
+};
+
+renderReport(latestReport);
+
+document.getElementById("result").style.display="block";
+document.getElementById("statusMessage").textContent=t("success");
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth",
+block:"start"
 });
+}
+
+function renderReport(report){
+
+const lang=currentLanguage();
+
+document.getElementById("reportTitle").textContent=t("reportTitle");
+document.getElementById("reportDate").textContent=
+t("date")+": "+report.date;
+
+document.getElementById("reportCrop").textContent=
+lang==="kn" ? (cropNames[report.crop] || report.crop) : report.crop;
+
+document.getElementById("reportSoil").textContent=
+lang==="kn" ? (soilNames[report.soil] || report.soil) : report.soil;
+
+document.getElementById("reportStage").textContent=
+lang==="kn" ? (stageNames[report.stage] || report.stage) : report.stage;
+
+document.getElementById("reportFarm").textContent=
+report.farm || t("location");
+
+document.getElementById("resultIntro").textContent=
+lang==="kn"
+? report.crop+" ಬೆಳೆಯ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಯಲ್ಲಿ ಮಣ್ಣಿನ ಫಲವತ್ತತೆ, ನೀರಿನ ನಿರ್ವಹಣೆ ಮತ್ತು ಬೆಳೆಯ ಹಂತವನ್ನು ಪರಿಗಣಿಸಬೇಕು."
+:report.intro;
+
+const list=document.getElementById("recommendationList");
+list.innerHTML="";
+
+report.recommendations.forEach(item=>{
+const li=document.createElement("li");
+li.textContent=lang==="kn"
+? translateAdvice(item)
+:item;
+list.appendChild(li);
+});
+}
+
+function translateAdvice(text){
+
+const map={
+"Focus on healthy establishment and root development.":"ಆರೋಗ್ಯಕರ ಆರಂಭ ಮತ್ತು ಬೇರುಗಳ ಬೆಳವಣಿಗೆಗೆ ಗಮನ ಕೊಡಿ.",
+"Avoid excessive fertilizer application near young roots.":"ಎಳೆಯ ಬೇರುಗಳ ಬಳಿ ಅತಿಯಾದ ರಸಗೊಬ್ಬರ ಬಳಸಬೇಡಿ.",
+"Use well-decomposed organic matter where suitable.":"ಸೂಕ್ತವಾಗಿದ್ದಲ್ಲಿ ಚೆನ್ನಾಗಿ ಕೊಳೆತ ಸಾವಯವ ಗೊಬ್ಬರ ಬಳಸಿ.",
+"Support healthy leaf and stem development through balanced nutrient management.":"ಸಮತೋಲಿತ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಯಿಂದ ಎಲೆ ಮತ್ತು ಕಾಂಡದ ಬೆಳವಣಿಗೆಗೆ ಬೆಂಬಲ ನೀಡಿ.",
+"Observe leaf colour and overall plant growth regularly.":"ಎಲೆಗಳ ಬಣ್ಣ ಮತ್ತು ಸಸ್ಯದ ಬೆಳವಣಿಗೆಯನ್ನು ನಿಯಮಿತವಾಗಿ ಗಮನಿಸಿ.",
+"Maintain suitable soil moisture and avoid unnecessary nutrient losses.":"ಮಣ್ಣಿನ ತೇವಾಂಶ ಕಾಪಾಡಿ ಮತ್ತು ಪೋಷಕಾಂಶ ನಷ್ಟವನ್ನು ತಪ್ಪಿಸಿ.",
+"Maintain balanced crop nutrition during flowering.":"ಹೂ ಬಿಡುವ ಹಂತದಲ್ಲಿ ಸಮತೋಲಿತ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆ ಮಾಡಿ.",
+"Avoid unnecessary fertilizer application that may disturb crop development.":"ಬೆಳೆಯ ಬೆಳವಣಿಗೆಗೆ ತೊಂದರೆ ಉಂಟುಮಾಡುವ ಅನಗತ್ಯ ಗೊಬ್ಬರ ಬಳಕೆಯನ್ನು ತಪ್ಪಿಸಿ.",
+"Monitor plant health and follow locally recommended practices.":"ಸಸ್ಯದ ಆರೋಗ್ಯವನ್ನು ಗಮನಿಸಿ ಸ್ಥಳೀಯ ಶಿಫಾರಸುಗಳನ್ನು ಅನುಸರಿಸಿ.",
+"Maintain suitable nutrition during fruit or grain development.":"ಹಣ್ಣು ಅಥವಾ ಧಾನ್ಯ ಬೆಳವಣಿಗೆಯ ಸಮಯದಲ್ಲಿ ಸೂಕ್ತ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆ ಮಾಡಿ.",
+"Observe crop health and manage water consistently.":"ಬೆಳೆಯ ಆರೋಗ್ಯವನ್ನು ಗಮನಿಸಿ ನೀರಿನ ನಿರ್ವಹಣೆ ಮಾಡಿ.",
+"Follow crop-specific recommendations from local agricultural experts.":"ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರ ಬೆಳೆ-ನಿರ್ದಿಷ್ಟ ಸಲಹೆಗಳನ್ನು ಅನುಸರಿಸಿ.",
+"Avoid unnecessary late fertilizer applications.":"ಕೊನೆಯ ಹಂತದಲ್ಲಿ ಅನಗತ್ಯ ಗೊಬ್ಬರ ಬಳಕೆಯನ್ನು ತಪ್ಪಿಸಿ.",
+"Monitor crop maturity and maintain appropriate field management.":"ಬೆಳೆಯ ಪಕ್ವತೆಯನ್ನು ಗಮನಿಸಿ ಸೂಕ್ತ ಹೊಲ ನಿರ್ವಹಣೆ ಮಾಡಿ.",
+"Plan nutrient management for the next cropping cycle.":"ಮುಂದಿನ ಬೆಳೆ ಚಕ್ರಕ್ಕೆ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆಯನ್ನು ಯೋಜಿಸಿ.",
+"Obtain a soil test before selecting fertilizer products or quantities.":"ಗೊಬ್ಬರದ ವಿಧ ಮತ್ತು ಪ್ರಮಾಣ ಆಯ್ಕೆ ಮಾಡುವ ಮೊದಲು ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ.",
+"Follow locally recommended nutrient practices for "+(latestReport?.crop || "the crop")+".":"ಸ್ಥಳೀಯ ಕೃಷಿ ಇಲಾಖೆಯ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆ ಸಲಹೆಗಳನ್ನು ಅನುಸರಿಸಿ."
+};
+
+return map[text] || "ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರ ಸಲಹೆಯ ಆಧಾರದ ಮೇಲೆ ಪೋಷಕಾಂಶ ನಿರ್ವಹಣೆ ಮಾಡಿ.";
+}
+
+async function downloadPDF(){
+
+if(!latestReport){
+alert(t("missing"));
+return;
+}
+
+const button=document.getElementById("downloadButton");
+const status=document.getElementById("statusMessage");
+
+button.disabled=true;
+status.textContent=t("downloadStart");
+
+try{
+
+if(typeof window.html2pdf!=="function"){
+throw new Error("PDF library unavailable");
+}
+
+const lang=currentLanguage();
+const report=latestReport;
+
+const wrapper=document.createElement("div");
+
+wrapper.style.cssText=`
+width:180mm;
+padding:12mm;
+background:#ffffff;
+color:#183b2a;
+font-family:Arial,sans-serif;
+font-size:12px;
+line-height:1.7;
+`;
+
+const title=document.createElement("h1");
+title.textContent="CROPWISE";
+title.style.cssText="color:#166534;font-size:27px;margin-bottom:4px";
+wrapper.appendChild(title);
+
+const subtitle=document.createElement("p");
+subtitle.textContent=lang==="kn"
+?"ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಮತ್ತು ಬೆಳೆ ಬುದ್ಧಿವಂತಿಕೆ ವೇದಿಕೆ"
+:"Smart Agriculture & Crop Intelligence Platform";
+wrapper.appendChild(subtitle);
+
+const line=document.createElement("hr");
+line.style.cssText="margin:15px 0;border:0;border-top:2px solid #166534";
+wrapper.appendChild(line);
+
+const heading=document.createElement("h2");
+heading.textContent=t("reportTitle");
+heading.style.cssText="color:#14532d;margin-bottom:10px";
+wrapper.appendChild(heading);
+
+const date=document.createElement("p");
+date.textContent=t("date")+": "+report.date;
+wrapper.appendChild(date);
+
+const details=document.createElement("div");
+details.style.cssText="background:#f0f8f1;padding:14px;margin:15px 0;border-radius:8px";
+
+const values=[
+[t("cropMeta"),lang==="kn"?(cropNames[report.crop]||report.crop):report.crop],
+[t("soilMeta"),lang==="kn"?(soilNames[report.soil]||report.soil):report.soil],
+[t("stageMeta"),lang==="kn"?(stageNames[report.stage]||report.stage):report.stage],
+[t("farmMeta"),report.farm||t("location")]
+];
+
+values.forEach(([label,value])=>{
+const p=document.createElement("p");
+const strong=document.createElement("strong");
+strong.textContent=label+" ";
+p.appendChild(strong);
+p.appendChild(document.createTextNode(value));
+details.appendChild(p);
+});
+
+wrapper.appendChild(details);
+
+const introTitle=document.createElement("h3");
+introTitle.textContent=t("introHeading");
+introTitle.style.cssText="color:#166534;margin:15px 0 7px";
+wrapper.appendChild(introTitle);
+
+const intro=document.createElement("p");
+intro.textContent=document.getElementById("resultIntro").textContent;
+wrapper.appendChild(intro);
+
+const recommendationTitle=document.createElement("h3");
+recommendationTitle.textContent=t("recommendationHeading");
+recommendationTitle.style.cssText="color:#166534;margin:18px 0 8px";
+wrapper.appendChild(recommendationTitle);
+
+const list=document.createElement("ol");
+list.style.cssText="padding-left:22px";
+
+document.querySelectorAll("#recommendationList li").forEach(item=>{
+const li=document.createElement("li");
+li.textContent=item.textContent;
+li.style.marginBottom="8px";
+list.appendChild(li);
+});
+
+wrapper.appendChild(list);
+
+const note=document.createElement("div");
+note.style.cssText="background:#fff8e7;padding:12px;margin-top:20px;border-left:4px solid #e0a52b";
+
+const noteHeading=document.createElement("strong");
+noteHeading.textContent=t("disclaimerTitle");
+note.appendChild(noteHeading);
+
+const noteText=document.createElement("p");
+noteText.textContent=t("disclaimerText");
+note.appendChild(noteText);
+
+wrapper.appendChild(note);
+
+const footer=document.createElement("p");
+footer.textContent="CROPWISE | "+t("disclaimer");
+footer.style.cssText="margin-top:25px;font-size:10px;color:#64756a";
+wrapper.appendChild(footer);
+
+document.body.appendChild(wrapper);
+
+const safeCrop=report.crop.replace(/[^a-z0-9]/gi,"_");
+
+await window.html2pdf()
+.set({
+margin:10,
+filename:"CROPWISE_Fertilizer_Report_"+safeCrop+".pdf",
+image:{type:"jpeg",quality:0.98},
+html2canvas:{
+scale:2,
+useCORS:true,
+backgroundColor:"#ffffff",
+logging:false
+},
+jsPDF:{
+unit:"mm",
+format:"a4",
+orientation:"portrait"
+},
+pagebreak:{mode:["avoid-all","css","legacy"]}
+})
+.from(wrapper)
+.save();
+
+wrapper.remove();
+
+status.textContent=lang==="kn"
+?"PDF ವರದಿ ಯಶಸ್ವಿಯಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ."
+:"PDF report downloaded successfully.";
+
+}catch(error){
+
+console.error("PDF generation error:",error);
+
+status.textContent=t("downloadError");
+
+alert(
+"PDF generation could not finish.\n\n"+
+"Check your internet connection and try again."
+);
+
+}finally{
+button.disabled=false;
+}
+}
+
+function saveGuidance(){
+
+if(!latestReport){
+alert(t("missing"));
+return;
+}
+
+const key="cropwise-fertilizer-history";
+
+let history=[];
+
+try{
+history=JSON.parse(localStorage.getItem(key)||"[]");
+if(!Array.isArray(history))history=[];
+}catch(e){
+history=[];
+}
+
+history.unshift({
+...latestReport,
+id:Date.now()
+});
+
+localStorage.setItem(key,JSON.stringify(history.slice(0,50)));
+
+document.getElementById("statusMessage").textContent=t("saved");
+
+renderHistory();
+}
+
+function renderHistory(){
+
+const container=document.getElementById("historyList");
+const key="cropwise-fertilizer-history";
+
+let history=[];
+
+try{
+history=JSON.parse(localStorage.getItem(key)||"[]");
+if(!Array.isArray(history))history=[];
+}catch(e){
+history=[];
+}
+
+container.innerHTML="";
+
+if(history.length===0){
+container.textContent=t("noHistory");
+return;
+}
+
+history.forEach(item=>{
+
+const div=document.createElement("div");
+div.className="history-item";
+
+const title=document.createElement("strong");
+title.textContent=item.crop+" | "+item.date;
+
+const details=document.createElement("p");
+details.textContent=item.soil+" | "+item.stage;
+
+const del=document.createElement("button");
+del.textContent="Delete";
+del.onclick=()=>{
+const updated=history.filter(x=>x.id!==item.id);
+localStorage.setItem(key,JSON.stringify(updated));
+renderHistory();
+};
+
+div.append(title,details,del);
+container.appendChild(div);
+});
+}
+
+document.getElementById("guideForm")
+.addEventListener("submit",generateGuidance);
+
+document.getElementById("downloadButton")
+.addEventListener("click",downloadPDF);
+
+document.getElementById("saveButton")
+.addEventListener("click",saveGuidance);
+
+document.getElementById("language")
+.addEventListener("change",applyLanguage);
 
 applyLanguage();
 </script>
+
 </body>
 </html>
