@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CROPWISE | Farmer Learning Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --green:#14532d;
+    --light:#eaf6ed;
+    --accent:#22a45a;
+    --text:#183b2a;
+    --muted:#64756a;
+    --white:#ffffff;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f8f4;
+    color:var(--text);
+}
+
+header{
+    background:var(--green);
+    color:white;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo h1{
+    font-size:25px;
+}
+
+.logo p{
+    font-size:12px;
+    margin-top:5px;
+    color:#d7f5df;
+}
+
+nav{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover{
+    color:#a7f3bd;
+}
+
+.language{
+    padding:10px;
+    border-radius:8px;
+    border:none;
+}
+
+.hero{
+    background:linear-gradient(120deg,#14532d,#24965a);
+    color:white;
+    padding:65px 7%;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero h2{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    line-height:1.8;
+    color:#e0f5e6;
+    max-width:700px;
+}
+
+.hero-badge{
+    display:inline-block;
+    background:#ffffff20;
+    padding:9px 15px;
+    border-radius:30px;
+    margin-bottom:18px;
+    font-size:13px;
+}
+
+.container{
+    max-width:1200px;
+    margin:35px auto;
+    padding:0 20px;
+}
+
+.section-heading{
+    margin-bottom:23px;
+}
+
+.section-heading h2{
+    font-size:25px;
+    color:var(--green);
+    margin-bottom:8px;
+}
+
+.section-heading p{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+    margin-bottom:35px;
+}
+
+.stat-card{
+    background:white;
+    padding:22px;
+    border-radius:14px;
+    box-shadow:0 4px 15px #00000008;
+    text-align:center;
+}
+
+.stat-card h3{
+    color:var(--green);
+    font-size:25px;
+    margin-bottom:7px;
+}
+
+.stat-card p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.controls{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.controls input,
+.controls select{
+    padding:13px;
+    border:1px solid #d3e1d6;
+    border-radius:9px;
+    background:white;
+    font-size:14px;
+}
+
+.controls input{
+    flex:1;
+    min-width:200px;
+}
+
+.controls select{
+    min-width:150px;
+}
+
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.video-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #00000009;
+    transition:.25s;
+    border:1px solid #e5eee7;
+}
+
+.video-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px #00000012;
+}
+
+.thumbnail{
+    height:165px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    background:linear-gradient(135deg,#14532d,#36a568);
+    color:white;
+}
+
+.thumbnail .icon{
+    font-size:60px;
+}
+
+.play{
+    position:absolute;
+    bottom:13px;
+    right:15px;
+    background:white;
+    color:#d90000;
+    border-radius:50%;
+    width:43px;
+    height:43px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+}
+
+.category-tag{
+    display:inline-block;
+    background:#e6f5e9;
+    color:#166534;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.video-info{
+    padding:20px;
+}
+
+.video-info h3{
+    font-size:17px;
+    margin-bottom:10px;
+    line-height:1.4;
+}
+
+.video-info p{
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.6;
+    min-height:42px;
+}
+
+.watch-button{
+    display:block;
+    text-align:center;
+    background:#d92323;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:8px;
+    margin-top:17px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.watch-button:hover{
+    background:#ad1111;
+}
+
+.empty{
+    display:none;
+    text-align:center;
+    padding:35px;
+    background:white;
+    border-radius:12px;
+    color:var(--muted);
+}
+
+.official{
+    margin-top:45px;
+}
+
+.channel-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.channel{
+    background:white;
+    padding:20px;
+    border-radius:13px;
+    border:1px solid #e2ece4;
+}
+
+.channel h3{
+    color:var(--green);
+    margin-bottom:9px;
+    font-size:17px;
+}
+
+.channel p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+    margin-bottom:14px;
+}
+
+.channel a{
+    color:#15803d;
+    font-weight:bold;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.tip{
+    background:#e7f5e9;
+    border-left:5px solid #219653;
+    padding:20px;
+    border-radius:10px;
+    margin-top:35px;
+    line-height:1.7;
+    font-size:14px;
+}
+
+footer{
+    background:#103c25;
+    color:white;
+    padding:27px;
+    text-align:center;
+    margin-top:50px;
+    font-size:13px;
+}
+
+@media(max-width:850px){
+    .video-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+    .channel-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px){
+    .hero h2{
+        font-size:28px;
+    }
+    .video-grid,
+    .channel-grid,
+    .stats{
+        grid-template-columns:1fr;
+    }
+    header{
+        align-items:flex-start;
+    }
+    nav{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h1>🌱 CROPWISE</h1>
+        <p>Smart Agriculture & Crop Intelligence Platform</p>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="recommendation.html">Crop Recommendation</a>
+        <a href="weather.html">Weather</a>
+        <a href="soil-analysis.html">Soil Analysis</a>
+    </nav>
+
+    <select class="language" id="language">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+    </select>
+
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="hero-badge" id="badge">
+            🎓 LEARN • GROW • PROSPER
+        </span>
+
+        <h2 id="heroTitle">Farmer Learning Hub</h2>
+
+        <p id="heroText">
+            Discover useful agricultural tutorials, modern farming
+            techniques and expert guidance. Learn through educational
+            videos available on YouTube in Kannada and English.
+        </p>
+
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>🌾 10+</h3>
+            <p id="stat1">Agricultural Learning Topics</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>🇮🇳 2</h3>
+            <p id="stat2">Supported Languages</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>▶️ YouTube</h3>
+            <p id="stat3">External Video Learning</p>
+        </div>
+
+    </section>
+
+    <section>
+
+        <div class="section-heading">
+            <h2 id="videoHeading">Explore Agricultural Videos</h2>
+            <p id="videoDescription">
+                Select a topic and watch educational videos directly on YouTube.
+            </p>
+        </div>
+
+        <div class="controls">
+
+            <input
+                type="search"
+                id="search"
+                placeholder="🔍 Search farming topics..."
+            >
+
+            <select id="category">
+                <option value="all">All Categories</option>
+                <option value="crop">Crop Cultivation</option>
+                <option value="soil">Soil Management</option>
+                <option value="water">Water Management</option>
+                <option value="fertilizer">Fertilizer Guide</option>
+                <option value="pest">Pest Management</option>
+                <option value="modern">Modern Farming</option>
+                <option value="weather">Weather & Climate</option>
+                <option value="schemes">Government Schemes</option>
+            </select>
+
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+
+        <div class="empty" id="empty">
+            No matching topics found. Try another search.
+        </div>
+
+    </section>
+
+    <section class="official">
+
+        <div class="section-heading">
+            <h2 id="officialHeading">Trusted Agricultural Channels</h2>
+            <p id="officialDescription">
+                Explore agricultural information from research institutions
+                and agricultural education channels.
+            </p>
+        </div>
+
+        <div class="channel-grid">
+
+            <div class="channel">
+                <h3>🏛️ ICAR India</h3>
+                <p>
+                    Indian Council of Agricultural Research.
+                    Explore agricultural research, technologies and education.
+                </p>
+                <a href="https://www.youtube.com/@icarindia"
+                   target="_blank" rel="noopener">
+                    Visit YouTube Channel ↗
+                </a>
+            </div>
+
+            <div class="channel">
+                <h3>📺 DD Kisan</h3>
+                <p>
+                    Agricultural programmes, farmer education,
+                    weather information and farming-related updates.
+                </p>
+                <a href="https://www.youtube.com/results?search_query=DD+Kisan+official"
+                   target="_blank" rel="noopener">
+                    Watch on YouTube ↗
+                </a>
+            </div>
+
+            <div class="channel">
+                <h3>🎓 UAS Bengaluru</h3>
+                <p>
+                    Agricultural education, research and extension
+                    resources from the University of Agricultural Sciences.
+                </p>
+                <a href="https://www.youtube.com/channel/UCT3_lfb8uL8gXMJtckT3Bq"
+                   target="_blank" rel="noopener">
+                    Visit YouTube Channel ↗
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="tip">
+        <strong id="tipTitle">💡 Farmer Learning Tip</strong>
+        <p id="tipText">
+            Always verify fertilizer quantities, pesticide recommendations
+            and crop protection methods with your local Krishi Vigyan Kendra
+            or agricultural officer before applying them.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 CROPWISE | Empowering Farmers with Data-Driven Decisions.
+</footer>
+
+<script>
+
+const videos = [
+
+{
+title:"Rice Cultivation Techniques",
+kn:"ಭತ್ತದ ಕೃಷಿ ವಿಧಾನಗಳು",
+category:"crop",
+icon:"🌾",
+description:"Learn about paddy cultivation, planting and crop management.",
+query:"rice paddy cultivation training India Kannada"
+},
+
+{
+title:"Ragi Cultivation Guide",
+kn:"ರಾಗಿ ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿ",
+category:"crop",
+icon:"🌱",
+description:"Explore improved practices for ragi cultivation.",
+query:"ragi cultivation farming Karnataka Kannada"
+},
+
+{
+title:"Maize Farming Techniques",
+kn:"ಮೆಕ್ಕೆಜೋಳ ಕೃಷಿ ವಿಧಾನಗಳು",
+category:"crop",
+icon:"🌽",
+description:"Understand maize planting and crop management.",
+query:"maize cultivation techniques India Kannada"
+},
+
+{
+title:"Soil Testing and Soil Health",
+kn:"ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ಆರೋಗ್ಯ",
+category:"soil",
+icon:"🧪",
+description:"Learn soil testing, pH and soil health management.",
+query:"soil testing soil health agriculture Kannada India"
+},
+
+{
+title:"Improving Soil Fertility",
+kn:"ಮಣ್ಣಿನ ಫಲವತ್ತತೆ ಹೆಚ್ಚಿಸುವುದು",
+category:"soil",
+icon:"🌍",
+description:"Discover methods to improve soil fertility.",
+query:"improve soil fertility organic farming Kannada"
+},
+
+{
+title:"Drip Irrigation Techniques",
+kn:"ಹನಿ ನೀರಾವರಿ ವಿಧಾನಗಳು",
+category:"water",
+icon:"💧",
+description:"Learn efficient irrigation and water-saving techniques.",
+query:"drip irrigation demonstration farmers Kannada"
+},
+
+{
+title:"Rainwater Harvesting for Farmers",
+kn:"ರೈತರಿಗೆ ಮಳೆನೀರು ಸಂಗ್ರಹಣೆ",
+category:"water",
+icon:"🌧️",
+description:"Understand rainwater harvesting and farm water conservation.",
+query:"rainwater harvesting agriculture farmers Kannada"
+},
+
+{
+title:"Understanding NPK Fertilizers",
+kn:"NPK ರಸಗೊಬ್ಬರಗಳ ಪರಿಚಯ",
+category:"fertilizer",
+icon:"🧴",
+description:"Understand nitrogen, phosphorus and potassium.",
+query:"NPK fertilizer explained farmers Kannada agriculture"
+},
+
+{
+title:"Organic Farming and Composting",
+kn:"ಸಾವಯವ ಕೃಷಿ ಮತ್ತು ಕಾಂಪೋಸ್ಟ್",
+category:"fertilizer",
+icon:"♻️",
+description:"Learn composting and responsible organic nutrient management.",
+query:"organic farming compost preparation Kannada"
+},
+
+{
+title:"Integrated Pest Management",
+kn:"ಸಮಗ್ರ ಕೀಟ ನಿರ್ವಹಣೆ",
+category:"pest",
+icon:"🐛",
+description:"Learn about monitoring and responsible pest management.",
+query:"integrated pest management agriculture Kannada India"
+},
+
+{
+title:"Crop Disease Identification",
+kn:"ಬೆಳೆ ರೋಗಗಳ ಗುರುತಿಸುವಿಕೆ",
+category:"pest",
+icon:"🍃",
+description:"Understand common crop diseases and prevention methods.",
+query:"crop disease identification prevention Karnataka Kannada"
+},
+
+{
+title:"Modern Smart Farming",
+kn:"ಆಧುನಿಕ ಸ್ಮಾರ್ಟ್ ಕೃಷಿ",
+category:"modern",
+icon:"🚜",
+description:"Explore agricultural technology and modern farming.",
+query:"modern smart farming technology India Kannada"
+},
+
+{
+title:"Agricultural Drone Technology",
+kn:"ಕೃಷಿ ಡ್ರೋನ್ ತಂತ್ರಜ್ಞಾನ",
+category:"modern",
+icon:"🛸",
+description:"Discover agricultural drone applications and technology.",
+query:"agricultural drone technology India farmers Kannada"
+},
+
+{
+title:"Weather Forecast for Farmers",
+kn:"ರೈತರಿಗಾಗಿ ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ",
+category:"weather",
+icon:"🌦️",
+description:"Understand weather information and agricultural planning.",
+query:"weather forecast agricultural advisory farmers Kannada IMD"
+},
+
+{
+title:"Government Schemes for Farmers",
+kn:"ರೈತರಿಗಾಗಿ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
+category:"schemes",
+icon:"🏛️",
+description:"Explore agricultural schemes and farmer support programmes.",
+query:"Karnataka government agriculture schemes farmers Kannada official"
+}
+
+];
+
+const translations = {
+
+en:{
+heroTitle:"Farmer Learning Hub",
+heroText:"Discover useful agricultural tutorials, modern farming techniques and expert guidance. Learn through educational videos available on YouTube in Kannada and English.",
+stat1:"Agricultural Learning Topics",
+stat2:"Supported Languages",
+stat3:"External Video Learning",
+videoHeading:"Explore Agricultural Videos",
+videoDescription:"Select a topic and watch educational videos directly on YouTube.",
+search:"🔍 Search farming topics...",
+all:"All Categories",
+officialHeading:"Trusted Agricultural Channels",
+officialDescription:"Explore agricultural information from research institutions and agricultural education channels.",
+tipTitle:"💡 Farmer Learning Tip",
+tipText:"Always verify fertilizer quantities, pesticide recommendations and crop protection methods with your local Krishi Vigyan Kendra or agricultural officer before applying them.",
+watch:"▶ Watch on YouTube",
+categories:{
+crop:"Crop Cultivation",
+soil:"Soil Management",
+water:"Water Management",
+fertilizer:"Fertilizer Guide",
+pest:"Pest Management",
+modern:"Modern Farming",
+weather:"Weather & Climate",
+schemes:"Government Schemes"
+}
+},
+
+kn:{
+heroTitle:"ರೈತರ ಕಲಿಕಾ ಕೇಂದ್ರ",
+heroText:"ಕೃಷಿ ಪಾಠಗಳು, ಆಧುನಿಕ ಕೃಷಿ ತಂತ್ರಗಳು ಮತ್ತು ತಜ್ಞರ ಮಾರ್ಗದರ್ಶನವನ್ನು ತಿಳಿಯಿರಿ. ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಭಾಷೆಗಳಲ್ಲಿ YouTube ಕೃಷಿ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಿ.",
+stat1:"ಕೃಷಿ ಕಲಿಕಾ ವಿಷಯಗಳು",
+stat2:"ಬೆಂಬಲಿತ ಭಾಷೆಗಳು",
+stat3:"YouTube ವೀಡಿಯೊ ಕಲಿಕೆ",
+videoHeading:"ಕೃಷಿ ವೀಡಿಯೊಗಳನ್ನು ಅನ್ವೇಷಿಸಿ",
+videoDescription:"ವಿಷಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು YouTube ನಲ್ಲಿ ಕೃಷಿ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಿ.",
+search:"🔍 ಕೃಷಿ ವಿಷಯಗಳನ್ನು ಹುಡುಕಿ...",
+all:"ಎಲ್ಲಾ ವಿಭಾಗಗಳು",
+officialHeading:"ವಿಶ್ವಾಸಾರ್ಹ ಕೃಷಿ ಚಾನೆಲ್‌ಗಳು",
+officialDescription:"ಕೃಷಿ ಸಂಶೋಧನಾ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಶಿಕ್ಷಣ ಚಾನೆಲ್‌ಗಳಿಂದ ಮಾಹಿತಿಯನ್ನು ಪಡೆಯಿರಿ.",
+tipTitle:"💡 ರೈತರಿಗೆ ಸಲಹೆ",
+tipText:"ರಸಗೊಬ್ಬರ ಪ್ರಮಾಣ, ಕೀಟನಾಶಕ ಮತ್ತು ಬೆಳೆ ರಕ್ಷಣಾ ವಿಧಾನಗಳನ್ನು ಅನುಸರಿಸುವ ಮೊದಲು ಸ್ಥಳೀಯ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ ಅಥವಾ ಕೃಷಿ ಅಧಿಕಾರಿಗಳಿಂದ ದೃಢೀಕರಿಸಿಕೊಳ್ಳಿ.",
+watch:"▶ YouTube ನಲ್ಲಿ ವೀಕ್ಷಿಸಿ",
+categories:{
+crop:"ಬೆಳೆ ಕೃಷಿ",
+soil:"ಮಣ್ಣಿನ ನಿರ್ವಹಣೆ",
+water:"ನೀರಿನ ನಿರ್ವಹಣೆ",
+fertilizer:"ರಸಗೊಬ್ಬರ ಮಾರ್ಗದರ್ಶಿ",
+pest:"ಕೀಟ ನಿರ್ವಹಣೆ",
+modern:"ಆಧುನಿಕ ಕೃಷಿ",
+weather:"ಹವಾಮಾನ",
+schemes:"ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು"
+}
+}
+
+};
+
+let currentLang="en";
+
+function renderVideos(){
+
+const grid=document.getElementById("videoGrid");
+const search=document.getElementById("search").value.toLowerCase();
+const category=document.getElementById("category").value;
+
+grid.innerHTML="";
+
+const filtered=videos.filter(video=>{
+
+const title=currentLang==="kn"?video.kn:video.title;
+
+const matchesSearch=
+title.toLowerCase().includes(search) ||
+video.title.toLowerCase().includes(search) ||
+video.category.toLowerCase().includes(search);
+
+const matchesCategory=
+category==="all" || video.category===category;
+
+return matchesSearch && matchesCategory;
+
+});
+
+document.getElementById("empty").style.display=
+filtered.length?"none":"block";
+
+filtered.forEach(video=>{
+
+const card=document.createElement("article");
+card.className="video-card";
+
+const title=currentLang==="kn"?video.kn:video.title;
+
+const categoryName=
+translations[currentLang].categories[video.category];
+
+const query=currentLang==="kn"
+?video.query+" Kannada"
+:video.query+" English";
+
+const url=
+"https://www.youtube.com/results?search_query="+
+encodeURIComponent(query);
+
+card.innerHTML=`
+
+<div class="thumbnail">
+<span class="icon">${video.icon}</span>
+<span class="play">▶</span>
+</div>
+
+<div class="video-info">
+
+<span class="category-tag">${categoryName}</span>
+
+<h3>${title}</h3>
+
+<p>${video.description}</p>
+
+<a class="watch-button"
+href="${url}"
+target="_blank"
+rel="noopener">
+${translations[currentLang].watch}
+</a>
+
+</div>
+`;
+
+grid.appendChild(card);
+
+});
+
+}
+
+function applyLanguage(){
+
+currentLang=document.getElementById("language").value;
+
+const t=translations[currentLang];
+
+document.documentElement.lang=currentLang;
+
+document.getElementById("heroTitle").textContent=t.heroTitle;
+document.getElementById("heroText").textContent=t.heroText;
+
+document.getElementById("stat1").textContent=t.stat1;
+document.getElementById("stat2").textContent=t.stat2;
+document.getElementById("stat3").textContent=t.stat3;
+
+document.getElementById("videoHeading").textContent=t.videoHeading;
+document.getElementById("videoDescription").textContent=t.videoDescription;
+
+document.getElementById("search").placeholder=t.search;
+
+document.getElementById("officialHeading").textContent=t.officialHeading;
+document.getElementById("officialDescription").textContent=t.officialDescription;
+
+document.getElementById("tipTitle").textContent=t.tipTitle;
+document.getElementById("tipText").textContent=t.tipText;
+
+const category=document.getElementById("category");
+
+category.innerHTML=`
+<option value="all">${t.all}</option>
+<option value="crop">${t.categories.crop}</option>
+<option value="soil">${t.categories.soil}</option>
+<option value="water">${t.categories.water}</option>
+<option value="fertilizer">${t.categories.fertilizer}</option>
+<option value="pest">${t.categories.pest}</option>
+<option value="modern">${t.categories.modern}</option>
+<option value="weather">${t.categories.weather}</option>
+<option value="schemes">${t.categories.schemes}</option>
+`;
+
+renderVideos();
+
+}
+
+document.getElementById("search")
+.addEventListener("input",renderVideos);
+
+document.getElementById("category")
+.addEventListener("change",renderVideos);
+
+document.getElementById("language")
+.addEventListener("change",applyLanguage);
+
+applyLanguage();
+
+</script>
+
+</body>
+</html>
