@@ -3,324 +3,621 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Water Requirement Analysis | CROPWISE</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>CROPWISE | Water Requirement Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
---green:#176b45;--green2:#238653;--light:#eaf6ee;
---bg:#f5f8f5;--text:#183629;--muted:#718579;
---border:#e4eee7;--shadow:0 8px 30px rgba(24,65,43,.07)
+ --green:#176b4b;
+ --green2:#229768;
+ --bg:#f3f8f4;
+ --text:#20372e;
+ --muted:#78877f;
+ --border:#e5eee7;
+ --white:#fff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text)}
-header{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 7%}
-.logo{font-family:Outfit,sans-serif;font-size:25px;font-weight:800;color:var(--green);text-decoration:none}
-.logo span{color:#e49b38}
-.back{padding:10px 17px;border-radius:10px;background:var(--light);color:var(--green);text-decoration:none;font-weight:700}
-main{max-width:1100px;margin:35px auto;padding:0 20px}
-.heading{margin-bottom:25px}
-.heading h1{font-family:Outfit,sans-serif;font-size:34px;margin-bottom:8px}
+header{
+ background:white;padding:15px 5%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid var(--border)
+}
+.logo{font:800 21px Outfit,sans-serif;color:var(--green);text-decoration:none}
+.header-actions{display:flex;gap:10px;align-items:center}
+.header-actions a,.header-actions select{
+ padding:10px 13px;border-radius:9px;border:1px solid var(--border);
+ background:white;color:var(--green);font-weight:700;text-decoration:none
+}
+.container{max-width:1150px;margin:auto;padding:30px 18px 55px}
+.heading{margin-bottom:24px}
+.heading h1{font:800 29px Outfit,sans-serif;margin-bottom:9px}
 .heading p{color:var(--muted);line-height:1.7}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.panel{background:white;padding:24px;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);margin-bottom:20px}
-.panel h2{font-family:Outfit,sans-serif;font-size:21px;margin-bottom:18px}
-label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}
-input,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;font:inherit;background:white;color:var(--text);outline:none;margin-bottom:16px}
-input:focus,select:focus{border-color:var(--green)}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:10px;padding:14px 20px;background:var(--green);color:white;font:inherit;font-weight:700;cursor:pointer;width:100%}
-button:hover{background:var(--green2)}
-button.secondary{background:var(--light);color:var(--green)}
-.results{display:none}
-.results.show{display:block}
-.hero-result{background:linear-gradient(120deg,#155d3d,#278c5a);color:white;padding:23px;border-radius:15px;margin-bottom:15px}
-.hero-result small{opacity:.85}
-.big{font-family:Outfit,sans-serif;font-size:42px;font-weight:800;margin:8px 0}
-.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.metric{background:#f6faf7;border:1px solid var(--border);padding:16px;border-radius:12px}
-.metric small{color:var(--muted)}
-.metric strong{display:block;font-size:21px;margin-top:8px;color:var(--green)}
-.advice{padding:13px;background:#f6faf7;border:1px solid var(--border);border-radius:11px;margin-top:10px;font-size:13px;line-height:1.6}
-.bar{height:12px;background:#edf2ee;border-radius:20px;overflow:hidden;margin:12px 0}
-.bar div{height:100%;background:linear-gradient(90deg,#83c995,#176b45);width:0}
-.note{background:#fff8e9;border:1px solid #f5e7c4;color:#795b21;padding:17px;border-radius:12px;font-size:13px;line-height:1.7;margin-top:5px}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
-@media(max-width:750px){
-.layout{grid-template-columns:1fr}
-.heading h1{font-size:28px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{
+ background:white;border:1px solid var(--border);border-radius:16px;
+ padding:22px;box-shadow:0 7px 24px rgba(20,70,45,.045);
+ margin-bottom:20px
 }
-@media(max-width:430px){
-.field-grid{grid-template-columns:1fr}
-header{padding:0 5%}
+.panel h2{font:700 19px Outfit,sans-serif;margin-bottom:17px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}
+.field input,.field select{
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:9px;outline:none;background:white;color:var(--text)
 }
-@media print{
-header,form,.note,footer,.no-print{display:none!important}
-body{background:white}
-main{margin:0}
-.panel{box-shadow:none;break-inside:avoid}
-.results{display:block!important}
+.field input:focus,.field select:focus{border-color:var(--green)}
+.full{grid-column:1/-1}
+.primary{
+ width:100%;border:0;background:var(--green);color:white;
+ border-radius:10px;padding:14px;font-weight:800;cursor:pointer;
+ margin-top:18px;transition:.2s
+}
+.primary:hover{background:var(--green2);transform:translateY(-1px)}
+.secondary{
+ border:1px solid var(--border);background:white;color:var(--green);
+ padding:10px 13px;border-radius:9px;font-weight:700;cursor:pointer
+}
+.result-placeholder{
+ text-align:center;padding:35px 12px;color:var(--muted);line-height:1.8
+}
+.result-placeholder .icon{font-size:42px;margin-bottom:12px}
+.result{display:none}
+.score{
+ background:#eaf5ee;padding:18px;border-radius:13px;margin-bottom:14px
+}
+.score small{color:var(--muted);font-weight:700}
+.score h3{font:800 29px Outfit,sans-serif;color:var(--green);margin-top:5px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.metric{
+ background:#f5f9f5;border:1px solid var(--border);
+ padding:14px;border-radius:11px
+}
+.metric small{font-size:11px;color:var(--muted);font-weight:700}
+.metric strong{display:block;font:700 20px Outfit,sans-serif;margin-top:7px;color:var(--green)}
+.metric span{font-size:11px;color:var(--muted)}
+.bar-row{margin:16px 0}
+.bar-head{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:7px}
+.bar{height:10px;background:#edf2ee;border-radius:20px;overflow:hidden}
+.bar div{height:100%;background:var(--green2);border-radius:20px}
+.stage-list{display:grid;gap:10px}
+.stage{
+ padding:12px;background:#f6faf7;border-radius:10px;
+ border:1px solid var(--border)
+}
+.stage strong{font-size:13px}
+.stage p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.advice{display:grid;gap:9px}
+.advice-item{
+ background:#f5f9f5;border-left:4px solid var(--green2);
+ border-radius:8px;padding:12px;font-size:12px;line-height:1.6
+}
+.history-item{
+ padding:14px;border:1px solid var(--border);
+ border-radius:11px;margin-bottom:10px;background:#fff
+}
+.history-item strong{font-size:14px}
+.history-item p{font-size:12px;color:var(--muted);margin-top:5px}
+.history-actions{display:flex;gap:8px;margin-top:10px}
+.notice{
+ background:#fff8e8;border:1px solid #f0e5c8;color:#79663e;
+ padding:15px;border-radius:12px;font-size:12px;line-height:1.8
+}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+@media(max-width:520px){
+ .container{padding:22px 12px 40px}
+ .heading h1{font-size:24px}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .panel{padding:17px}
+ header{padding:12px}
+ .logo{font-size:18px}
+ .header-actions a,.header-actions select{font-size:11px;padding:9px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<a href="index.html" class="logo">CROP<span>WISE</span></a>
-<a href="index.html" class="back">← Home</a>
+ <a href="index.html" class="logo">🌱 CROPWISE</a>
+ <div class="header-actions">
+  <select id="language" aria-label="Language">
+   <option value="en">English</option>
+   <option value="kn">ಕನ್ನಡ</option>
+  </select>
+  <a href="index.html" id="home">← Home</a>
+ </div>
 </header>
 
-<main>
-<div class="heading">
-<h1>💧 Water Requirement Analysis</h1>
-<p>Estimate crop water needs, calculate irrigation volume and understand how rainfall and irrigation efficiency affect farm water planning.</p>
-</div>
+<main class="container">
+
+<section class="heading">
+ <h1 id="pageTitle">💧 Smart Water Requirement Analysis</h1>
+ <p id="pageSubtitle">Estimate crop water requirements and plan more efficient irrigation for your farm.</p>
+</section>
 
 <div class="layout">
 
 <section class="panel">
-<h2>Enter Farm Details</h2>
+ <h2 id="formTitle">🌾 Farm Information</h2>
 
-<form id="waterForm">
+ <form id="waterForm">
+  <div class="form-grid">
 
-<label for="crop">Select Crop</label>
-<select id="crop">
-<option value="rice">Rice</option>
-<option value="ragi">Ragi</option>
-<option value="maize">Maize</option>
-<option value="groundnut">Groundnut</option>
-<option value="cotton">Cotton</option>
-<option value="tur">Tur Dal</option>
-<option value="tomato">Tomato</option>
-<option value="sugarcane">Sugarcane</option>
-<option value="greengram">Green Gram</option>
-<option value="watermelon">Watermelon</option>
-</select>
+   <div class="field">
+    <label id="cropLabel" for="crop">Select Crop</label>
+    <select id="crop" required></select>
+   </div>
 
-<div class="field-grid">
-<div>
-<label for="area">Farm Area (acres)</label>
-<input id="area" type="number" min="0.01" max="10000" step="0.01" value="2" required>
-</div>
-<div>
-<label for="rainfall">Effective Rainfall (mm)</label>
-<input id="rainfall" type="number" min="0" max="5000" value="100" required>
-</div>
-<div>
-<label for="efficiency">Irrigation Method</label>
-<select id="efficiency">
-<option value="0.90">Drip irrigation (90%)</option>
-<option value="0.75">Sprinkler (75%)</option>
-<option value="0.60">Surface / flood (60%)</option>
-</select>
-</div>
-<div>
-<label for="stage">Crop Growth Stage</label>
-<select id="stage">
-<option value="1">Initial stage</option>
-<option value="1.15">Development stage</option>
-<option value="1.30" selected>Mid-season stage</option>
-<option value="0.80">Late season stage</option>
-</select>
-</div>
-</div>
+   <div class="field">
+    <label id="areaLabel" for="area">Farm Area (Acres)</label>
+    <input id="area" type="number" min="0.1" max="10000" step="0.1" value="1" required>
+   </div>
 
-<label for="soil">Soil Water Retention</label>
-<select id="soil">
-<option value="medium">Medium</option>
-<option value="high">High</option>
-<option value="low">Low</option>
-</select>
+   <div class="field">
+    <label id="soilLabel" for="soil">Soil Type</label>
+    <select id="soil">
+     <option value="loamy">Loamy Soil</option>
+     <option value="clay">Clay Soil</option>
+     <option value="sandy">Sandy Soil</option>
+     <option value="black">Black Soil</option>
+     <option value="red">Red Soil</option>
+    </select>
+   </div>
 
-<button type="submit">Calculate Water Requirement →</button>
-</form>
+   <div class="field">
+    <label id="methodLabel" for="method">Irrigation Method</label>
+    <select id="method">
+     <option value="drip">Drip Irrigation</option>
+     <option value="sprinkler">Sprinkler Irrigation</option>
+     <option value="surface">Surface / Flood Irrigation</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label id="rainLabel" for="rain">Expected Effective Rainfall (mm)</label>
+    <input id="rain" type="number" min="0" max="3000" step="1" value="100" required>
+   </div>
+
+   <div class="field">
+    <label id="stageLabel" for="stage">Crop Growth Stage</label>
+    <select id="stage">
+     <option value="initial">Initial Stage</option>
+     <option value="development">Development Stage</option>
+     <option value="mid">Mid-Season Stage</option>
+     <option value="late">Late Season Stage</option>
+    </select>
+   </div>
+
+  </div>
+
+  <button type="submit" class="primary" id="calculate">Calculate Water Requirement →</button>
+ </form>
 </section>
 
 <section class="panel">
-<h2>Water Analysis Report</h2>
+ <h2 id="resultTitle">📊 Water Analysis Result</h2>
 
-<div id="empty">
-<div style="font-size:55px;margin:20px 0">💧</div>
-<h3>Ready to Calculate</h3>
-<p style="color:var(--muted);line-height:1.7;margin-top:10px">Enter your farm information to calculate estimated crop water requirements and irrigation volume.</p>
-</div>
+ <div id="placeholder" class="result-placeholder">
+  <div class="icon">💧</div>
+  <strong id="placeholderText">Your water analysis will appear here.</strong>
+  <p id="placeholderSub">Enter your farm information and click Calculate.</p>
+ </div>
 
-<div class="results" id="results">
-<div class="hero-result">
-<small>Estimated irrigation water required</small>
-<div class="big" id="waterLitres">--</div>
-<div id="waterDescription">For your selected farm</div>
-</div>
+ <div id="result" class="result">
 
-<div class="metrics">
-<div class="metric">
-<small>Water per acre</small>
-<strong id="perAcre">--</strong>
-</div>
-<div class="metric">
-<small>Water volume</small>
-<strong id="cubic">--</strong>
-</div>
-<div class="metric">
-<small>Crop water need</small>
-<strong id="cropNeed">--</strong>
-</div>
-<div class="metric">
-<small>Net irrigation depth</small>
-<strong id="netDepth">--</strong>
-</div>
-<div class="metric">
-<small>Effective rainfall</small>
-<strong id="rainUsed">--</strong>
-</div>
-<div class="metric">
-<small>Estimated irrigation</small>
-<strong id="irrigation">--</strong>
-</div>
-</div>
+  <div class="score">
+   <small id="netLabel">Estimated Net Irrigation Requirement</small>
+   <h3 id="netValue">0 mm</h3>
+  </div>
 
-<h3 style="margin-top:22px">Water Requirement Breakdown</h3>
-<div class="bar"><div id="waterBar"></div></div>
-<p id="breakdown" style="font-size:13px;color:var(--muted);line-height:1.6"></p>
+  <div class="metrics">
+   <div class="metric">
+    <small id="grossLabel">Total Water to Apply</small>
+    <strong id="grossValue">0 L</strong>
+    <span id="grossSub">Estimated seasonal volume</span>
+   </div>
+   <div class="metric">
+    <small id="dailyLabel">Average Daily Water</small>
+    <strong id="dailyValue">0 L</strong>
+    <span id="dailySub">Estimated daily volume</span>
+   </div>
+   <div class="metric">
+    <small id="cropNeedLabel">Crop Water Requirement</small>
+    <strong id="cropNeedValue">0 mm</strong>
+    <span id="cropNeedSub">Seasonal crop water estimate</span>
+   </div>
+   <div class="metric">
+    <small id="rainUsedLabel">Effective Rainfall Used</small>
+    <strong id="rainUsedValue">0 mm</strong>
+    <span id="rainUsedSub">Deducted from crop requirement</span>
+   </div>
+  </div>
 
-<h3 style="margin-top:22px">Smart Irrigation Suggestions</h3>
-<div id="suggestions"></div>
+  <div class="bar-row">
+   <div class="bar-head">
+    <span id="rainBarLabel">Effective Rainfall Contribution</span>
+    <span id="rainPercent">0%</span>
+   </div>
+   <div class="bar"><div id="rainBar" style="width:0%"></div></div>
+  </div>
 
-<button class="secondary no-print" style="margin-top:18px" onclick="window.print()">Print Water Report</button>
-</div>
+  <div class="bar-row">
+   <div class="bar-head">
+    <span id="irrigationBarLabel">Irrigation Efficiency Assumption</span>
+    <span id="efficiencyPercent">0%</span>
+   </div>
+   <div class="bar"><div id="efficiencyBar" style="width:0%"></div></div>
+  </div>
+
+  <button class="secondary" id="saveButton" type="button">💾 Save Analysis</button>
+ </div>
 </section>
 
 </div>
 
-<div class="panel">
-<h2>How Water Requirement Is Calculated</h2>
-<p style="color:var(--muted);font-size:14px;line-height:1.8">
-The tool uses an illustrative crop water requirement, adjusts it for the selected growth stage, subtracts effective rainfall and adjusts for irrigation efficiency.
-</p>
-<div class="advice">
-<strong>Basic calculation:</strong><br>
-Adjusted crop water need = Reference crop water need × Growth-stage factor<br>
-Net irrigation depth = Maximum of (Adjusted crop water need − Effective rainfall, 0)<br>
-Gross irrigation depth = Net irrigation depth ÷ Irrigation efficiency<br>
-Water volume (litres) = Gross irrigation depth (mm) × Farm area (m²)
-</div>
-</div>
+<section class="panel" id="stagePanel">
+ <h2 id="stageTitle">🌱 Crop Growth Stage Guide</h2>
+ <div class="stage-list" id="stageList"></div>
+</section>
 
-<div class="note">
-<strong>Important:</strong> Results are planning estimates, not real-time irrigation prescriptions. The crop water values are illustrative reference assumptions and are not calculated from live evapotranspiration, soil moisture sensors or local weather observations. Actual requirements vary with crop variety, climate, soil, growth stage and farming practices. Consult local agricultural experts for precise irrigation scheduling.
+<section class="panel">
+ <h2 id="adviceTitle">🌿 Smart Water-Saving Recommendations</h2>
+ <div class="advice" id="adviceList"></div>
+</section>
+
+<section class="panel">
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+  <h2 id="historyTitle">📋 Saved Water Analyses</h2>
+  <button class="secondary" id="clearHistory" type="button">Clear History</button>
+ </div>
+ <div id="historyList"></div>
+</section>
+
+<div class="notice" id="notice">
+ <strong>Important:</strong> This calculator provides educational estimates, not an official irrigation prescription. Actual crop water needs depend on local climate, soil, crop variety, planting date and management. Effective rainfall is entered by the user. Consult local agricultural experts for field-level irrigation planning.
 </div>
 
 </main>
 
-<footer>CROPWISE — Smart Agriculture & Crop Intelligence Platform</footer>
+<footer id="footer">CROPWISE — Smart Agriculture & Crop Intelligence Platform 🌱</footer>
 
 <script>
 const cropData={
-rice:{name:"Rice",water:1200,description:"Rice generally requires substantial water, especially in flooded cultivation systems."},
-ragi:{name:"Ragi",water:450,description:"Ragi is relatively drought tolerant once established, although moisture is important during critical growth stages."},
-maize:{name:"Maize",water:500,description:"Maize needs suitable soil moisture during flowering and grain development."},
-groundnut:{name:"Groundnut",water:500,description:"Groundnut needs adequate moisture during flowering, pegging and pod development."},
-cotton:{name:"Cotton",water:700,description:"Cotton water demand changes through the growing season. Avoid excessive waterlogging."},
-tur:{name:"Tur Dal",water:600,description:"Tur dal can tolerate some dry conditions after establishment, but water stress during flowering can affect production."},
-tomato:{name:"Tomato",water:600,description:"Tomato benefits from regular moisture, particularly during flowering and fruit development."},
-sugarcane:{name:"Sugarcane",water:1800,description:"Sugarcane is a long-duration crop with considerable water demand."},
-greengram:{name:"Green Gram",water:350,description:"Green gram is a short-duration crop. Moisture is important during flowering and pod formation."},
-watermelon:{name:"Watermelon",water:450,description:"Watermelon requires suitable moisture during vine growth and fruit development."}
+ rice:{name:"Rice",kn:"ಭತ್ತ",water:1200,days:120},
+ ragi:{name:"Ragi",kn:"ರಾಗಿ",water:450,days:110},
+ maize:{name:"Maize",kn:"ಮೆಕ್ಕೆಜೋಳ",water:550,days:100},
+ groundnut:{name:"Groundnut",kn:"ನೆಲಗಡಲೆ",water:500,days:115},
+ cotton:{name:"Cotton",kn:"ಹತ್ತಿ",water:700,days:160},
+ tur:{name:"Tur Dal",kn:"ತೊಗರಿ",water:600,days:150},
+ tomato:{name:"Tomato",kn:"ಟೊಮೇಟೊ",water:600,days:90},
+ chilli:{name:"Chilli",kn:"ಮೆಣಸಿನಕಾಯಿ",water:650,days:140},
+ greengram:{name:"Green Gram",kn:"ಹೆಸರುಕಾಳು",water:350,days:70},
+ sugarcane:{name:"Sugarcane",kn:"ಕಬ್ಬು",water:1800,days:300},
+ sunflower:{name:"Sunflower",kn:"ಸೂರ್ಯಕಾಂತಿ",water:450,days:100},
+ watermelon:{name:"Watermelon",kn:"ಕಲ್ಲಂಗಡಿ",water:400,days:90}
 };
 
-function $(id){return document.getElementById(id)}
+const efficiency={drip:0.90,sprinkler:0.75,surface:0.55};
+const soilFactor={loamy:1,clay:0.95,sandy:1.10,black:0.95,red:1.05};
+
+const text={
+ en:{
+  title:"💧 Smart Water Requirement Analysis",
+  subtitle:"Estimate crop water requirements and plan more efficient irrigation for your farm.",
+  form:"🌾 Farm Information",result:"📊 Water Analysis Result",
+  crop:"Select Crop",area:"Farm Area (Acres)",soil:"Soil Type",
+  method:"Irrigation Method",rain:"Expected Effective Rainfall (mm)",
+  stage:"Crop Growth Stage",calculate:"Calculate Water Requirement →",
+  placeholder:"Your water analysis will appear here.",
+  placeholderSub:"Enter your farm information and click Calculate.",
+  net:"Estimated Net Irrigation Requirement",gross:"Total Water to Apply",
+  grossSub:"Estimated seasonal volume",daily:"Average Daily Water",
+  dailySub:"Estimated daily volume",cropNeed:"Crop Water Requirement",
+  cropNeedSub:"Seasonal crop water estimate",rainUsed:"Effective Rainfall Used",
+  rainUsedSub:"Deducted from crop requirement",
+  rainBar:"Effective Rainfall Contribution",
+  efficiencyBar:"Irrigation Efficiency Assumption",
+  save:"💾 Save Analysis",stageTitle:"🌱 Crop Growth Stage Guide",
+  adviceTitle:"🌿 Smart Water-Saving Recommendations",
+  historyTitle:"📋 Saved Water Analyses",clear:"Clear History",
+  notice:"Important: This calculator provides educational estimates, not an official irrigation prescription. Actual crop water needs depend on local climate, soil, crop variety, planting date and management. Effective rainfall is entered by the user. Consult local agricultural experts for field-level irrigation planning.",
+  home:"← Home",footer:"CROPWISE — Smart Agriculture & Crop Intelligence Platform 🌱",
+  days:"days",litres:"L",mm:"mm",saved:"Analysis saved successfully!",
+  cleared:"Saved history cleared.",empty:"No saved analyses yet.",
+  stages:["Initial Stage","Development Stage","Mid-Season Stage","Late Season Stage"],
+  stageDescriptions:[
+   "Young plants establish roots. Avoid moisture stress during establishment.",
+   "Vegetative growth increases. Monitor soil moisture and adjust irrigation.",
+   "Many crops have high water demand around flowering and fruit or grain formation.",
+   "Water demand may reduce as crops approach maturity. Avoid unnecessary irrigation."
+  ],
+  advice:[
+   "Consider drip irrigation for suitable crops to deliver water closer to the root zone.",
+   "Use mulch where appropriate to reduce evaporation from the soil surface.",
+   "Irrigate based on soil moisture and crop growth stage rather than a fixed schedule.",
+   "Repair leaks and maintain irrigation pipes and emitters regularly.",
+   "Use rainfall forecasts and field observations to avoid unnecessary irrigation."
+  ],
+  soilNames:{loamy:"Loamy Soil",clay:"Clay Soil",sandy:"Sandy Soil",black:"Black Soil",red:"Red Soil"},
+  methods:{drip:"Drip Irrigation",sprinkler:"Sprinkler Irrigation",surface:"Surface / Flood Irrigation"},
+  stagesShort:{initial:"Initial Stage",development:"Development Stage",mid:"Mid-Season Stage",late:"Late Season Stage"},
+  validation:"Please enter a valid farm area and rainfall value.",
+  cropLabel:"Crop",season:"Seasonal irrigation estimate",dailyAverage:"Daily average",
+  delete:"Delete",rainUsed:"Rainfall applied against crop need"
+ },
+ kn:{
+  title:"💧 ಸ್ಮಾರ್ಟ್ ನೀರಿನ ಅವಶ್ಯಕತೆ ವಿಶ್ಲೇಷಣೆ",
+  subtitle:"ಬೆಳೆಗಳಿಗೆ ಬೇಕಾದ ನೀರನ್ನು ಅಂದಾಜಿಸಿ ಮತ್ತು ಸಮರ್ಥ ನೀರಾವರಿಯನ್ನು ಯೋಜಿಸಿ.",
+  form:"🌾 ಕೃಷಿ ಮಾಹಿತಿ",result:"📊 ನೀರಿನ ವಿಶ್ಲೇಷಣೆ ಫಲಿತಾಂಶ",
+  crop:"ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ",area:"ಕೃಷಿ ಭೂಮಿ (ಎಕರೆ)",soil:"ಮಣ್ಣಿನ ವಿಧ",
+  method:"ನೀರಾವರಿ ವಿಧಾನ",rain:"ನಿರೀಕ್ಷಿತ ಪರಿಣಾಮಕಾರಿ ಮಳೆ (ಮಿಮೀ)",
+  stage:"ಬೆಳೆಯ ಬೆಳವಣಿಗೆಯ ಹಂತ",calculate:"ನೀರಿನ ಅವಶ್ಯಕತೆ ಲೆಕ್ಕಿಸಿ →",
+  placeholder:"ನಿಮ್ಮ ನೀರಿನ ವಿಶ್ಲೇಷಣೆ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",
+  placeholderSub:"ಕೃಷಿ ಮಾಹಿತಿಯನ್ನು ನಮೂದಿಸಿ ಮತ್ತು ಲೆಕ್ಕಿಸಿ ಒತ್ತಿರಿ.",
+  net:"ಅಂದಾಜು ನಿವ್ವಳ ನೀರಾವರಿ ಅವಶ್ಯಕತೆ",gross:"ಒದಗಿಸಬೇಕಾದ ಒಟ್ಟು ನೀರು",
+  grossSub:"ಅಂದಾಜು ಋತುಮಾನದ ಪ್ರಮಾಣ",daily:"ಸರಾಸರಿ ದೈನಂದಿನ ನೀರು",
+  dailySub:"ಅಂದಾಜು ದೈನಂದಿನ ಪ್ರಮಾಣ",cropNeed:"ಬೆಳೆಯ ನೀರಿನ ಅವಶ್ಯಕತೆ",
+  cropNeedSub:"ಋತುಮಾನದ ಬೆಳೆ ನೀರಿನ ಅಂದಾಜು",rainUsed:"ಬಳಸಿದ ಪರಿಣಾಮಕಾರಿ ಮಳೆ",
+  rainUsedSub:"ಬೆಳೆಯ ಅವಶ್ಯಕತೆಯಿಂದ ಕಡಿತಗೊಳಿಸಲಾಗಿದೆ",
+  rainBar:"ಪರಿಣಾಮಕಾರಿ ಮಳೆಯ ಕೊಡುಗೆ",
+  efficiencyBar:"ನೀರಾವರಿ ದಕ್ಷತೆಯ ಅಂದಾಜು",
+  save:"💾 ವಿಶ್ಲೇಷಣೆ ಉಳಿಸಿ",stageTitle:"🌱 ಬೆಳವಣಿಗೆಯ ಹಂತಗಳ ಮಾರ್ಗದರ್ಶಿ",
+  adviceTitle:"🌿 ನೀರು ಉಳಿಸುವ ಸಲಹೆಗಳು",
+  historyTitle:"📋 ಉಳಿಸಿದ ನೀರಿನ ವಿಶ್ಲೇಷಣೆಗಳು",clear:"ಇತಿಹಾಸ ಅಳಿಸಿ",
+  notice:"ಮುಖ್ಯ: ಈ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ಶೈಕ್ಷಣಿಕ ಅಂದಾಜುಗಳನ್ನು ನೀಡುತ್ತದೆ; ಇದು ಅಧಿಕೃತ ನೀರಾವರಿ ಸಲಹೆಯಲ್ಲ. ನಿಜವಾದ ನೀರಿನ ಅಗತ್ಯವು ಸ್ಥಳೀಯ ಹವಾಮಾನ, ಮಣ್ಣು, ಬೆಳೆ ತಳಿ, ಬಿತ್ತನೆ ದಿನಾಂಕ ಮತ್ತು ನಿರ್ವಹಣೆಯ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿರುತ್ತದೆ. ಪರಿಣಾಮಕಾರಿ ಮಳೆಯ ಪ್ರಮಾಣವನ್ನು ಬಳಕೆದಾರರು ನಮೂದಿಸುತ್ತಾರೆ. ಹೊಲದ ಮಟ್ಟದ ಯೋಜನೆಗಾಗಿ ಸ್ಥಳೀಯ ಕೃಷಿ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+  home:"← ಮುಖಪುಟ",footer:"CROPWISE — ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಮತ್ತು ಬೆಳೆ ಮಾಹಿತಿ ವೇದಿಕೆ 🌱",
+  days:"ದಿನಗಳು",litres:"ಲೀಟರ್",mm:"ಮಿಮೀ",saved:"ವಿಶ್ಲೇಷಣೆ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!",
+  cleared:"ಉಳಿಸಿದ ಇತಿಹಾಸವನ್ನು ಅಳಿಸಲಾಗಿದೆ.",empty:"ಇನ್ನೂ ಯಾವುದೇ ವಿಶ್ಲೇಷಣೆ ಉಳಿಸಿಲ್ಲ.",
+  stages:["ಆರಂಭಿಕ ಹಂತ","ಬೆಳವಣಿಗೆಯ ಹಂತ","ಮಧ್ಯ ಹಂಗಾಮು","ಕೊನೆಯ ಹಂತ"],
+  stageDescriptions:[
+   "ಸಸಿಗಳು ಬೇರುಗಳನ್ನು ಸ್ಥಾಪಿಸುತ್ತವೆ. ಆರಂಭಿಕ ಬೆಳವಣಿಗೆಯಲ್ಲಿ ನೀರಿನ ಕೊರತೆಯಾಗದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.",
+   "ಸಸ್ಯದ ಬೆಳವಣಿಗೆ ಹೆಚ್ಚುತ್ತದೆ. ಮಣ್ಣಿನ ತೇವಾಂಶವನ್ನು ಗಮನಿಸಿ ನೀರಾವರಿಯನ್ನು ಹೊಂದಿಸಿ.",
+   "ಅನೇಕ ಬೆಳೆಗಳಿಗೆ ಹೂ ಬಿಡುವ ಮತ್ತು ಕಾಳು ಅಥವಾ ಹಣ್ಣು ರೂಪಿಸುವ ಸಮಯದಲ್ಲಿ ಹೆಚ್ಚು ನೀರು ಬೇಕಾಗಬಹುದು.",
+   "ಬೆಳೆ ಪಕ್ವವಾಗುವಾಗ ನೀರಿನ ಬೇಡಿಕೆ ಕಡಿಮೆಯಾಗಬಹುದು. ಅನಗತ್ಯ ನೀರಾವರಿಯನ್ನು ತಪ್ಪಿಸಿ."
+  ],
+  advice:[
+   "ಸೂಕ್ತ ಬೆಳೆಗಳಿಗೆ ಹನಿ ನೀರಾವರಿ ಬಳಸಿ ಬೇರುಗಳ ಬಳಿ ನೀರು ಒದಗಿಸಬಹುದು.",
+   "ಸೂಕ್ತ ಸ್ಥಳಗಳಲ್ಲಿ ಮಲ್ಚಿಂಗ್ ಬಳಸಿ ಮಣ್ಣಿನ ಮೇಲ್ಮೈಯಿಂದ ನೀರಿನ ಆವಿಯಾಗುವಿಕೆಯನ್ನು ಕಡಿಮೆ ಮಾಡಿ.",
+   "ನಿಗದಿತ ವೇಳಾಪಟ್ಟಿಗಿಂತ ಮಣ್ಣಿನ ತೇವಾಂಶ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ಹಂತದ ಆಧಾರದ ಮೇಲೆ ನೀರಾವರಿ ಮಾಡಿ.",
+   "ನೀರಿನ ಸೋರಿಕೆಯನ್ನು ಸರಿಪಡಿಸಿ ಮತ್ತು ಪೈಪ್ ಹಾಗೂ ಡ್ರಿಪ್ ವ್ಯವಸ್ಥೆಯನ್ನು ನಿರ್ವಹಿಸಿ.",
+   "ಅನಗತ್ಯ ನೀರಾವರಿಯನ್ನು ತಪ್ಪಿಸಲು ಮಳೆಯ ಮುನ್ಸೂಚನೆ ಮತ್ತು ಹೊಲದ ಸ್ಥಿತಿಯನ್ನು ಗಮನಿಸಿ."
+  ],
+  soilNames:{loamy:"ಗೋಡು ಮಣ್ಣು",clay:"ಜೇಡಿ ಮಣ್ಣು",sandy:"ಮರಳು ಮಣ್ಣು",black:"ಕಪ್ಪು ಮಣ್ಣು",red:"ಕೆಂಪು ಮಣ್ಣು"},
+  methods:{drip:"ಹನಿ ನೀರಾವರಿ",sprinkler:"ಸಿಂಪಡಣೆ ನೀರಾವರಿ",surface:"ಮೇಲ್ಮೈ / ಪ್ರವಾಹ ನೀರಾವರಿ"},
+  stagesShort:{initial:"ಆರಂಭಿಕ ಹಂತ",development:"ಬೆಳವಣಿಗೆಯ ಹಂತ",mid:"ಮಧ್ಯ ಹಂಗಾಮು",late:"ಕೊನೆಯ ಹಂತ"},
+  validation:"ಸರಿಯಾದ ಕೃಷಿ ಭೂಮಿ ಮತ್ತು ಮಳೆಯ ಪ್ರಮಾಣವನ್ನು ನಮೂದಿಸಿ.",
+  cropLabel:"ಬೆಳೆ",season:"ಋತುಮಾನದ ನೀರಾವರಿ ಅಂದಾಜು",dailyAverage:"ದೈನಂದಿನ ಸರಾಸರಿ",
+  delete:"ಅಳಿಸಿ",rainUsed:"ಬೆಳೆ ನೀರಿನ ಅವಶ್ಯಕತೆಗೆ ಹೊಂದಿಸಿದ ಮಳೆ"
+ }
+};
+
+let language=localStorage.getItem("cropwise-language")||"en";
+if(!["en","kn"].includes(language))language="en";
+let latestResult=null;
+
+const $=id=>document.getElementById(id);
+const t=()=>text[language];
 
 function formatNumber(value){
-return Math.round(value).toLocaleString("en-IN");
+ return new Intl.NumberFormat(language==="kn"?"en-IN":"en-IN",{
+  maximumFractionDigits:1
+ }).format(value);
+}
+
+function populateCrops(){
+ $("crop").innerHTML=Object.entries(cropData).map(([id,c])=>
+  `<option value="${id}">${language==="kn"?c.kn:c.name}</option>`
+ ).join("");
+}
+
+function translateStatic(){
+ const x=t();
+ $("pageTitle").textContent=x.title;
+ $("pageSubtitle").textContent=x.subtitle;
+ $("formTitle").textContent=x.form;
+ $("resultTitle").textContent=x.result;
+ $("cropLabel").textContent=x.crop;
+ $("areaLabel").textContent=x.area;
+ $("soilLabel").textContent=x.soil;
+ $("methodLabel").textContent=x.method;
+ $("rainLabel").textContent=x.rain;
+ $("stageLabel").textContent=x.stage;
+ $("calculate").textContent=x.calculate;
+ $("placeholderText").textContent=x.placeholder;
+ $("placeholderSub").textContent=x.placeholderSub;
+ $("netLabel").textContent=x.net;
+ $("grossLabel").textContent=x.gross;
+ $("grossSub").textContent=x.grossSub;
+ $("dailyLabel").textContent=x.daily;
+ $("dailySub").textContent=x.dailySub;
+ $("cropNeedLabel").textContent=x.cropNeed;
+ $("cropNeedSub").textContent=x.cropNeedSub;
+ $("rainUsedLabel").textContent=x.rainUsed;
+ $("rainUsedSub").textContent=x.rainUsedSub;
+ $("rainBarLabel").textContent=x.rainBar;
+ $("efficiencyBarLabel").textContent=x.efficiencyBar;
+ $("saveButton").textContent=x.save;
+ $("stageTitle").textContent=x.stageTitle;
+ $("adviceTitle").textContent=x.adviceTitle;
+ $("historyTitle").textContent=x.historyTitle;
+ $("clearHistory").textContent=x.clear;
+ $("home").textContent=x.home;
+ $("footer").textContent=x.footer;
+
+ $("soil").innerHTML=Object.entries(x.soilNames).map(([v,n])=>
+  `<option value="${v}">${n}</option>`).join("");
+
+ $("method").innerHTML=Object.entries(x.methods).map(([v,n])=>
+  `<option value="${v}">${n}</option>`).join("");
+
+ $("stage").innerHTML=Object.entries(x.stagesShort).map(([v,n])=>
+  `<option value="${v}">${n}</option>`).join("");
+
+ $("notice").innerHTML="<strong>"+x.notice.split(":")[0]+":</strong>"+x.notice.substring(x.notice.indexOf(":")+1);
+
+ populateCrops();
+ renderStages();
+ renderAdvice();
+ renderHistory();
+}
+
+function renderStages(){
+ const x=t();
+ $("stageList").innerHTML=x.stages.map((name,i)=>`
+  <div class="stage">
+   <strong>${i+1}. ${name}</strong>
+   <p>${x.stageDescriptions[i]}</p>
+  </div>
+ `).join("");
+}
+
+function renderAdvice(){
+ $("adviceList").innerHTML=t().advice.map((item,i)=>`
+  <div class="advice-item">💡 ${item}</div>
+ `).join("");
 }
 
 function calculate(event){
-event.preventDefault();
+ if(event)event.preventDefault();
 
-const cropKey=$("crop").value;
-const crop=cropData[cropKey];
+ const cropId=$("crop").value;
+ const area=Number($("area").value);
+ const rainfall=Number($("rain").value);
+ const soil=$("soil").value;
+ const method=$("method").value;
+ const stage=$("stage").value;
 
-const area=Number($("area").value);
-const rainfall=Number($("rainfall").value);
-const efficiency=Number($("efficiency").value);
-const stage=Number($("stage").value);
-const soil=$("soil").value;
+ if(!Number.isFinite(area)||area<=0||area>10000||
+    !Number.isFinite(rainfall)||rainfall<0||rainfall>3000){
+  alert(t().validation);
+  return;
+ }
 
-if(!Number.isFinite(area)||!Number.isFinite(rainfall)||area<=0||rainfall<0||area>10000||rainfall>5000){
-alert("Please enter valid farm area and rainfall values.");
-return;
+ const crop=cropData[cropId];
+
+ // Approximate seasonal crop water requirement in millimetres.
+ const soilAdjusted=crop.water*soilFactor[soil];
+
+ // User-entered effective rainfall is deducted from crop water need.
+ const rainUsed=Math.min(rainfall,soilAdjusted);
+ const net=Math.max(0,soilAdjusted-rainUsed);
+
+ // Convert mm over acres into litres.
+ // 1 mm over 1 acre = approximately 4,046.86 litres.
+ const netLitres=net*area*4046.86;
+
+ // Gross application accounts for assumed irrigation efficiency.
+ const grossLitres=netLitres/efficiency[method];
+ const dailyLitres=grossLitres/crop.days;
+ const rainContribution=soilAdjusted>0?(rainUsed/soilAdjusted)*100:0;
+
+ latestResult={
+  cropId,area,rainfall,soil,method,stage,
+  cropWater:soilAdjusted,rainUsed,net,
+  netLitres,grossLitres,dailyLitres,
+  efficiency:efficiency[method],
+  date:new Date().toISOString()
+ };
+
+ $("placeholder").style.display="none";
+ $("result").style.display="block";
+
+ $("netValue").textContent=formatNumber(net)+" "+t().mm;
+ $("grossValue").textContent=formatNumber(grossLitres)+" "+t().litres;
+ $("dailyValue").textContent=formatNumber(dailyLitres)+" "+t().litres;
+ $("cropNeedValue").textContent=formatNumber(soilAdjusted)+" "+t().mm;
+ $("rainUsedValue").textContent=formatNumber(rainUsed)+" "+t().mm;
+
+ $("rainPercent").textContent=formatNumber(rainContribution)+"%";
+ $("rainBar").style.width=Math.min(100,rainContribution)+"%";
+ $("efficiencyPercent").textContent=formatNumber(efficiency[method]*100)+"%";
+ $("efficiencyBar").style.width=(efficiency[method]*100)+"%";
 }
 
-const adjustedNeed=crop.water*stage;
-const netDepth=Math.max(0,adjustedNeed-rainfall);
-const grossDepth=netDepth/efficiency;
-
-const areaSquareMetres=area*4046.8564224;
-const totalLitres=grossDepth*areaSquareMetres;
-const totalCubicMetres=totalLitres/1000;
-const perAcre=totalLitres/area;
-
-$("empty").style.display="none";
-$("results").classList.add("show");
-
-$("waterLitres").textContent=formatNumber(totalLitres)+" L";
-$("waterDescription").textContent=crop.name+" · "+area+" acre(s)";
-$("perAcre").textContent=formatNumber(perAcre)+" L";
-$("cubic").textContent=formatNumber(totalCubicMetres)+" m³";
-$("cropNeed").textContent=formatNumber(adjustedNeed)+" mm";
-$("netDepth").textContent=formatNumber(netDepth)+" mm";
-$("rainUsed").textContent=formatNumber(Math.min(rainfall,adjustedNeed))+" mm";
-$("irrigation").textContent=(grossDepth===0?"No additional water in this estimate":formatNumber(grossDepth)+" mm");
-
-const rainfallContribution=Math.min(rainfall,adjustedNeed);
-const remaining=Math.max(0,adjustedNeed-rainfallContribution);
-const rainPercent=adjustedNeed>0?(rainfallContribution/adjustedNeed)*100:0;
-
-$("waterBar").style.width=Math.min(100,rainPercent)+"%";
-$("breakdown").textContent=
-"Illustrative crop water need: "+formatNumber(adjustedNeed)+" mm. Effective rainfall contribution: "+formatNumber(rainfallContribution)+" mm. Remaining net irrigation requirement: "+formatNumber(remaining)+" mm. Gross irrigation is adjusted for the selected system efficiency.";
-
-const advice=[];
-
-advice.push(crop.description);
-
-if(rainfall>=adjustedNeed){
-advice.push("The entered effective rainfall meets or exceeds the estimated crop water need. This simplified calculation shows no additional irrigation requirement.");
-}else{
-advice.push("The estimated gross irrigation volume is "+formatNumber(totalLitres)+" litres for the selected farm area.");
+function getHistory(){
+ try{
+  return JSON.parse(localStorage.getItem("cropwise-water-history")||"[]");
+ }catch(e){return []}
 }
 
-if(soil==="low"){
-advice.push("Low water retention selected: consider suitable mulching and more frequent, smaller irrigation applications where appropriate.");
-}
-if(soil==="high"){
-advice.push("High water retention selected: monitor drainage and avoid over-irrigation or waterlogging.");
-}
-if(soil==="medium"){
-advice.push("Medium water retention selected: monitor soil moisture regularly and adjust irrigation intervals.");
-}
-
-if(efficiency>=0.89){
-advice.push("Drip irrigation can deliver water close to the root zone and may reduce application losses when properly designed and maintained.");
-}else if(efficiency>=0.74){
-advice.push("Sprinkler systems can distribute water across the field. Check pressure, wind and uniformity.");
-}else{
-advice.push("Surface irrigation may have greater application losses. Field levelling and careful water management can improve efficiency.");
+function saveResult(){
+ if(!latestResult){
+  alert(t().placeholder);
+  return;
+ }
+ const history=getHistory();
+ history.unshift({
+  ...latestResult,
+  id:Date.now()
+ });
+ localStorage.setItem("cropwise-water-history",JSON.stringify(history.slice(0,30)));
+ renderHistory();
+ alert(t().saved);
 }
 
-if(stage===1.15||stage===1.30){
-advice.push("Pay attention to moisture during active crop growth and critical reproductive stages.");
+function renderHistory(){
+ const history=getHistory();
+ const x=t();
+
+ if(!history.length){
+  $("historyList").innerHTML=`<p style="color:#78877f;font-size:13px">${x.empty}</p>`;
+  return;
+ }
+
+ $("historyList").innerHTML=history.map(item=>{
+  const crop=cropData[item.cropId];
+  if(!crop)return "";
+
+  return `
+   <div class="history-item">
+    <strong>${language==="kn"?crop.kn:crop.name} · ${formatNumber(item.area)} acres</strong>
+    <p>${x.season}: ${formatNumber(item.grossLitres)} ${x.litres}</p>
+    <p>${x.dailyAverage}: ${formatNumber(item.dailyLitres)} ${x.litres}</p>
+    <p>${new Date(item.date).toLocaleDateString()}</p>
+    <div class="history-actions">
+     <button class="secondary" type="button" onclick="deleteHistory(${Number(item.id)})">${x.delete}</button>
+    </div>
+   </div>
+  `;
+ }).join("");
 }
 
-$("suggestions").innerHTML="";
-advice.forEach(item=>{
-const div=document.createElement("div");
-div.className="advice";
-div.textContent="• "+item;
-$("suggestions").appendChild(div);
-});
+function deleteHistory(id){
+ const history=getHistory().filter(item=>item.id!==id);
+ localStorage.setItem("cropwise-water-history",JSON.stringify(history));
+ renderHistory();
 }
 
 $("waterForm").addEventListener("submit",calculate);
+$("saveButton").addEventListener("click",saveResult);
+
+$("clearHistory").addEventListener("click",()=>{
+ if(!confirm(t().clear+"?"))return;
+ localStorage.removeItem("cropwise-water-history");
+ renderHistory();
+});
+
+$("language").value=language;
+$("language").addEventListener("change",event=>{
+ language=event.target.value;
+ localStorage.setItem("cropwise-language",language);
+ translateStatic();
+ if(latestResult){
+  $("placeholder").style.display="none";
+  $("result").style.display="block";
+  $("netValue").textContent=formatNumber(latestResult.net)+" "+t().mm;
+  $("grossValue").textContent=formatNumber(latestResult.grossLitres)+" "+t().litres;
+  $("dailyValue").textContent=formatNumber(latestResult.dailyLitres)+" "+t().litres;
+  $("cropNeedValue").textContent=formatNumber(latestResult.cropWater)+" "+t().mm;
+  $("rainUsedValue").textContent=formatNumber(latestResult.rainUsed)+" "+t().mm;
+ }
+});
+
+translateStatic();
 </script>
 
 </body>
