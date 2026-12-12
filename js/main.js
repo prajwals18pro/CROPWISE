@@ -1,294 +1,311 @@
 /* =========================================
-CROPWISE - MAIN JAVASCRIPT
-Homepage Interactive Functions
+   CROPWISE - MAIN JAVASCRIPT
+   Complete Homepage Functionality
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-// 1. INITIALIZE LUCIDE ICONS
+    // 1. LUCIDE ICONS
 
-function initializeIcons() {
-    if (window.lucide) {
-        lucide.createIcons();
-    }
-}
-
-initializeIcons();
-
-
-// 2. LOADING SCREEN
-
-const loader = document.getElementById("loader");
-
-window.addEventListener("load", function () {
-    setTimeout(function () {
-        if (loader) {
-            loader.classList.add("hidden");
+    function initializeIcons() {
+        if (window.lucide) {
+            window.lucide.createIcons();
         }
-    }, 700);
-});
-
-// Safety fallback
-setTimeout(function () {
-    if (loader) {
-        loader.classList.add("hidden");
     }
-}, 2500);
-
-
-// 3. DARK AND LIGHT MODE
-
-const themeToggle = document.getElementById("themeToggle");
-const body = document.body;
-
-const savedTheme = localStorage.getItem("cropwise-theme");
-
-if (savedTheme === "dark") {
-    body.classList.add("dark-mode");
-}
-
-function updateThemeIcon() {
-    if (!themeToggle) return;
-
-    const isDark = body.classList.contains("dark-mode");
-
-    themeToggle.innerHTML = isDark
-        ? '<i data-lucide="sun"></i>'
-        : '<i data-lucide="moon"></i>';
 
     initializeIcons();
-}
-
-updateThemeIcon();
-
-if (themeToggle) {
-
-    themeToggle.addEventListener("click", function () {
-
-        body.classList.toggle("dark-mode");
-
-        const currentTheme = body.classList.contains("dark-mode")
-            ? "dark"
-            : "light";
-
-        localStorage.setItem("cropwise-theme", currentTheme);
-
-        updateThemeIcon();
-
-    });
-
-}
 
 
-// 4. MOBILE NAVIGATION
+    // 2. LOADING SCREEN - FIXED
 
-const menuToggle = document.getElementById("menuToggle");
-const navbar = document.getElementById("navbar");
+    const loader = document.getElementById("loader");
 
-if (menuToggle && navbar) {
+    function hideLoader() {
+        if (loader) {
+            loader.style.opacity = "0";
+            loader.style.visibility = "hidden";
+            loader.style.pointerEvents = "none";
 
-    menuToggle.addEventListener("click", function () {
+            setTimeout(function () {
+                loader.style.display = "none";
+            }, 400);
+        }
+    }
 
-        navbar.classList.toggle("show");
+    // Hide when page loads
+    window.addEventListener("load", hideLoader);
 
-        const isOpen = navbar.classList.contains("show");
+    // Safety fallback
+    setTimeout(hideLoader, 2500);
 
-        menuToggle.innerHTML = isOpen
-            ? '<i data-lucide="x"></i>'
-            : '<i data-lucide="menu"></i>';
+
+    // 3. DARK AND LIGHT MODE
+
+    const themeToggle = document.getElementById("themeToggle");
+    const body = document.body;
+
+    const savedTheme = localStorage.getItem("cropwise-theme");
+
+    if (savedTheme === "dark") {
+        body.classList.add("dark-mode");
+    }
+
+    function updateThemeIcon() {
+        if (!themeToggle) return;
+
+        const isDark = body.classList.contains("dark-mode");
+
+        themeToggle.innerHTML = isDark
+            ? '<i data-lucide="sun"></i>'
+            : '<i data-lucide="moon"></i>';
 
         initializeIcons();
+    }
 
-    });
+    updateThemeIcon();
 
-    // Close menu after clicking a navigation link
+    if (themeToggle) {
 
-    navbar.querySelectorAll("a").forEach(function (link) {
+        themeToggle.addEventListener("click", function () {
 
-        link.addEventListener("click", function () {
+            body.classList.toggle("dark-mode");
 
-            navbar.classList.remove("show");
+            const currentTheme = body.classList.contains("dark-mode")
+                ? "dark"
+                : "light";
 
-            menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+            localStorage.setItem("cropwise-theme", currentTheme);
+
+            updateThemeIcon();
+
+        });
+
+    }
+
+
+    // 4. MOBILE NAVIGATION - FIXED
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    // Your HTML uses navMenu, not navbar.
+    const navbar = document.getElementById("navMenu");
+
+    if (menuToggle && navbar) {
+
+        menuToggle.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            navbar.classList.toggle("active");
+
+            const isOpen = navbar.classList.contains("active");
+
+            menuToggle.innerHTML = isOpen
+                ? '<i data-lucide="x"></i>'
+                : '<i data-lucide="menu"></i>';
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close menu" : "Open menu"
+            );
 
             initializeIcons();
 
         });
 
-    });
+        // Close menu after selecting a link
 
-    // Close menu when clicking outside
+        navbar.querySelectorAll("a").forEach(function (link) {
 
-    document.addEventListener("click", function (event) {
+            link.addEventListener("click", function () {
 
-        if (
-            !navbar.contains(event.target) &&
-            !menuToggle.contains(event.target)
-        ) {
+                navbar.classList.remove("active");
 
-            navbar.classList.remove("show");
+                menuToggle.innerHTML =
+                    '<i data-lucide="menu"></i>';
 
-            menuToggle.innerHTML = '<i data-lucide="menu"></i>';
+                menuToggle.setAttribute("aria-label", "Open menu");
 
-            initializeIcons();
+                initializeIcons();
 
-        }
+            });
 
-    });
+        });
 
-}
+        // Close menu when clicking outside
 
+        document.addEventListener("click", function (event) {
 
-// 5. ANIMATED STATISTICS
+            if (
+                !navbar.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
 
-const counters = document.querySelectorAll(".counter");
+                navbar.classList.remove("active");
 
-function animateCounter(counter) {
+                menuToggle.innerHTML =
+                    '<i data-lucide="menu"></i>';
 
-    const target = Number(counter.getAttribute("data-target"));
+                menuToggle.setAttribute("aria-label", "Open menu");
 
-    if (!Number.isFinite(target)) return;
-
-    const duration = 1200;
-    const startTime = performance.now();
-
-    function updateCounter(currentTime) {
-
-        const progress = Math.min(
-            (currentTime - startTime) / duration,
-            1
-        );
-
-        const value = Math.floor(progress * target);
-
-        counter.textContent = value;
-
-        if (progress < 1) {
-            requestAnimationFrame(updateCounter);
-        } else {
-            counter.textContent = target;
-        }
-
-    }
-
-    requestAnimationFrame(updateCounter);
-
-}
-
-// Animate counters when visible
-
-if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver(function (entries) {
-
-        entries.forEach(function (entry) {
-
-            if (entry.isIntersecting) {
-
-                animateCounter(entry.target);
-
-                observer.unobserve(entry.target);
+                initializeIcons();
 
             }
 
         });
 
-    }, {
-        threshold: 0.5
-    });
-
-    counters.forEach(function (counter) {
-        observer.observe(counter);
-    });
-
-} else {
-
-    counters.forEach(animateCounter);
-
-}
+    }
 
 
-// 6. ACTIVE NAVIGATION
+    // 5. ANIMATED STATISTICS
 
-const navLinks = document.querySelectorAll(".nav-link");
+    const counters = document.querySelectorAll(".counter");
 
-function updateActiveNavigation() {
+    function animateCounter(counter) {
 
-    const currentSection = window.scrollY + 150;
+        const target = Number(counter.getAttribute("data-target"));
 
-    navLinks.forEach(function (link) {
+        if (!Number.isFinite(target)) return;
 
-        const targetId = link.getAttribute("href");
+        const duration = 1200;
+        const startTime = performance.now();
 
-        if (!targetId || !targetId.startsWith("#")) return;
+        function updateCounter(currentTime) {
 
-        const section = document.querySelector(targetId);
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
 
-        if (!section) return;
+            counter.textContent = Math.floor(progress * target);
 
-        const top = section.offsetTop;
-        const bottom = top + section.offsetHeight;
-
-        if (currentSection >= top && currentSection < bottom) {
-
-            navLinks.forEach(function (item) {
-                item.classList.remove("active");
-            });
-
-            link.classList.add("active");
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target;
+            }
 
         }
 
-    });
+        requestAnimationFrame(updateCounter);
 
-}
+    }
 
-window.addEventListener("scroll", updateActiveNavigation);
+    if ("IntersectionObserver" in window) {
 
-updateActiveNavigation();
+        const observer = new IntersectionObserver(function (entries) {
 
+            entries.forEach(function (entry) {
 
-// 7. SMOOTH SCROLLING
+                if (entry.isIntersecting) {
 
-document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+                    animateCounter(entry.target);
 
-    link.addEventListener("click", function (event) {
+                    observer.unobserve(entry.target);
 
-        const targetId = link.getAttribute("href");
+                }
 
-        if (!targetId || targetId === "#") return;
-
-        const target = document.querySelector(targetId);
-
-        if (target) {
-
-            event.preventDefault();
-
-            target.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
             });
 
-        }
+        }, {
+            threshold: 0.5
+        });
+
+        counters.forEach(function (counter) {
+            observer.observe(counter);
+        });
+
+    } else {
+
+        counters.forEach(animateCounter);
+
+    }
+
+
+    // 6. ACTIVE NAVIGATION
+
+    const navLinks = document.querySelectorAll(".nav-menu a");
+
+    function updateActiveNavigation() {
+
+        const currentPosition = window.scrollY + 150;
+
+        navLinks.forEach(function (link) {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || !targetId.startsWith("#")) return;
+
+            const section = document.querySelector(targetId);
+
+            if (!section) return;
+
+            const top = section.offsetTop;
+            const bottom = top + section.offsetHeight;
+
+            if (
+                currentPosition >= top &&
+                currentPosition < bottom
+            ) {
+
+                navLinks.forEach(function (item) {
+                    item.classList.remove("active");
+                });
+
+                link.classList.add("active");
+
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", updateActiveNavigation);
+
+    updateActiveNavigation();
+
+
+    // 7. SMOOTH SCROLLING
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") return;
+
+            const target = document.querySelector(targetId);
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+
+        });
 
     });
 
-});
 
+    // 8. WELCOME MESSAGE
 
-// 8. WELCOME MESSAGE IN CONSOLE
+    console.log(
+        "%c🌱 CROPWISE",
+        "color:#20a66a;font-size:28px;font-weight:bold;"
+    );
 
-console.log(
-    "%c🌱 CROPWISE",
-    "color:#20a66a;font-size:28px;font-weight:bold;"
-);
+    console.log(
+        "Smart Agriculture & Crop Intelligence Platform"
+    );
 
-console.log(
-    "Smart Agriculture & Crop Intelligence Platform"
-);
-
-console.log(
-    "Empowering Farmers with Data-Driven Decisions."
-);
+    console.log(
+        "Empowering Farmers with Data-Driven Decisions."
+    );
 
 });
